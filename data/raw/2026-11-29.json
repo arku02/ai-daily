@@ -1,0 +1,3921 @@
+{
+ "date": "2026-11-29",
+ "fetched_at": "2026-11-29T00:45:33Z",
+ "sources": {
+  "github_trending": {
+   "status": "ok",
+   "count": 32,
+   "error": null
+  },
+  "github_search": {
+   "status": "ok",
+   "count": 77,
+   "error": null
+  },
+  "hf_models": {
+   "status": "ok",
+   "count": 33,
+   "error": null
+  },
+  "hf_papers": {
+   "status": "ok",
+   "count": 0,
+   "error": null
+  },
+  "hn": {
+   "status": "ok",
+   "count": 20,
+   "error": null
+  },
+  "rss": {
+   "status": "ok",
+   "count": 8,
+   "error": null
+  }
+ },
+ "warnings": [],
+ "items": [
+  {
+   "source": "github_trending",
+   "id": "elementalsouls/Claude-BugHunter",
+   "title": "elementalsouls/Claude-BugHunter",
+   "url": "https://github.com/elementalsouls/Claude-BugHunter",
+   "summary": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+   "published_at": null,
+   "metrics": {
+    "stars": 27343,
+    "stars_today": 1367,
+    "stars_delta": 1257
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "mjmirza/app-store-compliance",
+   "title": "mjmirza/app-store-compliance",
+   "url": "https://github.com/mjmirza/app-store-compliance",
+   "summary": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
+   "published_at": null,
+   "metrics": {
+    "stars": 8617,
+    "stars_today": 908,
+    "stars_delta": 713
+   },
+   "extra": {
+    "language": "Shell"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "obra/superpowers",
+   "title": "obra/superpowers",
+   "url": "https://github.com/obra/superpowers",
+   "summary": "An agentic skills framework & software development methodology that works.",
+   "published_at": null,
+   "metrics": {
+    "stars": 329146,
+    "stars_today": 819,
+    "stars_delta": 832
+   },
+   "extra": {
+    "language": "Shell"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "firecrawl/firecrawl",
+   "title": "firecrawl/firecrawl",
+   "url": "https://github.com/firecrawl/firecrawl",
+   "summary": "Knowledge infrastructure to make your agents smarter. Search, scrape and access 550+ data providers through one API.",
+   "published_at": null,
+   "metrics": {
+    "stars": 212321,
+    "stars_today": 717,
+    "stars_delta": 640
+   },
+   "extra": {
+    "language": "TypeScript"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "XiaoYouChR/Ghost-Downloader-3",
+   "title": "XiaoYouChR/Ghost-Downloader-3",
+   "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+   "summary": "The only downloader you need. 下载器的集大成者。",
+   "published_at": null,
+   "metrics": {
+    "stars": 20507,
+    "stars_today": 654,
+    "stars_delta": 660
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "HKUDS/CLI-Anything",
+   "title": "HKUDS/CLI-Anything",
+   "url": "https://github.com/HKUDS/CLI-Anything",
+   "summary": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+   "published_at": null,
+   "metrics": {
+    "stars": 67558,
+    "stars_today": 561,
+    "stars_delta": 555
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "github/spec-kit",
+   "title": "github/spec-kit",
+   "url": "https://github.com/github/spec-kit",
+   "summary": "💫 Toolkit to help you get started with SDD or any other process!",
+   "published_at": null,
+   "metrics": {
+    "stars": 152722,
+    "stars_today": 516,
+    "stars_delta": 409
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "mvanhorn/last30days-skill",
+   "title": "mvanhorn/last30days-skill",
+   "url": "https://github.com/mvanhorn/last30days-skill",
+   "summary": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+   "published_at": null,
+   "metrics": {
+    "stars": 76871,
+    "stars_today": 513,
+    "stars_delta": 503
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "zhouxiaoka/autoclip",
+   "title": "zhouxiaoka/autoclip",
+   "url": "https://github.com/zhouxiaoka/autoclip",
+   "summary": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
+   "published_at": null,
+   "metrics": {
+    "stars": 18138,
+    "stars_today": 513,
+    "stars_delta": 549
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "toeverything/AFFiNE",
+   "title": "toeverything/AFFiNE",
+   "url": "https://github.com/toeverything/AFFiNE",
+   "summary": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.",
+   "published_at": null,
+   "metrics": {
+    "stars": 79910,
+    "stars_today": 498,
+    "stars_delta": 461
+   },
+   "extra": {
+    "language": "TypeScript"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "cathrynlavery/diagram-design",
+   "title": "cathrynlavery/diagram-design",
+   "url": "https://github.com/cathrynlavery/diagram-design",
+   "summary": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+   "published_at": null,
+   "metrics": {
+    "stars": 74945,
+    "stars_today": 495,
+    "stars_delta": 483
+   },
+   "extra": {
+    "language": "HTML"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "jingyaogong/minimind",
+   "title": "jingyaogong/minimind",
+   "url": "https://github.com/jingyaogong/minimind",
+   "summary": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+   "published_at": null,
+   "metrics": {
+    "stars": 72573,
+    "stars_today": 395,
+    "stars_delta": 364
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "google-labs-code/stitch-skills",
+   "title": "google-labs-code/stitch-skills",
+   "url": "https://github.com/google-labs-code/stitch-skills",
+   "summary": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+   "published_at": null,
+   "metrics": {
+    "stars": 13915,
+    "stars_today": 293,
+    "stars_delta": 322
+   },
+   "extra": {
+    "language": "TypeScript"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "Tracer-Cloud/opensre",
+   "title": "Tracer-Cloud/opensre",
+   "url": "https://github.com/Tracer-Cloud/opensre",
+   "summary": "The open-source agent for CI/CD reliability.",
+   "published_at": null,
+   "metrics": {
+    "stars": 16422,
+    "stars_today": 272,
+    "stars_delta": 294
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "cursor/plugins",
+   "title": "cursor/plugins",
+   "url": "https://github.com/cursor/plugins",
+   "summary": "Cursor plugin specification and official plugins",
+   "published_at": null,
+   "metrics": {
+    "stars": 20202,
+    "stars_today": 215,
+    "stars_delta": 192
+   },
+   "extra": {
+    "language": "TypeScript"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "phone-harness/phone-harness",
+   "title": "phone-harness/phone-harness",
+   "url": "https://github.com/phone-harness/phone-harness",
+   "summary": "let your agent control your phone",
+   "published_at": null,
+   "metrics": {
+    "stars": 6342,
+    "stars_today": 211,
+    "stars_delta": 219
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "p-e-w/heretic",
+   "title": "p-e-w/heretic",
+   "url": "https://github.com/p-e-w/heretic",
+   "summary": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more",
+   "published_at": null,
+   "metrics": {
+    "stars": 43738,
+    "stars_today": 207,
+    "stars_delta": 269
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "google-research/paper-orchestra",
+   "title": "google-research/paper-orchestra",
+   "url": "https://github.com/google-research/paper-orchestra",
+   "summary": "PaperOrchestra is a multi-agent framework for automated AI research paper writing.",
+   "published_at": null,
+   "metrics": {
+    "stars": 6770,
+    "stars_today": 162,
+    "stars_delta": 141
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "superdesigndev/treg",
+   "title": "superdesigndev/treg",
+   "url": "https://github.com/superdesigndev/treg",
+   "summary": "OpenRouter for agent tools. Join community here: https://discord.gg/6mQYYfFMAn",
+   "published_at": null,
+   "metrics": {
+    "stars": 9876,
+    "stars_today": 139,
+    "stars_delta": 84
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "nginx/nginx",
+   "title": "nginx/nginx",
+   "url": "https://github.com/nginx/nginx",
+   "summary": "The official NGINX Open Source repository.",
+   "published_at": null,
+   "metrics": {
+    "stars": 33763,
+    "stars_today": 135,
+    "stars_delta": 101
+   },
+   "extra": {
+    "language": "C"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "microsoft/markitdown",
+   "title": "microsoft/markitdown",
+   "url": "https://github.com/microsoft/markitdown",
+   "summary": "Python tool for converting files and office documents to Markdown.",
+   "published_at": null,
+   "metrics": {
+    "stars": 198873,
+    "stars_today": 133,
+    "stars_delta": 114
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "openvinotoolkit/openvino",
+   "title": "openvinotoolkit/openvino",
+   "url": "https://github.com/openvinotoolkit/openvino",
+   "summary": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
+   "published_at": null,
+   "metrics": {
+    "stars": 13042,
+    "stars_today": 113,
+    "stars_delta": 90
+   },
+   "extra": {
+    "language": "C++"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "Imbad0202/academic-research-skills",
+   "title": "Imbad0202/academic-research-skills",
+   "url": "https://github.com/Imbad0202/academic-research-skills",
+   "summary": "Academic Research Skills for Claude Code: research → write → review → revise → finalize",
+   "published_at": null,
+   "metrics": {
+    "stars": 58949,
+    "stars_today": 112,
+    "stars_delta": 94
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "FlashML-org/FreeVideo",
+   "title": "FlashML-org/FreeVideo",
+   "url": "https://github.com/FlashML-org/FreeVideo",
+   "summary": "Make videos on the computer you already own. FreeVideo runs MiniMax H3 in as little as 8 GB of VRAM and 16 GB of RAM, and adapts its acceleration path to your hardware.",
+   "published_at": null,
+   "metrics": {
+    "stars": 5243,
+    "stars_today": 96,
+    "stars_delta": 102
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "agentscope-ai/agentscope",
+   "title": "agentscope-ai/agentscope",
+   "url": "https://github.com/agentscope-ai/agentscope",
+   "summary": "Build and run agents you can see, understand and trust.",
+   "published_at": null,
+   "metrics": {
+    "stars": 36858,
+    "stars_today": 42,
+    "stars_delta": 30
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "wshobson/agents",
+   "title": "wshobson/agents",
+   "url": "https://github.com/wshobson/agents",
+   "summary": "Plugins, agents, skills, and commands for Claude Code, Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi, written once in Markdown and adapted to each tool by generators with validation and evals.",
+   "published_at": null,
+   "metrics": {
+    "stars": 43020,
+    "stars_today": 28,
+    "stars_delta": 30
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "SWE-agent/mini-swe-agent",
+   "title": "SWE-agent/mini-swe-agent",
+   "url": "https://github.com/SWE-agent/mini-swe-agent",
+   "summary": "The 100 line AI agent that solves GitHub issues or helps you in your command line. Radically simple, no huge configs, no giant monorepo—but scores >74% on SWE-bench verified!",
+   "published_at": null,
+   "metrics": {
+    "stars": 10163,
+    "stars_today": 23,
+    "stars_delta": 21
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "odoo/odoo",
+   "title": "odoo/odoo",
+   "url": "https://github.com/odoo/odoo",
+   "summary": "Odoo. Open Source Apps To Grow Your Business.",
+   "published_at": null,
+   "metrics": {
+    "stars": 56178,
+    "stars_today": 23,
+    "stars_delta": 18
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "apache/airflow",
+   "title": "apache/airflow",
+   "url": "https://github.com/apache/airflow",
+   "summary": "Apache Airflow - A platform to programmatically author, schedule, and monitor workflows",
+   "published_at": null,
+   "metrics": {
+    "stars": 47730,
+    "stars_today": 22,
+    "stars_delta": 16
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "awslabs/cli-agent-orchestrator",
+   "title": "awslabs/cli-agent-orchestrator",
+   "url": "https://github.com/awslabs/cli-agent-orchestrator",
+   "summary": "Multi-agent orchestration for AI coding CLIs — Claude Code, Kiro, Codex, and more, coordinated in isolated tmux sessions",
+   "published_at": null,
+   "metrics": {
+    "stars": 1735,
+    "stars_today": 16,
+    "stars_delta": 9
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "vllm-project/vllm-ascend",
+   "title": "vllm-project/vllm-ascend",
+   "url": "https://github.com/vllm-project/vllm-ascend",
+   "summary": "Community maintained hardware plugin for vLLM on Huawei Ascend",
+   "published_at": null,
+   "metrics": {
+    "stars": 3164,
+    "stars_today": 7,
+    "stars_delta": 6
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_trending",
+   "id": "pytorch/torchtitan",
+   "title": "pytorch/torchtitan",
+   "url": "https://github.com/pytorch/torchtitan",
+   "summary": "A PyTorch native platform for training generative AI models",
+   "published_at": null,
+   "metrics": {
+    "stars": 6003,
+    "stars_today": 4,
+    "stars_delta": 4
+   },
+   "extra": {
+    "language": "Python"
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "erkamyaman/rust-anything",
+   "title": "erkamyaman/rust-anything",
+   "url": "https://github.com/erkamyaman/rust-anything",
+   "summary": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin and PowerShell.",
+   "published_at": "2026-11-16T12:10:36Z",
+   "metrics": {
+    "stars": 11151,
+    "forks": 913,
+    "stars_delta": 362
+   },
+   "extra": {
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "topics": [
+     "agent-skills",
+     "claude-code",
+     "cli",
+     "code-migration",
+     "codex",
+     "ffi",
+     "golang",
+     "java",
+     "javascript",
+     "mcp",
+     "migration",
+     "napi",
+     "performance",
+     "porting",
+     "pyo3",
+     "python",
+     "rewrite",
+     "ruby",
+     "rust",
+     "typescript"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "EL4CTEO/fast-anything",
+   "title": "EL4CTEO/fast-anything",
+   "url": "https://github.com/EL4CTEO/fast-anything",
+   "summary": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R.",
+   "published_at": "2026-11-21T14:40:27Z",
+   "metrics": {
+    "stars": 4704,
+    "forks": 338,
+    "stars_delta": 238
+   },
+   "extra": {
+    "language": "Rust",
+    "license": "MIT",
+    "topics": [
+     "agent-skills",
+     "ai-agents",
+     "claude-code",
+     "claude-code-plugin",
+     "codex",
+     "developer-tools",
+     "ffi",
+     "mcp",
+     "mcp-server",
+     "napi-rs",
+     "nodejs",
+     "optimization",
+     "performance",
+     "profiler",
+     "pyo3",
+     "python",
+     "rewrite-it-in-rust",
+     "ruby",
+     "rust",
+     "typescript"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "iamajmeena/neonclipping",
+   "title": "iamajmeena/neonclipping",
+   "url": "https://github.com/iamajmeena/neonclipping",
+   "summary": "Paste a link, get captioned 9:16 clips in ~2 min. Free, local, open-source clipping engine (audio-first, YouTube captions, local LLM).",
+   "published_at": "2026-11-19T10:00:43Z",
+   "metrics": {
+    "stars": 3019,
+    "forks": 203,
+    "stars_delta": 92
+   },
+   "extra": {
+    "language": "Python",
+    "license": "AGPL-3.0",
+    "topics": [
+     "ai-video-clipper",
+     "clipping",
+     "faster-whisper",
+     "ffmpeg",
+     "gameplay-clipper",
+     "local-llm",
+     "ollama",
+     "open-source-video-editor",
+     "opusclip-alternative",
+     "shorts",
+     "twitch-clips",
+     "vertical-video",
+     "video",
+     "whisper",
+     "youtube-shorts-generator",
+     "yt-dlp"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "alesha-pro/llm.asm",
+   "title": "alesha-pro/llm.asm",
+   "url": "https://github.com/alesha-pro/llm.asm",
+   "summary": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.",
+   "published_at": "2026-11-25T07:28:51Z",
+   "metrics": {
+    "stars": 2977,
+    "forks": 462,
+    "stars_delta": 760
+   },
+   "extra": {
+    "language": "Assembly",
+    "license": "MIT",
+    "topics": [
+     "assembly",
+     "avx2",
+     "bare-metal",
+     "llm",
+     "machine-learning",
+     "nasm",
+     "osdev",
+     "qwen",
+     "transformer",
+     "x86-64"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "nexu-io/opengame",
+   "title": "nexu-io/opengame",
+   "url": "https://github.com/nexu-io/opengame",
+   "summary": "The Super Game Agent — the Unity & Unreal for AI agents, with 100+ viral games to remix. Turn 20+ coding agents (Claude Code, Codex, DeepSeek, etc.) into a full-stack AI game studio. Build and publish 3D & mini-games to WeChat, Douyin, TikTok, Telegram, itch.io, and more.",
+   "published_at": "2026-11-25T10:35:45Z",
+   "metrics": {
+    "stars": 2973,
+    "forks": 456,
+    "stars_delta": 726
+   },
+   "extra": {
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "topics": [
+     "agent-skills",
+     "ai-agents",
+     "ai-game-generator",
+     "claude-code",
+     "codex",
+     "deepseek",
+     "deepseek-harness",
+     "dsh",
+     "dsh-plugin",
+     "game-development",
+     "game-engine",
+     "indie-game",
+     "local-first",
+     "mcp",
+     "mini-games",
+     "threejs",
+     "unity",
+     "unreal-engine",
+     "vibe-coding",
+     "wechat-minigame"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "sybil-solutions/inference-optimisation-skill",
+   "title": "sybil-solutions/inference-optimisation-skill",
+   "url": "https://github.com/sybil-solutions/inference-optimisation-skill",
+   "summary": "Agent skill for hill-climbing local LLM serving speed (decode, speculative decoding, prefill, KV, startup, TTFT) on any hardware and quantization",
+   "published_at": "2026-11-16T18:40:04Z",
+   "metrics": {
+    "stars": 2925,
+    "forks": 269,
+    "stars_delta": 43
+   },
+   "extra": {
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+     "agent-skill",
+     "benchmarking",
+     "claude-code",
+     "inference",
+     "llm",
+     "speculative-decoding"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "pierridotite/mobile-agent-testers",
+   "title": "pierridotite/mobile-agent-testers",
+   "url": "https://github.com/pierridotite/mobile-agent-testers",
+   "summary": "20 AI testers on 20 different phones, in parallel, on GitHub's free runners: Claude Code agents on iOS Simulators and Android emulators that find broken flows, translation, layout and accessibility bugs",
+   "published_at": "2026-11-16T19:11:44Z",
+   "metrics": {
+    "stars": 2710,
+    "forks": 284,
+    "stars_delta": 97
+   },
+   "extra": {
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+     "accessibility-testing",
+     "ai-agents",
+     "ai-testing",
+     "android",
+     "android-emulator",
+     "claude",
+     "claude-code",
+     "e2e-testing",
+     "exploratory-testing",
+     "expo",
+     "flutter",
+     "github-actions",
+     "ios",
+     "ios-simulator",
+     "llm",
+     "mobile-testing",
+     "qa",
+     "react-native",
+     "test-automation",
+     "ui-testing"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "INK-Q/agy-fast",
+   "title": "INK-Q/agy-fast",
+   "url": "https://github.com/INK-Q/agy-fast",
+   "summary": "Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affecting native UI or diffs.",
+   "published_at": "2026-11-19T04:58:46Z",
+   "metrics": {
+    "stars": 2421,
+    "forks": 128,
+    "stars_delta": 443
+   },
+   "extra": {
+    "language": "TypeScript",
+    "license": "MIT",
+    "topics": [
+     "ai-agent",
+     "ai-coding",
+     "antigravity",
+     "antigravity-cli",
+     "antigravity-ide",
+     "antigravity-plugins",
+     "coding-agent",
+     "context-optimization",
+     "developer-productivity",
+     "developer-tools",
+     "gemini",
+     "google-antigravity",
+     "latency-optimization",
+     "mcp",
+     "mcp-plugin",
+     "mcp-server",
+     "model-context-protocol",
+     "performance",
+     "plugin",
+     "token-optimization"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "qianyiai/KuroCat",
+   "title": "qianyiai/KuroCat",
+   "url": "https://github.com/qianyiai/KuroCat",
+   "summary": "KuroCat — Free open-source 3D/2D desktop typing cat & AI companion (Bongo Cat alternative · MCP · Win/Mac/Linux/Android) 开源3D桌面打字小黑猫",
+   "published_at": "2026-11-21T15:49:31Z",
+   "metrics": {
+    "stars": 1940,
+    "forks": 270,
+    "stars_delta": 175
+   },
+   "extra": {
+    "language": "TypeScript",
+    "license": "MIT",
+    "topics": [
+     "3d",
+     "ai-companion",
+     "android",
+     "bongo-cat",
+     "bongocat",
+     "claude-code",
+     "codex",
+     "cross-platform",
+     "desktop-pet",
+     "keyboard-visualizer",
+     "kurocat",
+     "linux",
+     "macos",
+     "mcp",
+     "obs-studio",
+     "open-source",
+     "rust",
+     "tauri",
+     "typing-cat",
+     "windows"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "xikhar/papercraft",
+   "title": "xikhar/papercraft",
+   "url": "https://github.com/xikhar/papercraft",
+   "summary": "Agent skill to build games, interactive scenes, web pages and animations in a handcrafted pop-up papercraft style",
+   "published_at": "2026-11-21T00:29:56Z",
+   "metrics": {
+    "stars": 1390,
+    "forks": 135,
+    "stars_delta": 453
+   },
+   "extra": {
+    "language": "JavaScript",
+    "license": "MIT",
+    "topics": []
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "gary23w/f-ck_data_brokers",
+   "title": "gary23w/f-ck_data_brokers",
+   "url": "https://github.com/gary23w/f-ck_data_brokers",
+   "summary": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+   "published_at": "2026-11-26T17:53:07Z",
+   "metrics": {
+    "stars": 1354,
+    "forks": 150,
+    "stars_delta": 674
+   },
+   "extra": {
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+     "ccpa",
+     "cli",
+     "data-brokers",
+     "data-deletion",
+     "gdpr",
+     "lgpd",
+     "mcp",
+     "mcp-server",
+     "opt-out",
+     "personal-data",
+     "pipeda",
+     "privacy",
+     "privacy-tools",
+     "python"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "danielwh2/sprite-stacking",
+   "title": "danielwh2/sprite-stacking",
+   "url": "https://github.com/danielwh2/sprite-stacking",
+   "summary": "Agent skill: turn four pixel art views into fake-3D sprites you can spin. Works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Pi.",
+   "published_at": "2026-11-20T14:32:43Z",
+   "metrics": {
+    "stars": 1148,
+    "forks": 91,
+    "stars_delta": 55
+   },
+   "extra": {
+    "language": "HTML",
+    "license": "MIT",
+    "topics": [
+     "agent-skills",
+     "claude-code",
+     "codex",
+     "cursor",
+     "fake-3d",
+     "gamedev",
+     "pixel-art",
+     "sprite-stacking",
+     "voxel"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "sous-labs/songe",
+   "title": "sous-labs/songe",
+   "url": "https://github.com/sous-labs/songe",
+   "summary": "A training engine for your local model, using your idle compute",
+   "published_at": "2026-11-20T11:01:20Z",
+   "metrics": {
+    "stars": 932,
+    "forks": 77,
+    "stars_delta": 5
+   },
+   "extra": {
+    "language": "Python",
+    "license": "Apache-2.0",
+    "topics": [
+     "coding-agents",
+     "distillation",
+     "fine-tuning",
+     "llm",
+     "local-llm",
+     "lora",
+     "mlx"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "boringmarketer/boring-marketing-skills",
+   "title": "boringmarketer/boring-marketing-skills",
+   "url": "https://github.com/boringmarketer/boring-marketing-skills",
+   "summary": "32 free marketing skills for your AI agent: research, positioning, copy, pages, SEO, AI search, ads, email and content, plus a deep local-business pack. MIT.",
+   "published_at": "2026-11-16T15:09:46Z",
+   "metrics": {
+    "stars": 900,
+    "forks": 306,
+    "stars_delta": 26
+   },
+   "extra": {
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+     "agent-skills",
+     "ai-agents",
+     "claude-code",
+     "codex",
+     "copywriting",
+     "local-seo",
+     "marketing",
+     "seo"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "erkamyaman/safe-anything",
+   "title": "erkamyaman/safe-anything",
+   "url": "https://github.com/erkamyaman/safe-anything",
+   "summary": "Find the holes before someone else does. A fast, 100% Rust vulnerability scanner: XSS, SQL injection, leaked secrets, dependency CVEs and AI agent setups.",
+   "published_at": "2026-11-22T16:44:10Z",
+   "metrics": {
+    "stars": 854,
+    "forks": 102,
+    "stars_delta": 25
+   },
+   "extra": {
+    "language": "Rust",
+    "license": "MIT",
+    "topics": [
+     "ai-agents",
+     "claude-code",
+     "claude-code-plugin",
+     "cli",
+     "codex",
+     "cursor",
+     "devsecops",
+     "mcp",
+     "osv",
+     "owasp",
+     "rust",
+     "sast",
+     "secret-scanning",
+     "secrets",
+     "security",
+     "security-scanner",
+     "sql-injection",
+     "vulnerability",
+     "vulnerability-scanner",
+     "xss"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "ThreatDefence/agentic-attack-detections",
+   "title": "ThreatDefence/agentic-attack-detections",
+   "url": "https://github.com/ThreatDefence/agentic-attack-detections",
+   "summary": "Detection rules and IOCs for AI agent attack frameworks: ARTEX, Cairn, PentAGI, HexStrike, CyberStrikeAI, Strix, Hermes Agent, Agent Zero, RedAmon, Xalgorix, Pentest Swarm AI. KQL hunts for Microsoft Sentinel and Defender XDR, Sigma, Suricata, Zeek, YARA, Splunk, Elastic, STIX 2.1.",
+   "published_at": "2026-11-20T00:06:24Z",
+   "metrics": {
+    "stars": 817,
+    "forks": 171,
+    "stars_delta": 26
+   },
+   "extra": {
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+     "agentic-ai",
+     "ai-security",
+     "blue-team",
+     "defender-xdr",
+     "detection-engineering",
+     "ioc",
+     "kql",
+     "llm-security",
+     "microsoft-sentinel",
+     "sigma",
+     "sigma-rules",
+     "stix",
+     "suricata",
+     "suricata-rules",
+     "threat-detection",
+     "threat-hunting",
+     "threat-intelligence",
+     "yara",
+     "yara-rules",
+     "zeek"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "chanke17/KuroCat",
+   "title": "chanke17/KuroCat",
+   "url": "https://github.com/chanke17/KuroCat",
+   "summary": "KuroCat — Free open-source native desktop cat pet & OBS overlay (Bongo Cat alternative, Swift/C++, 802 KB)｜开源免费原生桌面萌猫（全平台 macOS·Win·Linux·UOS / 2.5D转头捕猎 / 数位板 / OBS透明绿幕 / 在线皮肤工坊 / 零按键上传）",
+   "published_at": "2026-11-23T01:06:18Z",
+   "metrics": {
+    "stars": 815,
+    "forks": 90,
+    "stars_delta": 56
+   },
+   "extra": {
+    "language": "C++",
+    "license": "MIT",
+    "topics": [
+     "bongo-cat",
+     "bongo-cat-alternative",
+     "cpp",
+     "desktop-companion",
+     "desktop-pet",
+     "drawing-tablet",
+     "kurocat",
+     "linux",
+     "macos",
+     "mcp",
+     "mcp-server",
+     "native-app",
+     "obs",
+     "obs-overlay",
+     "open-source",
+     "streamer-tools",
+     "swift",
+     "uos",
+     "vtuber",
+     "windows"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "JimLiu/open-artifact",
+   "title": "JimLiu/open-artifact",
+   "url": "https://github.com/JimLiu/open-artifact",
+   "summary": "Open, agent- and model-agnostic artifacts, all saved locally as plain files — edit, comment on, and export slides, UI designs, design systems, whiteboards, sheets, dashboards, docs, and motion.",
+   "published_at": "2026-11-17T02:25:25Z",
+   "metrics": {
+    "stars": 739,
+    "forks": 74,
+    "stars_delta": 39
+   },
+   "extra": {
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "topics": [
+     "agent-skills",
+     "ai-agents",
+     "artifacts",
+     "claude-artifacts",
+     "claude-code",
+     "claude-design",
+     "codex",
+     "coding-agent",
+     "cursor",
+     "design-tools",
+     "dsh-plugin",
+     "dsh-plugins",
+     "github-copilot",
+     "local-first",
+     "mcp",
+     "mcp-apps"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "w01fb0ss/PiBot",
+   "title": "w01fb0ss/PiBot",
+   "url": "https://github.com/w01fb0ss/PiBot",
+   "summary": "Open-source, local-first AI agent team for your desktop: multi-agent group chats, computer use, browser, MCP, routines and approvals. macOS, Windows, Linux + Android. Built on pi.",
+   "published_at": "2026-11-21T06:54:24Z",
+   "metrics": {
+    "stars": 717,
+    "forks": 104,
+    "stars_delta": 39
+   },
+   "extra": {
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "topics": [
+     "agent",
+     "ai-agent",
+     "ai-agents",
+     "ai-assistant",
+     "android",
+     "automation",
+     "chatgpt",
+     "coding-agent",
+     "computer-use",
+     "desktop-app",
+     "electron",
+     "llm",
+     "local-first",
+     "mcp",
+     "multi-agent",
+     "ollama",
+     "openai",
+     "privacy",
+     "self-hosted",
+     "typescript"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "sol1560/Captae",
+   "title": "sol1560/Captae",
+   "url": "https://github.com/sol1560/Captae",
+   "summary": "Local media downloader and library for macOS, Windows and Linux, with a browser extension and an MCP server for AI assistants",
+   "published_at": "2026-11-26T17:28:47Z",
+   "metrics": {
+    "stars": 648,
+    "forks": 82,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "Rust",
+    "license": "AGPL-3.0",
+    "topics": [
+     "browser-extension",
+     "downloader",
+     "mcp",
+     "media-library",
+     "rust",
+     "tauri",
+     "video-downloader",
+     "yt-dlp"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "Developing-Gamer/agent-sim",
+   "title": "Developing-Gamer/agent-sim",
+   "url": "https://github.com/Developing-Gamer/agent-sim",
+   "summary": "iOS simulators for AI agents, on Linux. The agent layer for x86Sim.",
+   "published_at": "2026-11-21T20:26:12Z",
+   "metrics": {
+    "stars": 636,
+    "forks": 65,
+    "stars_delta": 7
+   },
+   "extra": {
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "topics": [
+     "ai-agents",
+     "claude-code",
+     "ios",
+     "ios-simulator",
+     "linux",
+     "mcp",
+     "mobile-testing",
+     "testing"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "clipy-recorder/clipy",
+   "title": "clipy-recorder/clipy",
+   "url": "https://github.com/clipy-recorder/clipy",
+   "summary": "The AI-native screen recorder. Record your screen and talk; the people you share it with and your AI agents both get it.",
+   "published_at": "2026-11-22T16:08:49Z",
+   "metrics": {
+    "stars": 579,
+    "forks": 2698,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "topics": [
+     "agent-readable",
+     "ai-agents",
+     "arec",
+     "claude-code",
+     "codex",
+     "cursor",
+     "local-first",
+     "macos",
+     "privacy",
+     "rust",
+     "screen-recorder",
+     "screen-recording",
+     "tauri",
+     "transcription",
+     "typescript",
+     "windows"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "Moh4696/inkworks-skill",
+   "title": "Moh4696/inkworks-skill",
+   "url": "https://github.com/Moh4696/inkworks-skill",
+   "summary": "Inkworks: an agent skill for interactive 3D how-it-works pages drawn like an engineering sheet.",
+   "published_at": "2026-11-25T09:26:33Z",
+   "metrics": {
+    "stars": 575,
+    "forks": 57,
+    "stars_delta": 38
+   },
+   "extra": {
+    "language": "JavaScript",
+    "license": "MIT",
+    "topics": [
+     "3d",
+     "agent-skills",
+     "claude-code",
+     "education",
+     "explainer",
+     "threejs"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "staryone/motlab",
+   "title": "staryone/motlab",
+   "url": "https://github.com/staryone/motlab",
+   "summary": "Video as code: canvas scenes rendered with WebCodecs in headless Chrome, a review viewer, and agent skills that build the video from your references.",
+   "published_at": "2026-11-16T13:45:47Z",
+   "metrics": {
+    "stars": 531,
+    "forks": 63,
+    "stars_delta": 5
+   },
+   "extra": {
+    "language": "JavaScript",
+    "license": "Apache-2.0",
+    "topics": [
+     "agent-skills",
+     "canvas",
+     "claude-code",
+     "headless-chrome",
+     "motion-graphics",
+     "video",
+     "webcodecs"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "EL4CTEO/shrink-anything",
+   "title": "EL4CTEO/shrink-anything",
+   "url": "https://github.com/EL4CTEO/shrink-anything",
+   "summary": "Less code, same tests passing: delete the dead code, files, dependencies and assets in any codebase, and keep each cut only if your own tests still pass.",
+   "published_at": "2026-11-23T15:55:48Z",
+   "metrics": {
+    "stars": 428,
+    "forks": 22,
+    "stars_delta": 38
+   },
+   "extra": {
+    "language": "Rust",
+    "license": "MIT",
+    "topics": [
+     "ai-agents",
+     "bundle-size",
+     "claude-code",
+     "cli",
+     "code-cleanup",
+     "dead-code",
+     "mcp",
+     "refactoring",
+     "rust",
+     "unused-dependencies"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "google-deepmind/robotics-antigravity-plugin",
+   "title": "google-deepmind/robotics-antigravity-plugin",
+   "url": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+   "summary": "GDM Robotics Skills for agentic robotics workflows across simulation and real robots.",
+   "published_at": "2026-11-16T18:50:28Z",
+   "metrics": {
+    "stars": 423,
+    "forks": 41,
+    "stars_delta": 7
+   },
+   "extra": {
+    "language": "Python",
+    "license": "Apache-2.0",
+    "topics": [
+     "ai",
+     "antigravity",
+     "gemini",
+     "mujoco",
+     "robotics"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "fahniazz/claude-shorts-skills",
+   "title": "fahniazz/claude-shorts-skills",
+   "url": "https://github.com/fahniazz/claude-shorts-skills",
+   "summary": "Claude Code skills that turn your PC into an animation studio: 3D cartoon story Shorts (three.js + Remotion), word-synced green-screen captions, Minecraft short scripts and multi-agent Minecraft story videos. No AI video generator.",
+   "published_at": "2026-11-18T07:33:11Z",
+   "metrics": {
+    "stars": 395,
+    "forks": 47,
+    "stars_delta": 20
+   },
+   "extra": {
+    "language": "TypeScript",
+    "license": "NOASSERTION",
+    "topics": [
+     "animation",
+     "claude-code",
+     "claude-skills",
+     "remotion",
+     "threejs",
+     "youtube-shorts"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "ldjx7/multi-agent-account-manager",
+   "title": "ldjx7/multi-agent-account-manager",
+   "url": "https://github.com/ldjx7/multi-agent-account-manager",
+   "summary": "",
+   "published_at": "2026-11-18T08:04:54Z",
+   "metrics": {
+    "stars": 379,
+    "forks": 96,
+    "stars_delta": 17
+   },
+   "extra": {
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "topics": []
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "agentnativeinc/v2",
+   "title": "agentnativeinc/v2",
+   "url": "https://github.com/agentnativeinc/v2",
+   "summary": "Version control for video projects made with coding agents",
+   "published_at": "2026-11-23T20:15:22Z",
+   "metrics": {
+    "stars": 348,
+    "forks": 28,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "Go",
+    "license": "MIT",
+    "topics": []
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "sresarehumantoo/ARTEX-CC",
+   "title": "sresarehumantoo/ARTEX-CC",
+   "url": "https://github.com/sresarehumantoo/ARTEX-CC",
+   "summary": "Autonomous penetration testing platform for Claude Code. 65 MCP tools, dual-graph architecture, multi-instance coordination, web UI, recording proxy, and evidence capture.",
+   "published_at": "2026-11-21T15:59:34Z",
+   "metrics": {
+    "stars": 343,
+    "forks": 116,
+    "stars_delta": 127
+   },
+   "extra": {
+    "language": "Go",
+    "license": "AGPL-3.0",
+    "topics": [
+     "ai-security",
+     "autonomous-pentesting",
+     "claude-code",
+     "cybersecurity",
+     "golang",
+     "mcp",
+     "mcp-server",
+     "model-context-protocol",
+     "offensive-security",
+     "penetration-testing",
+     "react",
+     "red-team",
+     "security",
+     "vulnerability-scanner",
+     "web-ui"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "SamuelZ12/research-sources",
+   "title": "SamuelZ12/research-sources",
+   "url": "https://github.com/SamuelZ12/research-sources",
+   "summary": "Lets AI agents read what web search misses on X, Reddit and more",
+   "published_at": "2026-11-20T19:03:35Z",
+   "metrics": {
+    "stars": 335,
+    "forks": 16,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+     "agent-skills",
+     "ai-agents",
+     "claude-code",
+     "cli",
+     "hacker-news",
+     "linkedin",
+     "python",
+     "reddit",
+     "twitter",
+     "web-scraping",
+     "youtube-transcripts"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "tarqmamdouh/agent-theater",
+   "title": "tarqmamdouh/agent-theater",
+   "url": "https://github.com/tarqmamdouh/agent-theater",
+   "summary": "Your AI agents, live on a pixel-art stage. Works with Claude Code.",
+   "published_at": "2026-11-20T21:41:37Z",
+   "metrics": {
+    "stars": 317,
+    "forks": 31,
+    "stars_delta": 28
+   },
+   "extra": {
+    "language": "JavaScript",
+    "license": "NOASSERTION",
+    "topics": []
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "Johnson-Durui/ApexCluster",
+   "title": "Johnson-Durui/ApexCluster",
+   "url": "https://github.com/Johnson-Durui/ApexCluster",
+   "summary": "面向复杂软件工程与产品设计的旗舰级跨厂商多 Agent 集群：架构层直出 PRD、技术架构与交互原型（完美适配产品经理任务），实现层跨厂互审与沙箱实证交付 | Multi-vendor AI cluster: Architecture layer outputs PRDs & prototypes (built for PMs), Implementation ships Docker-verified code.",
+   "published_at": "2026-11-19T01:31:12Z",
+   "metrics": {
+    "stars": 312,
+    "forks": 15,
+    "stars_delta": 7
+   },
+   "extra": {
+    "language": "TypeScript",
+    "license": "MIT",
+    "topics": [
+     "agent-orchestration",
+     "ai-software-engineering",
+     "anthropic",
+     "autonomous-agents",
+     "cross-provider",
+     "deepseek",
+     "docker-sandbox",
+     "gemini",
+     "grok",
+     "llm-agents",
+     "multi-agent",
+     "openai",
+     "prd",
+     "product-management",
+     "react",
+     "typescript"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "MoritzPindorek/Five-Laws-of-AI-Agents",
+   "title": "MoritzPindorek/Five-Laws-of-AI-Agents",
+   "url": "https://github.com/MoritzPindorek/Five-Laws-of-AI-Agents",
+   "summary": "Independent philosophical research on the Five Laws of AI Agents, delegated authority, non-entitlement and corrigibility. Zenodo DOI: 10.5281/zenodo.24417028",
+   "published_at": "2026-11-21T13:23:05Z",
+   "metrics": {
+    "stars": 305,
+    "forks": 3,
+    "stars_delta": -15
+   },
+   "extra": {
+    "language": "HTML",
+    "license": "Apache-2.0",
+    "topics": []
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "51bodila/Gemini-TradingAgents",
+   "title": "51bodila/Gemini-TradingAgents",
+   "url": "https://github.com/51bodila/Gemini-TradingAgents",
+   "summary": "",
+   "published_at": "2026-11-25T22:47:29Z",
+   "metrics": {
+    "stars": 279,
+    "forks": 74,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "Python",
+    "license": "MIT",
+    "topics": []
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "Haruhi764/OmniCAD-Skill",
+   "title": "Haruhi764/OmniCAD-Skill",
+   "url": "https://github.com/Haruhi764/OmniCAD-Skill",
+   "summary": "Evidence-driven 2D CAD drafting and QA for editable DXF, AutoCAD DWG, and PDF",
+   "published_at": "2026-11-19T13:54:57Z",
+   "metrics": {
+    "stars": 274,
+    "forks": 41,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+     "2d-cad",
+     "agent-skills",
+     "ai-agents",
+     "ai-cad",
+     "autocad",
+     "automated-drafting",
+     "cad",
+     "cad-automation",
+     "civil-engineering",
+     "codex",
+     "codex-skills",
+     "dwg",
+     "dxf",
+     "engineering",
+     "engineering-drawing",
+     "llm",
+     "mechanical-engineering",
+     "openai",
+     "python",
+     "technical-drawing"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "pritamux/gridlines",
+   "title": "pritamux/gridlines",
+   "url": "https://github.com/pritamux/gridlines",
+   "summary": "An agent skill for alignment passes: draw guide lines down an interface, find every item that misses its line, fix the padding.",
+   "published_at": "2026-11-21T11:44:09Z",
+   "metrics": {
+    "stars": 262,
+    "forks": 10,
+    "stars_delta": 6
+   },
+   "extra": {
+    "language": "JavaScript",
+    "license": "MIT",
+    "topics": [
+     "agent-skills",
+     "claude-code",
+     "design-engineering",
+     "ui"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "blotato/contentskills",
+   "title": "blotato/contentskills",
+   "url": "https://github.com/blotato/contentskills",
+   "summary": "Content Skills for AI Agents: create videos, edit videos, full video editor, write scripts, 100+ themes & effects, post to social media, and create DM automations to turn views into sales.",
+   "published_at": "2026-11-21T17:15:13Z",
+   "metrics": {
+    "stars": 261,
+    "forks": 52,
+    "stars_delta": 48
+   },
+   "extra": {
+    "language": "JavaScript",
+    "license": "AGPL-3.0",
+    "topics": [
+     "agent-skills",
+     "ai-video-editing",
+     "claude-code",
+     "claude-skills",
+     "codex",
+     "video-editor"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "zou172866/Antigravity-agy-dart",
+   "title": "zou172866/Antigravity-agy-dart",
+   "url": "https://github.com/zou172866/Antigravity-agy-dart",
+   "summary": "Google Antigravity plugin that improves cache hits, keeps cache warm automatically, protects context quota, shows live context usage, rescues crashed sessions, and saves tokens.",
+   "published_at": "2026-11-20T12:39:45Z",
+   "metrics": {
+    "stars": 260,
+    "forks": 11,
+    "stars_delta": 25
+   },
+   "extra": {
+    "language": "JavaScript",
+    "license": "MIT",
+    "topics": [
+     "ai-coding",
+     "antigravity",
+     "antigravity-plugin",
+     "context-management",
+     "context-window",
+     "fts5",
+     "google-antigravity",
+     "kv-cache",
+     "mcp",
+     "mcp-server",
+     "performance",
+     "prompt-caching",
+     "ripgrep",
+     "token-optimization"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "LuminaBench/lumina-sfx",
+   "title": "LuminaBench/lumina-sfx",
+   "url": "https://github.com/LuminaBench/lumina-sfx",
+   "summary": "An offline sound studio for coding agents. Shape a single keypress or layer a coastal storm from 2,882 editable sound effects. Export WAVs for games, apps and videos.",
+   "published_at": "2026-11-21T14:22:03Z",
+   "metrics": {
+    "stars": 256,
+    "forks": 10,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "TypeScript",
+    "license": "NOASSERTION",
+    "topics": [
+     "agent-skills",
+     "foley",
+     "game-audio",
+     "sound-design",
+     "sound-effects",
+     "typescript",
+     "web-audio"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "jaredfreellm/FREELLM_INSTALL",
+   "title": "jaredfreellm/FREELLM_INSTALL",
+   "url": "https://github.com/jaredfreellm/FREELLM_INSTALL",
+   "summary": "One OpenAI-compatible endpoint for many free LLM tiers. Add your own provider keys, and the router picks a healthy model for each request, fails over when one is rate-limited, and tracks usage per key so you stay under every quota. Self-hosted, keys encrypted at rest. For personal experimentation.",
+   "published_at": "2026-11-22T19:44:33Z",
+   "metrics": {
+    "stars": 254,
+    "forks": 35,
+    "stars_delta": 1
+   },
+   "extra": {
+    "language": null,
+    "license": "MIT",
+    "topics": []
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "yzsind/mydb",
+   "title": "yzsind/mydb",
+   "url": "https://github.com/yzsind/mydb",
+   "summary": "A high-performance MySQL-compatible database for HTAP and AI agents  Mixed transactional and analytical workloads, with native AI retrieval.",
+   "published_at": "2026-11-16T22:52:44Z",
+   "metrics": {
+    "stars": 251,
+    "forks": 32,
+    "stars_delta": 10
+   },
+   "extra": {
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "topics": [
+     "agent",
+     "data",
+     "database",
+     "mysql",
+     "rag",
+     "rust"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "matheusmongarde/garimpo",
+   "title": "matheusmongarde/garimpo",
+   "url": "https://github.com/matheusmongarde/garimpo",
+   "summary": "Prospecção open source do Google Maps ao Pix: acha negócios no Maps, gera um site-prévia com o nome de cada um, conversa no WhatsApp e cobra por Pix, Mercado Pago ou Stripe. Pagou, fecha sozinho. Roda no seu PC, VPS ou Vercel, com API para agentes (Claude Code, Codex, n8n).",
+   "published_at": "2026-11-24T23:58:18Z",
+   "metrics": {
+    "stars": 248,
+    "forks": 75,
+    "stars_delta": 14
+   },
+   "extra": {
+    "language": "TypeScript",
+    "license": "MIT",
+    "topics": [
+     "ai-agents",
+     "brasil",
+     "claude-code",
+     "google-maps",
+     "google-maps-scraper",
+     "lead-generation",
+     "open-source",
+     "prospecting",
+     "whatsapp"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+   "title": "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+   "url": "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+   "summary": "Biosignal-guided reinforcement learning for LLM agents: offline organoid neural recordings as policy inputs in a Godot survival game, with paired evaluation.",
+   "published_at": "2026-11-24T02:39:01Z",
+   "metrics": {
+    "stars": 243,
+    "forks": 49,
+    "stars_delta": 44
+   },
+   "extra": {
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+     "biosignals",
+     "electrophysiology",
+     "godot",
+     "language-models",
+     "llm",
+     "llm-agents",
+     "microelectrode-arrays",
+     "neural-signals",
+     "organoid",
+     "reinforcement-learning",
+     "reproducible-research",
+     "survival-game"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "LIUFelix2004/dsh-workbuddy",
+   "title": "LIUFelix2004/dsh-workbuddy",
+   "url": "https://github.com/LIUFelix2004/dsh-workbuddy",
+   "summary": "Import WorkBuddy accounts into DeepSeek Harness as model providers: one route per account, full model list, per-account credit balance, and an automatic workaround for the gateway 11128 channel check.",
+   "published_at": "2026-11-20T11:22:44Z",
+   "metrics": {
+    "stars": 241,
+    "forks": 67,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "JavaScript",
+    "license": "MIT",
+    "topics": [
+     "codebuddy",
+     "deepseek-harness",
+     "dsh-plugin",
+     "llm",
+     "provider",
+     "workbuddy"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "AI-FanGe/A-MicroRobot-that-can-Rollerskate",
+   "title": "AI-FanGe/A-MicroRobot-that-can-Rollerskate",
+   "url": "https://github.com/AI-FanGe/A-MicroRobot-that-can-Rollerskate",
+   "summary": "A small desktop robot with LLM-based interactions and reinforcement learning capabilities that you can train to act as you want. And it can remember you！",
+   "published_at": "2026-11-25T10:29:04Z",
+   "metrics": {
+    "stars": 241,
+    "forks": 46,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "Python",
+    "license": "NOASSERTION",
+    "topics": []
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "Root0ne/gguf-radar",
+   "title": "Root0ne/gguf-radar",
+   "url": "https://github.com/Root0ne/gguf-radar",
+   "summary": "Checks LLM model files for hidden malware and poisoned chat templates without running them, and builds clean copies of GGUF files.",
+   "published_at": "2026-11-27T16:43:35Z",
+   "metrics": {
+    "stars": 235,
+    "forks": 21,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+     "cdr",
+     "chat-template",
+     "gguf",
+     "huggingface",
+     "llm-security",
+     "malware-analysis",
+     "safetensors",
+     "supply-chain-security",
+     "yara"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "idjqhs/gemini-pro-engine",
+   "title": "idjqhs/gemini-pro-engine",
+   "url": "https://github.com/idjqhs/gemini-pro-engine",
+   "summary": "Gemini Pro Engine: Multimodal LLM Orchestration, Semantic Tokenization, API Integration",
+   "published_at": "2026-11-26T21:48:26Z",
+   "metrics": {
+    "stars": 213,
+    "forks": 0,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "HTML",
+    "license": "MIT",
+    "topics": [
+     "free-gemini-api",
+     "gemini-api-free",
+     "gemini-api-key",
+     "gemini-free-api",
+     "gemini-pro",
+     "gemini-pro-1-5",
+     "gemini-pro-api",
+     "gemini-pro-vision",
+     "gemini-proxy",
+     "google-ai-studio"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "Godswill1234-ux/pursr-qa-tool",
+   "title": "Godswill1234-ux/pursr-qa-tool",
+   "url": "https://github.com/Godswill1234-ux/pursr-qa-tool",
+   "summary": "Pursr QA Tool: Visual QA, Browser Automation, Accessibility Audits, Screenshot Diffing, and MCP Tool",
+   "published_at": "2026-11-26T23:30:41Z",
+   "metrics": {
+    "stars": 212,
+    "forks": 0,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "HTML",
+    "license": "MIT",
+    "topics": [
+     "devtools",
+     "engineering-workflow",
+     "llm-review",
+     "markdown-to-pptx",
+     "mdpr",
+     "pixel-diff",
+     "powerpoint",
+     "presentation-tools",
+     "presentations",
+     "wcag"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "titisseptian-SS/omniroute-explorer",
+   "title": "titisseptian-SS/omniroute-explorer",
+   "url": "https://github.com/titisseptian-SS/omniroute-explorer",
+   "summary": "OmniRoute Explorer: Lightweight, Open-Access Routing Tool",
+   "published_at": "2026-11-26T22:49:29Z",
+   "metrics": {
+    "stars": 212,
+    "forks": 0,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "HTML",
+    "license": "MIT",
+    "topics": [
+     "ai-gateway",
+     "generative-ai",
+     "llm",
+     "omniroute",
+     "openai",
+     "python",
+     "streamlit"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "Ndarrr07/pro-llm-api-hub",
+   "title": "Ndarrr07/pro-llm-api-hub",
+   "url": "https://github.com/Ndarrr07/pro-llm-api-hub",
+   "summary": "Pro LLM API Hub: Structured Dataset of Large Language Model Interfaces",
+   "published_at": "2026-11-26T23:24:29Z",
+   "metrics": {
+    "stars": 211,
+    "forks": 0,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "HTML",
+    "license": null,
+    "topics": [
+     "ai-api",
+     "api-list",
+     "awesome-list",
+     "dataset",
+     "free-api",
+     "free-apis",
+     "free-llm",
+     "free-llm-api",
+     "free-resources",
+     "free-tier",
+     "gemini-api",
+     "generative-ai",
+     "groq",
+     "llm",
+     "llm-api",
+     "llm-apis",
+     "openai-compatible",
+     "openrouter",
+     "public-apis"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "thebodytheory01-commits/final-round-ai-desktop",
+   "title": "thebodytheory01-commits/final-round-ai-desktop",
+   "url": "https://github.com/thebodytheory01-commits/final-round-ai-desktop",
+   "summary": "Final Round AI Desktop: Real-Time Interview Coaching, Speech Transcription, and Response Suggestions",
+   "published_at": "2026-11-26T21:37:37Z",
+   "metrics": {
+    "stars": 211,
+    "forks": 0,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "HTML",
+    "license": "MIT",
+    "topics": [
+     "ai",
+     "ai-agent",
+     "ai-agents",
+     "ai-tools",
+     "claude-code",
+     "claude-skills",
+     "cluely",
+     "cluely-alternative",
+     "cluely-clone",
+     "final-round-ai",
+     "interview",
+     "interviewcoder",
+     "llm",
+     "meeting-assistant",
+     "note-taking",
+     "notes",
+     "open-source",
+     "trending-repositories"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "es-ine/mcp",
+   "title": "es-ine/mcp",
+   "url": "https://github.com/es-ine/mcp",
+   "summary": "MCP server connecting AI assistants to the Spanish National Statistics Institute (INE) public API. Enables access to official demographic, economic and social statistics, making it easy to search, retrieve and analyze reliable data using natural language.",
+   "published_at": "2026-11-26T08:25:48Z",
+   "metrics": {
+    "stars": 210,
+    "forks": 9,
+    "stars_delta": 8
+   },
+   "extra": {
+    "language": "Python",
+    "license": "EUPL-1.2",
+    "topics": []
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "CabreraDTM/repdix-telegram-database-bot",
+   "title": "CabreraDTM/repdix-telegram-database-bot",
+   "url": "https://github.com/CabreraDTM/repdix-telegram-database-bot",
+   "summary": "Repdix Telegram Database Bot - Community-Driven SQL Orchestrator with Local LLM Power",
+   "published_at": "2026-11-26T23:37:42Z",
+   "metrics": {
+    "stars": 210,
+    "forks": 0,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "HTML",
+    "license": "MIT",
+    "topics": [
+     "aiogram-bot",
+     "anilist",
+     "anilist-api",
+     "anilist-client",
+     "anilist-python",
+     "anilist-tracker",
+     "anime",
+     "data-broker",
+     "gdpr",
+     "graphql",
+     "llm-tools",
+     "osint",
+     "text-to-sql",
+     "text-to-sql-data-analytics"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "uxpilot-ai/frontend-design-skill",
+   "title": "uxpilot-ai/frontend-design-skill",
+   "url": "https://github.com/uxpilot-ai/frontend-design-skill",
+   "summary": "Free frontend design skill for Claude Code, Codex and Cursor: designs your UI on a UX Pilot canvas, then builds it in your code",
+   "published_at": "2026-11-25T19:40:33Z",
+   "metrics": {
+    "stars": 194,
+    "forks": 4,
+    "stars_delta": -2
+   },
+   "extra": {
+    "language": null,
+    "license": "Apache-2.0",
+    "topics": [
+     "agent-skills",
+     "claude-code",
+     "claude-skills",
+     "codex",
+     "cursor",
+     "design-to-code",
+     "frontend-design",
+     "mcp",
+     "ui-design",
+     "web-design"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "w1ccc/sap-data-mcp",
+   "title": "w1ccc/sap-data-mcp",
+   "url": "https://github.com/w1ccc/sap-data-mcp",
+   "summary": "Read-only MCP servers that let AI assistants query SAP S/4HANA through RFC/BAPI, private-cloud OData and public-cloud released APIs. Every call audited; credentials stay local.",
+   "published_at": "2026-11-20T15:15:23Z",
+   "metrics": {
+    "stars": 192,
+    "forks": 0,
+    "stars_delta": 6
+   },
+   "extra": {
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+     "ai-agents",
+     "bapi",
+     "erp",
+     "llm",
+     "mcp",
+     "mcp-server",
+     "model-context-protocol",
+     "odata",
+     "pyrfc",
+     "python",
+     "rfc",
+     "s4hana",
+     "sap",
+     "sap-s4hana"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "ankurmans/caldrin-search-oss",
+   "title": "ankurmans/caldrin-search-oss",
+   "url": "https://github.com/ankurmans/caldrin-search-oss",
+   "summary": "SEO and AI-visibility platform with an MCP server. Self-host on Cloudflare with your own provider keys.",
+   "published_at": "2026-11-25T06:18:10Z",
+   "metrics": {
+    "stars": 187,
+    "forks": 5,
+    "stars_delta": 45
+   },
+   "extra": {
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "topics": [
+     "aeo",
+     "ai-visibility",
+     "cloudflare-workers",
+     "mcp",
+     "rank-tracking",
+     "self-hosted",
+     "seo"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "yijiejiang/kaogong-school",
+   "title": "yijiejiang/kaogong-school",
+   "url": "https://github.com/yijiejiang/kaogong-school",
+   "summary": "本地优先的考公（公务员考试 / 国考 / 省考）多智能体 AI 学习系统：资料解析、知识挖掘、技能地图、RAG 问答、AI 出卷改卷与学情闭环。Self-hosted AI tutor for Chinese civil service exam prep.",
+   "published_at": "2026-11-16T10:01:26Z",
+   "metrics": {
+    "stars": 185,
+    "forks": 1,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+     "ai-agents",
+     "ai-tutor",
+     "civil-service-exam",
+     "deepseek",
+     "edtech",
+     "education",
+     "exam-prep",
+     "fastapi",
+     "gongkao",
+     "google-adk",
+     "kaogong",
+     "litellm",
+     "llm",
+     "multi-agent",
+     "nextjs",
+     "ollama",
+     "openai-compatible",
+     "rag",
+     "study-assistant",
+     "swiftui"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "shnfatih-hash/devlet-arsivleri-soykutugu",
+   "title": "shnfatih-hash/devlet-arsivleri-soykutugu",
+   "url": "https://github.com/shnfatih-hash/devlet-arsivleri-soykutugu",
+   "summary": "e-Devlet Alt-Üst Soy Bilgisi + T.C. Cumhurbaşkanlığı Devlet Arşivleri (Osmanlı & Cumhuriyet) üzerinden 1500'lere kadar 1:1 kanıtlı soy kütüğü ve köy tarihi araştırma becerisi (Google Antigravity / Claude / MCP Skill)",
+   "published_at": "2026-11-22T10:51:47Z",
+   "metrics": {
+    "stars": 179,
+    "forks": 18,
+    "stars_delta": 12
+   },
+   "extra": {
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+     "agent-skills",
+     "antigravity",
+     "chrome-devtools-mcp",
+     "devlet-arsivleri",
+     "edevlet",
+     "genealogy",
+     "osmanli-arsivi",
+     "ottoman-history",
+     "soy-agaci",
+     "soykutugu"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "ccarter01011/traxagent-claude-plugin",
+   "title": "ccarter01011/traxagent-claude-plugin",
+   "url": "https://github.com/ccarter01011/traxagent-claude-plugin",
+   "summary": "Ask Claude, ChatGPT, Claude Code, Cursor or VS Code who spent your AI budget and what to fix. TraxAgent's read-only MCP server and Claude Code plugin.",
+   "published_at": "2026-11-17T16:45:33Z",
+   "metrics": {
+    "stars": 171,
+    "forks": 0,
+    "stars_delta": -2
+   },
+   "extra": {
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+     "ai-cost",
+     "ai-governance",
+     "anthropic",
+     "chatgpt",
+     "claude",
+     "claude-code",
+     "claude-code-plugin",
+     "cursor",
+     "finops",
+     "gemini",
+     "llm",
+     "mcp",
+     "model-context-protocol",
+     "openai"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "7wdn/7paws",
+   "title": "7wdn/7paws",
+   "url": "https://github.com/7wdn/7paws",
+   "summary": "Windows 与 macOS 的 3D 桌面小猫桌宠：响应全局键鼠、敲键追光标、摸猫呼噜；支持照片取色或 AI（内置 MCP）定制专属猫咪，闲置后睡觉。",
+   "published_at": "2026-11-22T15:40:42Z",
+   "metrics": {
+    "stars": 166,
+    "forks": 27,
+    "stars_delta": 11
+   },
+   "extra": {
+    "language": "Rust",
+    "license": "MIT",
+    "topics": [
+     "ai",
+     "cat",
+     "customization",
+     "desktop-pet",
+     "macos",
+     "mcp",
+     "rust",
+     "tauri",
+     "threejs",
+     "typescript",
+     "vite",
+     "webgl",
+     "windows"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "open-agent-infra/RSInfer",
+   "title": "open-agent-infra/RSInfer",
+   "url": "https://github.com/open-agent-infra/RSInfer",
+   "summary": "An RSI-Native LLM Serving Engine for Live, Compositional, and Safe Self-Improvement",
+   "published_at": "2026-11-20T19:50:44Z",
+   "metrics": {
+    "stars": 162,
+    "forks": 10,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "Python",
+    "license": "Apache-2.0",
+    "topics": []
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "duzhenxun/pop-agent",
+   "title": "duzhenxun/pop-agent",
+   "url": "https://github.com/duzhenxun/pop-agent",
+   "summary": "PopAgent local web UI for your coding agents: watch the reasoning stream, cut in with a correction mid-turn, manage models and tools. Works with pi, Codex, Claude Code, OpenCode and DSH. Sessions stay the engine's own files — no database, no account.",
+   "published_at": "2026-11-23T18:46:31Z",
+   "metrics": {
+    "stars": 158,
+    "forks": 1,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "TypeScript",
+    "license": "MIT",
+    "topics": [
+     "agent-ui",
+     "agentweb",
+     "agentwebui",
+     "codex",
+     "coding-agent",
+     "llm",
+     "local-first",
+     "opencode",
+     "pi-agent",
+     "popagent",
+     "self-hosted",
+     "web-ui"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "Ssbullock/pcb-layout-llm",
+   "title": "Ssbullock/pcb-layout-llm",
+   "url": "https://github.com/Ssbullock/pcb-layout-llm",
+   "summary": "Fine-tuned Qwen2.5-Coder-32B (SFT + GRPO) for KiCad PCB architectural layout planning, routing strategy, and 23-board frontier benchmark",
+   "published_at": "2026-11-17T19:27:21Z",
+   "metrics": {
+    "stars": 157,
+    "forks": 14,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "Python",
+    "license": null,
+    "topics": []
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "CybeDefend/cybedefend",
+   "title": "CybeDefend/cybedefend",
+   "url": "https://github.com/CybeDefend/cybedefend",
+   "summary": "Agentic ASPM, the open source Snyk alternative. A full security audit in one command",
+   "published_at": "2026-11-23T15:36:06Z",
+   "metrics": {
+    "stars": 155,
+    "forks": 17,
+    "stars_delta": 30
+   },
+   "extra": {
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "topics": [
+     "ai-agents",
+     "appsec",
+     "aspm",
+     "coding-agents",
+     "devsecops",
+     "mcp",
+     "open-source",
+     "sarif",
+     "sast",
+     "sca",
+     "secrets-detection",
+     "security",
+     "self-hosted",
+     "snyk-alternative"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "hackclub/orchard",
+   "title": "hackclub/orchard",
+   "url": "https://github.com/hackclub/orchard",
+   "summary": "Open-source, self-hosted Deployment Platform. Deploy from Git to your own server with one command.",
+   "published_at": "2026-11-17T03:13:58Z",
+   "metrics": {
+    "stars": 153,
+    "forks": 15,
+    "stars_delta": 6
+   },
+   "extra": {
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "topics": [
+     "deployment",
+     "docker",
+     "hackclub",
+     "homelab",
+     "kubernetes",
+     "mcp",
+     "paas",
+     "paas-devops",
+     "postgresql",
+     "self-hosted",
+     "selfhosted"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "yiyihuohuo/WMPFWorkbench-go",
+   "title": "yiyihuohuo/WMPFWorkbench-go",
+   "url": "https://github.com/yiyihuohuo/WMPFWorkbench-go",
+   "summary": "脱离微信独立运行、支持 MCP 的小程序工作台",
+   "published_at": "2026-11-16T10:58:44Z",
+   "metrics": {
+    "stars": 152,
+    "forks": 92,
+    "stars_delta": 13
+   },
+   "extra": {
+    "language": "Go",
+    "license": "Apache-2.0",
+    "topics": []
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "neokrasav4ik/aibrush",
+   "title": "neokrasav4ik/aibrush",
+   "url": "https://github.com/neokrasav4ik/aibrush",
+   "summary": "Painting engine for LLMs: real oil brush, paint and canvas",
+   "published_at": "2026-11-16T19:15:40Z",
+   "metrics": {
+    "stars": 143,
+    "forks": 27,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "Python",
+    "license": "AGPL-3.0",
+    "topics": []
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "CodeGeek04/agent-desktop-fleet",
+   "title": "CodeGeek04/agent-desktop-fleet",
+   "url": "https://github.com/CodeGeek04/agent-desktop-fleet",
+   "summary": "Run many lightweight sandboxed Linux desktops for AI agents on your own computer: microVMs, MCP tools and a live console",
+   "published_at": "2026-11-27T12:19:13Z",
+   "metrics": {
+    "stars": 142,
+    "forks": 10,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "Go",
+    "license": "Apache-2.0",
+    "topics": [
+     "ai-agents",
+     "computer-use",
+     "mcp",
+     "microvm",
+     "model-context-protocol",
+     "sandbox"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "krispuckett/rounds",
+   "title": "krispuckett/rounds",
+   "url": "https://github.com/krispuckett/rounds",
+   "summary": "A local canvas of everything your Claude Code sessions make.",
+   "published_at": "2026-11-20T05:05:28Z",
+   "metrics": {
+    "stars": 138,
+    "forks": 11,
+    "stars_delta": 1
+   },
+   "extra": {
+    "language": "TypeScript",
+    "license": "MIT",
+    "topics": [
+     "canvas",
+     "claude-code",
+     "design",
+     "mcp"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "ankurmans/vertov-screen-recorder",
+   "title": "ankurmans/vertov-screen-recorder",
+   "url": "https://github.com/ankurmans/vertov-screen-recorder",
+   "summary": "Open-source screen recorder and video messaging for Show-First Work.",
+   "published_at": "2026-11-21T13:22:12Z",
+   "metrics": {
+    "stars": 134,
+    "forks": 1,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "topics": [
+     "ai-agents",
+     "cloudflare-workers",
+     "loom-alternative",
+     "mcp",
+     "screen-recorder",
+     "self-hosted",
+     "video-messaging"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "enwove/flyx",
+   "title": "enwove/flyx",
+   "url": "https://github.com/enwove/flyx",
+   "summary": "FLYX is a Zero-dependency local LLM inference engine in a ~50 MB binary — native long context, tuned per GPU, built-in speculative decoding and web dashboard.",
+   "published_at": "2026-11-23T08:48:17Z",
+   "metrics": {
+    "stars": 134,
+    "forks": 23,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "C++",
+    "license": "Apache-2.0",
+    "topics": [
+     "anthropic-api",
+     "cpp",
+     "cuda",
+     "gguf",
+     "inference",
+     "llm",
+     "local-llm",
+     "long-context",
+     "openai-api",
+     "speculative-decoding"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "sthamann/awesome-agentic-commerce",
+   "title": "sthamann/awesome-agentic-commerce",
+   "url": "https://github.com/sthamann/awesome-agentic-commerce",
+   "summary": "Curated and updated daily: agentic commerce protocols (UCP, ACP, AP2, MCP, x402), SDKs, payment providers, open source implementations and the latest news.",
+   "published_at": "2026-11-24T09:15:27Z",
+   "metrics": {
+    "stars": 132,
+    "forks": 4,
+    "stars_delta": 1
+   },
+   "extra": {
+    "language": null,
+    "license": "CC0-1.0",
+    "topics": [
+     "acp",
+     "agentic-commerce",
+     "ai-agents",
+     "ap2",
+     "awesome",
+     "awesome-list",
+     "ecommerce",
+     "mcp",
+     "ucp",
+     "x402"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "mbzuai-oryx/LoopedWSP",
+   "title": "mbzuai-oryx/LoopedWSP",
+   "url": "https://github.com/mbzuai-oryx/LoopedWSP",
+   "summary": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+   "published_at": "2026-11-23T06:25:04Z",
+   "metrics": {
+    "stars": 130,
+    "forks": 21,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+     "algorithmic-reasoning",
+     "claude",
+     "interpretability",
+     "llm",
+     "looped-transformer",
+     "maze-hard",
+     "mechanistic-interpretability",
+     "no-training",
+     "reasoning",
+     "sudoku",
+     "tower-of-hanoi",
+     "transformers",
+     "weight-space-programming"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "alesha-pro/inference-optimization-playbook",
+   "title": "alesha-pro/inference-optimization-playbook",
+   "url": "https://github.com/alesha-pro/inference-optimization-playbook",
+   "summary": "97 tested hypotheses on making huge MoE LLMs fast on consumer GPUs (4x RTX 3090 + experts in RAM): what worked, what failed and why. A playbook for people and a ready skill for coding agents.",
+   "published_at": "2026-11-20T22:17:50Z",
+   "metrics": {
+    "stars": 124,
+    "forks": 24,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+     "agent-skills",
+     "llama-cpp",
+     "llm-inference",
+     "local-llm",
+     "mixture-of-experts",
+     "rtx-3090",
+     "speculative-decoding"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "hiruhiru2005/sync-strata",
+   "title": "hiruhiru2005/sync-strata",
+   "url": "https://github.com/hiruhiru2005/sync-strata",
+   "summary": "A one-click local LLM app for Windows and Linux: Qwen3.8-Flash-Next with the Sync quantizations (XS, S, M), based on Strata.",
+   "published_at": "2026-11-16T13:05:32Z",
+   "metrics": {
+    "stars": 120,
+    "forks": 9,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": "JavaScript",
+    "license": "MIT",
+    "topics": [
+     "cuda",
+     "linux",
+     "llm",
+     "local-llm",
+     "quantization",
+     "qwen",
+     "rocm",
+     "windows"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "github_search",
+   "id": "ivangorbov55-web/virtual-card-usdt-qwen4-max-ernie55-hybrid-router-vcc",
+   "title": "ivangorbov55-web/virtual-card-usdt-qwen4-max-ernie55-hybrid-router-vcc",
+   "url": "https://github.com/ivangorbov55-web/virtual-card-usdt-qwen4-max-ernie55-hybrid-router-vcc",
+   "summary": "Leveraging the surge in cost-efficient open-weights releases (Qwen4-Max Preview / ERNIE 5.5 Flash Preview), this guide explains how to prevent auto-reload bank freezes and cascading account bans across hybrid LLM routers (OpenRouter / Together AI / ChatGPT) using CoreGold USDT Virtual Cards (VCC).",
+   "published_at": "2026-11-16T10:03:41Z",
+   "metrics": {
+    "stars": 115,
+    "forks": 1,
+    "stars_delta": null
+   },
+   "extra": {
+    "language": null,
+    "license": null,
+    "topics": [
+     "card",
+     "card-game",
+     "chatgtp",
+     "claude",
+     "qwen"
+    ]
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "thinkingmachines/Inkling-2-Mini",
+   "title": "thinkingmachines/Inkling-2-Mini",
+   "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+   "summary": "",
+   "published_at": "2026-11-17T00:26:57Z",
+   "metrics": {
+    "likes": 6610,
+    "downloads": 177012,
+    "trending_score": 853,
+    "likes_delta": 147
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "unsloth/Inkling-2-Mini-GGUF",
+   "title": "unsloth/Inkling-2-Mini-GGUF",
+   "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+   "summary": "",
+   "published_at": "2026-11-20T13:09:48Z",
+   "metrics": {
+    "likes": 1691,
+    "downloads": 3621301,
+    "trending_score": 789,
+    "likes_delta": 80
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": null
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+   "title": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+   "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+   "summary": "",
+   "published_at": "2026-11-24T16:32:20Z",
+   "metrics": {
+    "likes": 736,
+    "downloads": 473980,
+    "trending_score": 605,
+    "likes_delta": 99
+   },
+   "extra": {
+    "pipeline_tag": "text-generation",
+    "library": "llama.cpp"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+   "title": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+   "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+   "summary": "",
+   "published_at": "2026-11-20T20:42:23Z",
+   "metrics": {
+    "likes": 1105,
+    "downloads": 1297386,
+    "trending_score": 433.29999999999995,
+    "likes_delta": 69
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": null
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+   "title": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+   "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+   "summary": "",
+   "published_at": "2026-11-26T13:01:01Z",
+   "metrics": {
+    "likes": 364,
+    "downloads": 97896,
+    "trending_score": 278,
+    "likes_delta": 94
+   },
+   "extra": {
+    "pipeline_tag": "text-generation",
+    "library": "gguf"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "baidu/ERNIE-5.5-Flash-Preview",
+   "title": "baidu/ERNIE-5.5-Flash-Preview",
+   "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+   "summary": "",
+   "published_at": "2026-11-23T09:00:29Z",
+   "metrics": {
+    "likes": 431,
+    "downloads": 3585,
+    "trending_score": 119,
+    "likes_delta": 39
+   },
+   "extra": {
+    "pipeline_tag": "text-generation",
+    "library": "transformers"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "strata-engine/Inkling-2-Mini-Strata",
+   "title": "strata-engine/Inkling-2-Mini-Strata",
+   "url": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata",
+   "summary": "",
+   "published_at": "2026-11-21T18:46:06Z",
+   "metrics": {
+    "likes": 351,
+    "downloads": 5018,
+    "trending_score": 118,
+    "likes_delta": 50
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": null
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "Qwen/Qwen3.8-27B",
+   "title": "Qwen/Qwen3.8-27B",
+   "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+   "summary": "",
+   "published_at": "2026-08-05T08:22:59Z",
+   "metrics": {
+    "likes": 21997,
+    "downloads": 5595700,
+    "trending_score": 110.5,
+    "likes_delta": 67
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "ai-sage/GigaChat4-708B-A41B",
+   "title": "ai-sage/GigaChat4-708B-A41B",
+   "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+   "summary": "",
+   "published_at": "2026-11-20T12:15:30Z",
+   "metrics": {
+    "likes": 146,
+    "downloads": 644,
+    "trending_score": 109,
+    "likes_delta": 32
+   },
+   "extra": {
+    "pipeline_tag": "text-generation",
+    "library": null
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
+   "title": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
+   "url": "https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF",
+   "summary": "",
+   "published_at": "2026-11-23T05:14:32Z",
+   "metrics": {
+    "likes": 377,
+    "downloads": 22971,
+    "trending_score": 108.5,
+    "likes_delta": 36
+   },
+   "extra": {
+    "pipeline_tag": "text-generation",
+    "library": "gguf"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
+   "title": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
+   "url": "https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF",
+   "summary": "",
+   "published_at": "2026-11-20T01:27:15Z",
+   "metrics": {
+    "likes": 284,
+    "downloads": 39569,
+    "trending_score": 87.5,
+    "likes_delta": 32
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": "gguf"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+   "title": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+   "url": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+   "summary": "",
+   "published_at": "2026-09-01T07:01:09Z",
+   "metrics": {
+    "likes": 4509,
+    "downloads": 1956180,
+    "trending_score": 77.5,
+    "likes_delta": 38
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": null
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "harness-hub/Qwen3.8-27B-pi-adapted",
+   "title": "harness-hub/Qwen3.8-27B-pi-adapted",
+   "url": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted",
+   "summary": "",
+   "published_at": "2026-11-16T06:52:31Z",
+   "metrics": {
+    "likes": 1226,
+    "downloads": 4528,
+    "trending_score": 76,
+    "likes_delta": 35
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": "peft"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "inclusionAI/LingSante-3.1-flash",
+   "title": "inclusionAI/LingSante-3.1-flash",
+   "url": "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
+   "summary": "",
+   "published_at": "2026-11-19T04:30:30Z",
+   "metrics": {
+    "likes": 280,
+    "downloads": 2606,
+    "trending_score": 71.5,
+    "likes_delta": 26
+   },
+   "extra": {
+    "pipeline_tag": "text-generation",
+    "library": null
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "KRAFTON/Raon-1-mini",
+   "title": "KRAFTON/Raon-1-mini",
+   "url": "https://huggingface.co/KRAFTON/Raon-1-mini",
+   "summary": "",
+   "published_at": "2026-11-24T13:17:11Z",
+   "metrics": {
+    "likes": 229,
+    "downloads": 1951,
+    "trending_score": 71.5,
+    "likes_delta": 28
+   },
+   "extra": {
+    "pipeline_tag": "text-generation",
+    "library": "transformers"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "Aleph-Alpha/Kolibri-1.1",
+   "title": "Aleph-Alpha/Kolibri-1.1",
+   "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1",
+   "summary": "",
+   "published_at": "2026-11-20T09:01:10Z",
+   "metrics": {
+    "likes": 239,
+    "downloads": 2072,
+    "trending_score": 69,
+    "likes_delta": 20
+   },
+   "extra": {
+    "pipeline_tag": "text-generation",
+    "library": "vllm"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "title": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "summary": "",
+   "published_at": "2026-10-17T02:40:38Z",
+   "metrics": {
+    "likes": 6863,
+    "downloads": 552769,
+    "trending_score": 68,
+    "likes_delta": 45
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "sensenova/SenseNova-Loop-9B",
+   "title": "sensenova/SenseNova-Loop-9B",
+   "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
+   "summary": "",
+   "published_at": "2026-11-17T10:16:41Z",
+   "metrics": {
+    "likes": 850,
+    "downloads": 4591,
+    "trending_score": 67.5,
+    "likes_delta": 29
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+   "title": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+   "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+   "summary": "",
+   "published_at": "2026-08-16T13:18:55Z",
+   "metrics": {
+    "likes": 2780,
+    "downloads": 4711632,
+    "trending_score": 65.5,
+    "likes_delta": 47
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+   "title": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+   "url": "https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+   "summary": "",
+   "published_at": "2026-11-24T19:55:14Z",
+   "metrics": {
+    "likes": 201,
+    "downloads": 37934,
+    "trending_score": 56.5,
+    "likes_delta": 35
+   },
+   "extra": {
+    "pipeline_tag": "text-generation",
+    "library": "llama.cpp"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "unsloth/Qwen3.8-Flash-Next-GGUF",
+   "title": "unsloth/Qwen3.8-Flash-Next-GGUF",
+   "url": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
+   "summary": "",
+   "published_at": "2026-08-26T12:29:32Z",
+   "metrics": {
+    "likes": 1999,
+    "downloads": 4816695,
+    "trending_score": 56,
+    "likes_delta": null
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": null
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "thinkingmachines/Inkling-2-Small",
+   "title": "thinkingmachines/Inkling-2-Small",
+   "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+   "summary": "",
+   "published_at": "2026-11-04T19:51:05Z",
+   "metrics": {
+    "likes": 1601,
+    "downloads": 111424,
+    "trending_score": 56,
+    "likes_delta": 39
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "tencent/Hy4-flash",
+   "title": "tencent/Hy4-flash",
+   "url": "https://huggingface.co/tencent/Hy4-flash",
+   "summary": "",
+   "published_at": "2026-11-17T03:44:46Z",
+   "metrics": {
+    "likes": 802,
+    "downloads": 13848,
+    "trending_score": 55.5,
+    "likes_delta": 24
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "inclusionAI/LingSante-3.1-air-VL",
+   "title": "inclusionAI/LingSante-3.1-air-VL",
+   "url": "https://huggingface.co/inclusionAI/LingSante-3.1-air-VL",
+   "summary": "",
+   "published_at": "2026-11-19T04:31:06Z",
+   "metrics": {
+    "likes": 220,
+    "downloads": 5790,
+    "trending_score": 52,
+    "likes_delta": 24
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": null
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "MemTensor/MemT-1.0-Pro",
+   "title": "MemTensor/MemT-1.0-Pro",
+   "url": "https://huggingface.co/MemTensor/MemT-1.0-Pro",
+   "summary": "",
+   "published_at": "2026-11-20T13:14:57Z",
+   "metrics": {
+    "likes": 217,
+    "downloads": 1718,
+    "trending_score": 52,
+    "likes_delta": 39
+   },
+   "extra": {
+    "pipeline_tag": "text-generation",
+    "library": "transformers"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "llamaindex/OCRia-1",
+   "title": "llamaindex/OCRia-1",
+   "url": "https://huggingface.co/llamaindex/OCRia-1",
+   "summary": "",
+   "published_at": "2026-11-13T21:52:49Z",
+   "metrics": {
+    "likes": 190,
+    "downloads": 1554,
+    "trending_score": 50.5,
+    "likes_delta": 28
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+   "title": "meta-llama/Meta-Llama-3-8B-Instruct",
+   "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+   "summary": "",
+   "published_at": "2024-04-17T09:35:12Z",
+   "metrics": {
+    "likes": 6843,
+    "downloads": 506024,
+    "trending_score": 48,
+    "likes_delta": 60
+   },
+   "extra": {
+    "pipeline_tag": "text-generation",
+    "library": "transformers"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "ai-sage/GigaChat4-37B-A4B",
+   "title": "ai-sage/GigaChat4-37B-A4B",
+   "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+   "summary": "",
+   "published_at": "2026-11-20T14:13:00Z",
+   "metrics": {
+    "likes": 137,
+    "downloads": 815,
+    "trending_score": 46,
+    "likes_delta": 49
+   },
+   "extra": {
+    "pipeline_tag": "text-generation",
+    "library": null
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "nokeepai/Inkling-2-Mini-Unbound-GGUF",
+   "title": "nokeepai/Inkling-2-Mini-Unbound-GGUF",
+   "url": "https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound-GGUF",
+   "summary": "",
+   "published_at": "2026-11-21T18:54:15Z",
+   "metrics": {
+    "likes": 187,
+    "downloads": 201324,
+    "trending_score": 44.5,
+    "likes_delta": 38
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": "gguf"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+   "title": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+   "url": "https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+   "summary": "",
+   "published_at": "2026-07-19T04:33:55Z",
+   "metrics": {
+    "likes": 2281,
+    "downloads": 2158052,
+    "trending_score": 43,
+    "likes_delta": 24
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": null
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "ai-sage/GigaChat4-37B-A4B-GGUF",
+   "title": "ai-sage/GigaChat4-37B-A4B-GGUF",
+   "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B-GGUF",
+   "summary": "",
+   "published_at": "2026-11-22T23:04:23Z",
+   "metrics": {
+    "likes": 152,
+    "downloads": 33384,
+    "trending_score": 42,
+    "likes_delta": null
+   },
+   "extra": {
+    "pipeline_tag": "text-generation",
+    "library": "gguf"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
+   "title": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
+   "url": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
+   "summary": "",
+   "published_at": "2026-10-18T04:11:31Z",
+   "metrics": {
+    "likes": 854,
+    "downloads": 11249,
+    "trending_score": 41,
+    "likes_delta": null
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hf_models",
+   "id": "Qwen/Qwen3.8-Flash-Next",
+   "title": "Qwen/Qwen3.8-Flash-Next",
+   "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+   "summary": "",
+   "published_at": "2026-08-24T08:24:59Z",
+   "metrics": {
+    "likes": 7640,
+    "downloads": 886446,
+    "trending_score": 40.5,
+    "likes_delta": 26
+   },
+   "extra": {
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50676390",
+   "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+   "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+   "summary": "",
+   "published_at": "2026-11-28T10:37:40Z",
+   "metrics": {
+    "points": 899,
+    "comments": 343
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50676390"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50678901",
+   "title": "Silently degrading the model's capabilities is sabotage",
+   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
+   "summary": "",
+   "published_at": "2026-11-28T15:55:54Z",
+   "metrics": {
+    "points": 606,
+    "comments": 248
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50678901"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50672565",
+   "title": "Google's DeepCrossAttention achieves comparable model quality up to 3x faster",
+   "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
+   "summary": "",
+   "published_at": "2026-11-27T23:06:29Z",
+   "metrics": {
+    "points": 597,
+    "comments": 206
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50672565"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50676752",
+   "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
+   "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+   "summary": "",
+   "published_at": "2026-11-28T11:57:04Z",
+   "metrics": {
+    "points": 255,
+    "comments": 82
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50676752"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50681616",
+   "title": "Show HN: I made a tiny live replica of SFO",
+   "url": "https://tinysfo.com/",
+   "summary": "",
+   "published_at": "2026-11-28T20:19:37Z",
+   "metrics": {
+    "points": 245,
+    "comments": 93
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50681616"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50669673",
+   "title": "Show HN: DragDropMath – Learn math by feel",
+   "url": "https://dragdropmath.com/",
+   "summary": "",
+   "published_at": "2026-11-27T17:56:28Z",
+   "metrics": {
+    "points": 169,
+    "comments": 48
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50669673"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50677091",
+   "title": "Show HN: Luciole Mono – terminal font designed for legibility",
+   "url": "https://scriptor-pro.github.io/luciole-mono/",
+   "summary": "",
+   "published_at": "2026-11-28T12:50:15Z",
+   "metrics": {
+    "points": 156,
+    "comments": 59
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50677091"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50667062",
+   "title": "Making a 3D fantasy map like a 16th-Century atlas",
+   "url": "https://www.spritefusion.com/blog/making-a-fantasy-map-like-a-16th-century-atlas",
+   "summary": "",
+   "published_at": "2026-11-27T14:02:52Z",
+   "metrics": {
+    "points": 132,
+    "comments": 18
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50667062"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50670841",
+   "title": "The AT&T Unix PC (3B1) VM",
+   "url": "https://virtuallyfun.com/2026/11/22/the-ultimate-att-unix-pc-3b1-vm-w-tcp-ip-and-apps/",
+   "summary": "",
+   "published_at": "2026-11-27T19:40:33Z",
+   "metrics": {
+    "points": 88,
+    "comments": 15
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50670841"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50667452",
+   "title": "Show HN: I restored Palm's last device, and brought its OS to other platforms",
+   "url": "https://www.webosarchive.org/pivot/2026/11/27/the-story-so-far/",
+   "summary": "",
+   "published_at": "2026-11-27T14:37:02Z",
+   "metrics": {
+    "points": 85,
+    "comments": 30
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50667452"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50671651",
+   "title": "SessionGraph: Visualize all your coding agent sessions in one interactive graph",
+   "url": "https://sessiongraph.ai/",
+   "summary": "",
+   "published_at": "2026-11-27T21:07:34Z",
+   "metrics": {
+    "points": 79,
+    "comments": 33
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50671651"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50680841",
+   "title": "\"This message has been on the screen for almost two hours now.\"",
+   "url": "https://unsung.aresluna.org/this-message-has-been-on-the-screen-for-almost-two-hours-now/",
+   "summary": "",
+   "published_at": "2026-11-28T18:57:47Z",
+   "metrics": {
+    "points": 63,
+    "comments": 56
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50680841"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50670443",
+   "title": "Show HN: Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10",
+   "url": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
+   "summary": "",
+   "published_at": "2026-11-27T18:59:55Z",
+   "metrics": {
+    "points": 62,
+    "comments": 15
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50670443"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50681474",
+   "title": "Language Modeling Is Compression [pdf]",
+   "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/3cbf627fa24fb6cb576e04e689b9428b-Paper-Conference.pdf",
+   "summary": "",
+   "published_at": "2026-11-28T20:03:12Z",
+   "metrics": {
+    "points": 62,
+    "comments": 15
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50681474"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50677822",
+   "title": "The AI-designed USB-C LTE Modem is built, and it makes calls",
+   "url": "https://koppar.ai/blog/lte-modem-bring-up/",
+   "summary": "",
+   "published_at": "2026-11-28T14:06:19Z",
+   "metrics": {
+    "points": 47,
+    "comments": 36
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50677822"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50670088",
+   "title": "Euclidean geometry in the asymptotic spectrum of tensors [pdf]",
+   "url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+   "summary": "",
+   "published_at": "2026-11-27T18:28:29Z",
+   "metrics": {
+    "points": 43,
+    "comments": 8
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50670088"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50674489",
+   "title": "Claude silently added rules to ignore users skintone preferences in our app",
+   "url": "https://twitter.com/jakozloski/status/2126281598517576049",
+   "summary": "",
+   "published_at": "2026-11-28T03:55:15Z",
+   "metrics": {
+    "points": 39,
+    "comments": 18
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50674489"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50673018",
+   "title": "Show HN: A 52 KB WebAssembly engine that runs Qwen3.5-2B in a browser tab",
+   "url": "https://tesseracted.com/experiments-llm-os/",
+   "summary": "",
+   "published_at": "2026-11-28T00:16:59Z",
+   "metrics": {
+    "points": 36,
+    "comments": 11
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50673018"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50675069",
+   "title": "Google adding official Google AI plan support to Pi coding agent",
+   "url": "https://github.com/earendil-works/pi/pull/12614",
+   "summary": "",
+   "published_at": "2026-11-28T05:42:49Z",
+   "metrics": {
+    "points": 30,
+    "comments": 6
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50675069"
+   },
+   "also_in": []
+  },
+  {
+   "source": "hn",
+   "id": "50671320",
+   "title": "Spitting in the Face of Glaude",
+   "url": "https://www.tracingwoodgrains.com/p/spitting-in-the-face-of-glaude",
+   "summary": "",
+   "published_at": "2026-11-27T20:27:21Z",
+   "metrics": {
+    "points": 30,
+    "comments": 1
+   },
+   "extra": {
+    "discussion": "https://news.ycombinator.com/item?id=50671320"
+   },
+   "also_in": []
+  },
+  {
+   "source": "rss",
+   "id": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+   "title": "Anthropic denies that Claude is ‘trained to sabotage work’",
+   "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+   "summary": "Anthropic has been trying to address accusations that the company’s chatbot Claude is sabotaging certain types of work.",
+   "published_at": "2026-11-28T20:45:00Z",
+   "metrics": {},
+   "extra": {
+    "feed": "TechCrunch AI"
+   },
+   "also_in": []
+  },
+  {
+   "source": "rss",
+   "id": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
+   "title": "Samsung is testing a feature that changes the angle of photos you’ve already taken",
+   "url": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
+   "summary": "Android Authority found code in the beta for One UI 9.5 referring to a feature called Recompose that might let you change the angle of a photo after you've taken it. The code is part of Samsung's Photo Editor app and builds on the existing Move tool. Users would be able to toggle between Move […]",
+   "published_at": "2026-11-28T18:54:58Z",
+   "metrics": {},
+   "extra": {
+    "feed": "The Verge AI"
+   },
+   "also_in": []
+  },
+  {
+   "source": "rss",
+   "id": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+   "title": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+   "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+   "summary": "After Apple sued OpenAI this summer, OpenAI has fired back with a countersuit of its own.",
+   "published_at": "2026-11-28T17:46:47Z",
+   "metrics": {},
+   "extra": {
+    "feed": "TechCrunch AI"
+   },
+   "also_in": []
+  },
+  {
+   "source": "rss",
+   "id": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+   "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+   "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+   "summary": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model. Poster desi",
+   "published_at": "2026-11-28T17:45:40Z",
+   "metrics": {},
+   "extra": {
+    "feed": "Simon Willison"
+   },
+   "also_in": []
+  },
+  {
+   "source": "rss",
+   "id": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
+   "title": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national security",
+   "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
+   "summary": "Sakana AI aims to strengthen Japan’s industrial competitiveness with homegrown AI models.",
+   "published_at": "2026-11-28T14:00:00Z",
+   "metrics": {},
+   "extra": {
+    "feed": "TechCrunch AI"
+   },
+   "also_in": []
+  },
+  {
+   "source": "rss",
+   "id": "https://simonwillison.net/2026/Nov/28/datasette-charts-pie/",
+   "title": "datasette-charts-pie 0.1a0",
+   "url": "https://simonwillison.net/2026/Nov/28/datasette-charts-pie/",
+   "summary": "Release: datasette-charts-pie 0.1a0 I don't like pie charts or donut charts, so I left them out of datasette-charts - but then I needed to build a plugin to exercise the ability to add new chart types... and here we are! Here are live demos (in Datasette Lite) of Pie , Donut , Sunburst , Rose . Tags: datasette-charts , datasette , visualization",
+   "published_at": "2026-11-28T06:28:23Z",
+   "metrics": {},
+   "extra": {
+    "feed": "Simon Willison"
+   },
+   "also_in": []
+  },
+  {
+   "source": "rss",
+   "id": "https://simonwillison.net/2026/Nov/27/datasette-charts/",
+   "title": "datasette-charts 0.4a0",
+   "url": "https://simonwillison.net/2026/Nov/27/datasette-charts/",
+   "summary": "Release: datasette-charts 0.4a0 The new datasette-charts plugin has its own plugin hook to allow other plugins to define new chart types, but I hadn't actually used it for anything yet. I had Claude Opus 5.5 build an experimental plugins just to try out the hook and it came up with a bunch of friction points in the design. This release addresses those, which should make building additional chart plugins a whole lot more ergonomic. I've also added a website for the plugin, at charts.datasette.io . The new website includes a tutorial for plugin authors , and a gallery showing all of the core cha",
+   "published_at": "2026-11-27T23:57:17Z",
+   "metrics": {},
+   "extra": {
+    "feed": "Simon Willison"
+   },
+   "also_in": []
+  },
+  {
+   "source": "rss",
+   "id": "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini",
+   "title": "Android’s DIY widgets are a bit of vibe-coding fun",
+   "url": "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini",
+   "summary": "Aside from dealing with my calendar, there's one thing I want AI to do: tell me if I'm about to miss the bus. What I need is a widget. It needs to tell me real-time arrivals for the bus stop near my house. Tapping around on my phone screen to open the right app and […]",
+   "published_at": "2026-11-27T14:00:00Z",
+   "metrics": {},
+   "extra": {
+    "feed": "The Verge AI"
+   },
+   "also_in": []
+  }
+ ]
+}

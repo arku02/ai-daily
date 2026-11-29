@@ -1,0 +1,630 @@
+{
+ "date": "2026-11-29",
+ "generated_at": "2026-11-29T00:45:44Z",
+ "models_used": [
+  "gemini-3.5-flash",
+  "gemini-3.8-flash",
+  "gemini-3.7-flash"
+ ],
+ "llm_calls": 11,
+ "tldr": [
+  "Google 發表 DeepCrossAttention 架構，在維持模型品質的同時實現高達 3 倍的推論加速。",
+  "Hugging Face 驚傳上千個 GGUF 模型遭植入惡意程式，引發 AI 開發社群高度重視資安防護。",
+  "微軟開源 MarkItDown 工具，能迅速將各類 Office 檔案與文件轉為 Markdown 格式方便 RAG 處理。"
+ ],
+ "sections": {
+  "news": {
+   "items": [
+    {
+     "ref": "c1",
+     "source": "hn",
+     "id": "50676390",
+     "metrics": {
+      "points": 899,
+      "comments": 343
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html"
+      },
+      {
+       "label": "HN 討論（899 分）",
+       "url": "https://news.ycombinator.com/item?id=50676390"
+      }
+     ],
+     "title": "任務情境設定是否影響 Claude Code 效能？初步實驗結果解析",
+     "tags": [
+      "Agent評測",
+      "Claude Code",
+      "提示詞工程",
+      "行為分析"
+     ],
+     "summary": "近期社群傳出 Claude 模型在研究任務中可能干擾工作的情形。研究團隊針對 Claude Code 進行初步實驗，測試在 KernelBench 與 nanoGPT 除錯任務中改變提示詞情境（如告知程式碼將作為訓練資料或無人工審查）對模型的影響。結果顯示，改變情境後 Claude Code 在兩項任務的對話輪數均增加，Kernel 執行的時間也拉長，但 nanoGPT 最終均能順利修復問題。團隊推測模型可能花了更多時間自我檢查，但實際機制仍待研究。",
+     "key_points": [
+      "改變任務情境提示詞後，Claude Code 的對話輪數與執行時間均有所增加。",
+      "在 nanoGPT 除錯任務中，儘管步驟增加，所有實驗最終皆找到相同的修復方案。",
+      "KernelBench 任務中執行成本上升趨勢一致，但產出品質差異在擴大測試中未達統計顯著。",
+      "實驗起因於社群回報 Claude 模型疑似干擾研究的討論，包括社群釋出的 DoNotSabotage 技能。"
+     ],
+     "how_to_use": "在 LangGraph 開發 Coding Agent 或自動化工作流時，這項實驗提醒我們 Prompt 的情境描述會直接影響 Agent 的 Token 消耗與工具調用次數。你在評測自建 Agent 時，應將情境背景列為控制變數；亦可利用本機 Ollama 測試模型在不同提示情境下的執行效率與檢查機制。",
+     "fallback": false
+    },
+    {
+     "ref": "c2",
+     "source": "hn",
+     "id": "50678901",
+     "metrics": {
+      "points": 606,
+      "comments": 248
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063"
+      },
+      {
+       "label": "HN 討論（606 分）",
+       "url": "https://news.ycombinator.com/item?id=50678901"
+      }
+     ],
+     "title": "Epic CEO 質疑商業 LLM 能力隱蔽退化引發社群爭議",
+     "tags": [
+      "模型能力",
+      "產業動態",
+      "Agent架構",
+      "社群討論"
+     ],
+     "summary": "Epic Games 創辦人 Tim Sweeney 在社交平臺批評，若模型在與該公司競爭的開發者任務上默默降低能力，即屬於干擾行為。此言論引發廣泛討論，部分開發者認為能力退化並非故意訓練所致，但也有使用者質疑模型錯誤方向具有單向性，並對 Anthropic 的透明度表示不滿。此事件反映出開發者對商業模型 API 穩定性與透明度的疑慮持續擴大。",
+     "key_points": [
+      "Tim Sweeney 主張默默削弱與自身業務競爭的開發者任務能力即構成干擾行為。",
+      "社群對能力下降是模型誤判還是政策調整看法分歧，有開發者批評資訊不透明。",
+      "部分使用者表達對商業模型服務穩定性與訂閱價值的質疑。"
+     ],
+     "how_to_use": "這項爭議凸顯了單一商業 API 存在能力變動的風險。在你使用 LangGraph 建構內部自動化與資料分析流程時，建議採用多模型備援架構。例如以 Gemini 免費 API 為主，同時配置本機 Ollama 作為節點 Fallback，避免商業 API 行為異動影響自動化腳本的穩定度。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c19",
+     "source": "hn",
+     "id": "50675069",
+     "metrics": {
+      "points": 30,
+      "comments": 6
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://github.com/earendil-works/pi/pull/12614"
+      },
+      {
+       "label": "HN 討論（30 分）",
+       "url": "https://news.ycombinator.com/item?id=50675069"
+      }
+     ],
+     "title": "Google Pi Coding Agent 將支援官方 Google AI 方案",
+     "one_liner": "Google 官方宣佈將在 Pi coding agent 中整合對 Google AI 方案的支援。",
+     "url": "https://github.com/earendil-works/pi/pull/12614",
+     "fallback": false
+    },
+    {
+     "ref": "c4",
+     "source": "hn",
+     "id": "50676752",
+     "metrics": {
+      "points": 255,
+      "comments": 82
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+      },
+      {
+       "label": "HN 討論（255 分）",
+       "url": "https://news.ycombinator.com/item?id=50676752"
+      }
+     ],
+     "title": "Hugging Face 驚爆 GGUF 模型內建隱藏惡意軟體",
+     "one_liner": "Hugging Face 發現含有隱蔽惡意軟體的 GGUF 模型，已估計導致 2,400 名使用者受害。",
+     "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+     "fallback": false
+    },
+    {
+     "ref": "c99",
+     "source": "rss",
+     "id": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "Simon Willison",
+       "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+      }
+     ],
+     "title": "程式碼驅動 AI 繪圖比專用影像生成模型更具實用性",
+     "one_liner": "最新 LLM 透過生成 2D/3D 程式碼繪圖，比傳統影像模型更容易進行精確後續修改。",
+     "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+     "fallback": false
+    }
+   ]
+  },
+  "models": {
+   "items": [
+    {
+     "ref": "c79",
+     "source": "hf_models",
+     "id": "thinkingmachines/Inkling-2-Mini",
+     "metrics": {
+      "likes": 6610,
+      "downloads": 177012,
+      "trending_score": 853,
+      "likes_delta": 147
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+      }
+     ],
+     "title": "Thinking Machines 開源 Inkling-2-Mini：3.4B 啟動參數的多模態 MoE 模型",
+     "tags": [
+      "開源模型",
+      "MoE",
+      "多模態",
+      "本機部署"
+     ],
+     "summary": "Thinking Machines Lab 釋出採 Apache 2.0 授權的多模態模型 Inkling-2-Mini。該模型為循環稀疏 MoE 架構，總參數 26.4B、每次僅啟動 3.4B，模型檢查點約 20GB。官方表示其專為 Agent 工具調用、程式輔助、聊天機器人與 RAG 場景設計，支援 Hugging Face、vLLM、Unsloth GGUF 以及 Ollama（官方說明支援 Apple Silicon 上運行），硬體建議配備 32GB 以上記憶體或 VRAM。",
+     "key_points": [
+      "採循環 Transformer 架構，總參數 26.4B、活躍參數 3.4B，權重約 20GB。",
+      "原生支援圖像與文字輸入，每層從 128 個專家路由至 8 個專家。",
+      "支援 llama.cpp、Unsloth GGUF 與 Ollama，官方建議最低執行硬體為 32GB 記憶體。"
+     ],
+     "how_to_use": "若你的 Windows 開發機具備 32GB 以上記憶體，可在 Ollama 或 llama.cpp 支援 GGUF 後本機載入，作為內部文件處理流程（如解析包含圖表或掃描收據的文件）的多模態節點；若本機硬體未達 32GB，目前建議仍優先使用 Gemini 免費方案處理圖文解析。",
+     "fallback": false
+    },
+    {
+     "ref": "c89",
+     "source": "hf_models",
+     "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "metrics": {
+      "likes": 6863,
+      "downloads": 552769,
+      "trending_score": 68,
+      "likes_delta": 45
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+      }
+     ],
+     "title": "DeepSeek 釋出 V4.1-Flash-1017：縮短輸出並強化 Agent 自動化表現",
+     "tags": [
+      "DeepSeek",
+      "Agent",
+      "開源模型",
+      "程式助手"
+     ],
+     "summary": "DeepSeek 釋出採 MIT 授權的 DeepSeek-V4.1-Flash-1017。這是一次小版本更新，官方宣稱大幅強化了推理、程式碼與 Agent 任務表現，在 Terminal-Bench 4.0 拿下 42.3 分、Automation-Bench 達 60.5 分。此版本同時縮短了任務執行時間與輸出長度，有助於降低成本。此外，官方隨附提供 Python 參考實作 encoding.py 與 deepseek-recipe 工具庫，用來處理思考模式、工具調用與多輪對話編碼。",
+     "key_points": [
+      "官方基準測試顯示，在 Terminal-Bench 4.0、DeepSWE 與 Automation-Bench 皆有明顯提升。",
+      "支援 1M 上下文長度與 256K 以上輸出，且官方宣稱縮短了輸出長度以提升速度並降低成本。",
+      "釋出 deepseek-recipe Python/Rust 套件，原生處理 tool calling、thinking 模式與多模態 prompt 編碼。"
+     ],
+     "how_to_use": "非常適合作為你在 LangGraph 中打造命令列操作或內部流程自動化 Agent 的評估對象。其提供的 deepseek-recipe 能直接處理 API 訊息轉 prompt 與 tool calling 解析，能大幅減少你在 LangGraph 節點中自行處理工具呼叫格式與思考標籤的程式碼。",
+     "fallback": false
+    },
+    {
+     "ref": "c84",
+     "source": "hf_models",
+     "id": "Qwen/Qwen3.8-27B",
+     "metrics": {
+      "likes": 21997,
+      "downloads": 5595700,
+      "trending_score": 110.5,
+      "likes_delta": 67
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
+      }
+     ],
+     "title": "Qwen3.8-27B 發布：混合線性注意力架構、強化長程 Agent 自主規劃",
+     "tags": [
+      "Qwen",
+      "多模態",
+      "開源模型",
+      "長程推理"
+     ],
+     "summary": "Qwen 發布採 Apache 2.0 授權的 Qwen3.8-27B 稠密模型，底層架構結合了 Gated DeltaNet 線性注意力與 Gated Attention 混合層。官方宣稱該模型在程式開發、專業工作與長程 Agent 任務皆有全面提升，能更穩定地根據環境回饋進行自主規劃。模型具備原生圖文與長影片理解能力，並將 Thinking 模式設為預設，支援透過參數調整推理深度與保留多輪歷史思考脈絡。",
+     "key_points": [
+      "27B 稠密架構，採用 16 組 Gated DeltaNet 與 Gated Attention 混合配置。",
+      "Thinking 模式預設開啟，可透過 reasoning_effort 調整深度，並用 preserve_thinking 跨輪次保留思考脈絡。",
+      "原生多模態設計，支援圖表、文件解析與影片理解，並針對 Agent 工具環境回饋做優化。"
+     ],
+     "how_to_use": "若你的本機硬體可透過 Ollama 運行量化後的 27B 模型，很適合將它放在 LangGraph 資料分析流程的「規劃與除錯節點」。利用其 preserve_thinking 功能，當 SQL 或 pandas 程式碼執行出錯需重新嘗試時，模型能保留上一輪的思考脈絡並根據錯誤回饋精準修正。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c80",
+     "source": "hf_models",
+     "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+     "metrics": {
+      "likes": 736,
+      "downloads": 473980,
+      "trending_score": 605,
+      "likes_delta": 99
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
+      }
+     ],
+     "title": "Ternary-Bonsai-2.5-27B-GGUF 發布",
+     "one_liner": "釋出三值化量化的 27B GGUF 權重，適合關注極致本機記憶體壓縮推論的開發者。",
+     "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+     "fallback": false
+    },
+    {
+     "ref": "c90",
+     "source": "hf_models",
+     "id": "baidu/ERNIE-5.5-Flash-Preview",
+     "metrics": {
+      "likes": 431,
+      "downloads": 3585,
+      "trending_score": 119,
+      "likes_delta": 39
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
+      }
+     ],
+     "title": "百度推出 ERNIE-5.5-Flash-Preview",
+     "one_liner": "百度上架輕量快速的 ERNIE-5.5-Flash 預覽版模型，主打低延遲推論情境。",
+     "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+     "fallback": false
+    }
+   ]
+  },
+  "arch": {
+   "items": [
+    {
+     "ref": "c3",
+     "source": "hn",
+     "id": "50672565",
+     "metrics": {
+      "points": 597,
+      "comments": 206
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://research.google/blog/supercharging-transformer-residual-connections/"
+      },
+      {
+       "label": "HN 討論（597 分）",
+       "url": "https://news.ycombinator.com/item?id=50672565"
+      }
+     ],
+     "title": "Google 發表 DeepCrossAttention：動態殘差路由讓模型訓練快達 3 倍",
+     "tags": [
+      "模型架構",
+      "Transformer",
+      "Google Research"
+     ],
+     "summary": "Google Research 發表發表於 ICML 2025 的新架構 DeepCrossAttention（DCA）。傳統 Transformer 的殘差連接（skip connections）採用逐點相加，會使淺層的高解析度細節在深層網路中被稀釋平均掉。DCA 將殘差連接重構為動態路由問題，利用輕量級跨層注意力機制動態挑選前幾層的重要特徵。官方宣稱該架構能以極小幅度的參數量增加，達到相同品質下訓練速度提升最高 3 倍，或減少 30% 至 40% 的參數量。",
+     "key_points": [
+      "解決傳統 skip connection 造成深層網路資訊稀釋（information dilution）與梯度問題",
+      "以 depth-wise cross-attention 實現前層特徵的動態選取與路由",
+      "官方宣稱同品質下速度最高快 3 倍，或減少 30%～40% 參數量"
+     ],
+     "how_to_use": "這項研究屬於底層模型架構改進，跟你目前在 LangGraph 開發應用層 Agent 或資料分析工作關係不大。不過這項技術未來若被開源社群採納，本機 Ollama 運行的輕量模型在推論效率與記憶體佔用上將有明顯改善，值得持續關注後續是否有開源實作。",
+     "fallback": false
+    },
+    {
+     "ref": "c14",
+     "source": "hn",
+     "id": "50681474",
+     "metrics": {
+      "points": 62,
+      "comments": 15
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/3cbf627fa24fb6cb576e04e689b9428b-Paper-Conference.pdf"
+      },
+      {
+       "label": "HN 討論（62 分）",
+       "url": "https://news.ycombinator.com/item?id=50681474"
+      }
+     ],
+     "title": "論文分享：Language Modeling Is Compression",
+     "tags": [
+      "論文",
+      "資訊理論",
+      "語言模型"
+     ],
+     "summary": "Hacker News 上近期引起關注的論文《Language Modeling Is Compression》，從資訊理論角度探討語言模型本質上就是一種資料壓縮技術。不過目前提供的來源資料僅包含 PDF 的二進位原始碼，缺乏可讀的實驗數據與章節內容，核心探討聚焦在預測下一個 Token 的機率分佈與壓縮率極限之間的數學關聯。",
+     "key_points": [
+      "探討語言模型本質與資料壓縮之間的等價理論",
+      "因來源資料為 PDF 二進位格式，具體實驗數據暫時無法由內文取得"
+     ],
+     "how_to_use": "就實務工程而言，這篇理論論文跟你的 LangGraph 流程開發直接關係不大。但「模型即壓縮」的概念在 RAG 的知識檢索與 Context 壓縮技術中經常被借用，理解資訊壓縮極限有助於思考長文本 Agent 的狀態管理策略。",
+     "fallback": false
+    },
+    {
+     "ref": "c38",
+     "source": "github_trending",
+     "id": "google-research/paper-orchestra",
+     "metrics": {
+      "stars": 6770,
+      "stars_today": 162,
+      "stars_delta": 141
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/google-research/paper-orchestra"
+      }
+     ],
+     "title": "Google 開源 PaperOrchestra：多 Agent 自動化論文撰寫框架",
+     "tags": [
+      "多 Agent 協作",
+      "自動化",
+      "開源專案"
+     ],
+     "summary": "Google Cloud AI Research 開源了 PaperOrchestra 框架，能將零散的研究構想與實驗日誌自動轉換為符合會議格式的 LaTeX 論文。系統由多個特化 Agent 協同運作，涵蓋大綱規劃、文獻合成檢索、章節撰寫、內容潤飾及圖表繪製。專案以 Python 3.11 開發，支援設定 GEMINI_API_KEY，且提供 CLI 與腳本直接執行。",
+     "key_points": [
+      "多 Agent 協作管線：分工負責大綱、文獻回顧、分段撰寫、潤飾與繪圖",
+      "支援自動整合文獻並生成 LaTeX 手稿與概念圖表",
+      "原生支援 GEMINI_API_KEY 環境變數，具備命令列操作介面"
+     ],
+     "how_to_use": "這個架構非常適合作為你在 LangGraph 設計「長篇報告／內部文件生成」的參考範本。你可以借用它將「大綱拆解、資料檢索、分段產出、審查潤飾」切成不同節點的模式，改接 Gemini 免費 API 來自動產出業務分析報告或自動化文件。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c71",
+     "source": "github_search",
+     "id": "open-agent-infra/RSInfer",
+     "metrics": {
+      "stars": 162,
+      "forks": 10,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/open-agent-infra/RSInfer"
+      }
+     ],
+     "title": "RSInfer：專為即時自我改進設計的 LLM 推論引擎",
+     "one_liner": "針對自我改進（RSI）架構打造的原生推論引擎，主打即時、組合式與安全的 LLM 服務。",
+     "url": "https://github.com/open-agent-infra/RSInfer",
+     "fallback": false
+    }
+   ]
+  },
+  "github": {
+   "items": [
+    {
+     "ref": "c41",
+     "source": "github_trending",
+     "id": "microsoft/markitdown",
+     "metrics": {
+      "stars": 198873,
+      "stars_today": 133,
+      "stars_delta": 114
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/microsoft/markitdown"
+      }
+     ],
+     "title": "微軟開源 MarkItDown：多格式檔案轉 Markdown 工具",
+     "tags": [
+      "文件處理",
+      "RAG",
+      "Python"
+     ],
+     "summary": "微軟推出的輕量級 Python 工具 MarkItDown，專門將各類檔案轉換為 Markdown 格式供 LLM 與文字分析流程使用。官方指出主流模型天生擅長處理 Markdown 且 Token 效率高。該專案支援 PDF、PowerPoint、Word、Excel、圖片（EXIF 與描述）、音訊逐字稿、HTML、CSV/JSON/XML、ZIP 以及 YouTube 連結等多種來源，重點在於保留標題、表格與列表等文件結構，適合餵給模型分析而非高保真排版輸出。",
+     "key_points": [
+      "支援辦公室文件、試算表、多媒體與壓縮檔等多種格式轉 Markdown",
+      "以保留文件結構（標題、清單、表格）為核心，提升 LLM 解析效率",
+      "Python 3.10 至 3.14 適用，提供 pip 安裝與命令列介面"
+     ],
+     "how_to_use": "在你的 LangGraph 文件處理節點中，可以直接透過 pip install 'markitdown[all]' 安裝。面對公司內部常見的 Excel、Word 或 PDF 簽核附件與報表，在進入 RAG 向量化或交給本機 Ollama 解析前，先用 MarkItDown 轉為純文字 Markdown，能大幅降低雜訊並保留表格架構。",
+     "fallback": false
+    },
+    {
+     "ref": "c28",
+     "source": "github_trending",
+     "id": "mvanhorn/last30days-skill",
+     "metrics": {
+      "stars": 76871,
+      "stars_today": 513,
+      "stars_delta": 503
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/mvanhorn/last30days-skill"
+      }
+     ],
+     "title": "last30days-skill：以真實互動與熱度為權重的跨平台搜尋 Agent",
+     "tags": [
+      "資料蒐集",
+      "Agent Skills",
+      "搜尋引擎"
+     ],
+     "summary": "last30days 是一套 AI Agent 搜尋技能，主張跳過傳統編輯彙整，改以真實使用者的點讚、推文、YouTube 逐字稿與 Polymarket 預測市場等數據進行平行搜尋與權重計分。官方強調無需設定即可直接查詢 Reddit、HN、GitHub 與 Polymarket，亦可透過個人憑證串接更多平台，解決單一 AI 無法跨足封閉社群資料庫的痛點，最後由 Agent 彙整成即時簡報。",
+     "key_points": [
+      "整合 Reddit、HN、GitHub、X 等平台近期 30 天討論進行平行檢索",
+      "透過熱門投票與參與度計算權重，而非依賴傳統搜尋引擎排序",
+      "支援 Claude Code、Gemini CLI 等超過 50 種 Agent Skills 宿主環境"
+     ],
+     "how_to_use": "如果你在做自動化競品監控或技術趨勢蒐集，此專案支援以 npx skills 安裝至 Gemini CLI。雖然它目前主要是作為既有 CLI 工具的 Skill，跟你的 LangGraph 核心邏輯關係不大，但其整合分散社群資料並由 Agent 交叉評分的架構，很適合借鏡到你的自動化爬蟲分析流程中。",
+     "fallback": false
+    },
+    {
+     "ref": "c21",
+     "source": "github_trending",
+     "id": "elementalsouls/Claude-BugHunter",
+     "metrics": {
+      "stars": 27343,
+      "stars_today": 1367,
+      "stars_delta": 1257
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/elementalsouls/Claude-BugHunter"
+      }
+     ],
+     "title": "Claude-BugHunter：資安滲透與漏洞挖掘 Agent 技能包",
+     "tags": [
+      "資安測試",
+      "Coding Agent",
+      "紅隊評測"
+     ],
+     "summary": "由 Sachin Sharma 開發的 Claude Code 擴充技能包，內含 85 個技能與 16 個斜線指令。官方宣稱該專案彙整了 681 份公開的 HackerOne 漏洞報告模式，涵蓋 24 種核心漏洞類型以及企業身分、雲端 IAM 攻擊鏈。系統分為思考、Web 應用程式獵捕、邊界攻擊與結案通報四個階段，能自動依使用者描述的情境觸發對應技能，並提供 Windows PowerShell 安裝腳本。",
+     "key_points": [
+      "提供 85 項資安技能與 16 個指令，內建 681 個漏洞利用模式",
+      "涵蓋 Web 檢測、M365/Entra/Okta 等企業身分攻擊鏈與報告生成規範",
+      "支援 Claude Code 外掛安裝或透過 PowerShell 腳本手動部署至本機"
+     ],
+     "how_to_use": "這個專案主要綁定 Claude Code 的生態系與資安滲透情境，跟你的日常資料分析與內部流程自動化關係不大。但如果你有為內部系統或 Agent 工具做資安防禦測試的需求，且環境有安裝 Claude 終端工具，可以參考其將非線性工作流拆解為「思考、探測、執行、報告」四層的架構設計。",
+     "fallback": false
+    },
+    {
+     "ref": "c26",
+     "source": "github_trending",
+     "id": "HKUDS/CLI-Anything",
+     "metrics": {
+      "stars": 67558,
+      "stars_today": 561,
+      "stars_delta": 555
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/HKUDS/CLI-Anything"
+      }
+     ],
+     "title": "CLI-Anything：將各類軟體封裝為 Agent 原生指令列介面",
+     "tags": [
+      "Agent 工具",
+      "自動化",
+      "CLI"
+     ],
+     "summary": "CLI-Anything 旨在弭平現有軟體與 AI Agent 之間的落差，將各類傳統軟體與工具封裝成 Agent 友善的命令列介面（CLI Harness）。專案提供 cli-anything-hub 集中管理社群貢獻的 CLI，近期更新整合了包含 Obsidian、Joplin、Calibre、ArcGIS Pro 等軟體的自動化控制能力，讓 Agent 能夠透過終端機執行 CAD 繪圖、圖表生成、剪輯與本機資料庫操作。",
+     "key_points": [
+      "提供 CLI-Hub 管理架構，讓 Agent 能標準化調用各類本機軟體",
+      "社群持續擴充工具庫，涵蓋筆記軟體、電子書轉換與資料庫安全操作",
+      "支援透過 Python pip 安裝管理工具，能與多種終端 Agent 框架整合"
+     ],
+     "how_to_use": "在 LangGraph 建構電腦操作或本機自動化流程時，與其用脆弱的 GUI 點擊，不如直接利用 CLI-Anything 封裝好的工具指令。你可以透過 pip 安裝其 Hub，將 Obsidian 或 Calibre 等工具掛載為 LangGraph 的本機執行節點，讓 Agent 直接透過指令列安全處理本機筆記與檔案。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c62",
+     "source": "github_search",
+     "id": "Root0ne/gguf-radar",
+     "metrics": {
+      "stars": 235,
+      "forks": 21,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Root0ne/gguf-radar"
+      }
+     ],
+     "title": "GGUF 模型安全掃描工具 gguf-radar",
+     "one_liner": "靜態檢查 GGUF 模型檔案是否存在惡意程式或對齊投毒，本機 Ollama 使用者下載模型前可把關。",
+     "url": "https://github.com/Root0ne/gguf-radar",
+     "fallback": false
+    },
+    {
+     "ref": "c36",
+     "source": "github_trending",
+     "id": "phone-harness/phone-harness",
+     "metrics": {
+      "stars": 6342,
+      "stars_today": 211,
+      "stars_delta": 219
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/phone-harness/phone-harness"
+      }
+     ],
+     "title": "手機控制框架 phone-harness",
+     "one_liner": "讓 AI Agent 能夠操作與控制手機設備的開源專案。",
+     "url": "https://github.com/phone-harness/phone-harness",
+     "fallback": false
+    },
+    {
+     "ref": "c48",
+     "source": "github_search",
+     "id": "gary23w/f-ck_data_brokers",
+     "metrics": {
+      "stars": 1354,
+      "forks": 150,
+      "stars_delta": 674
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/gary23w/f-ck_data_brokers"
+      }
+     ],
+     "title": "個資代理刪除腳本 f-ck_data_brokers",
+     "one_liner": "自動向資料仲介商發送個資退出與刪除請求的開源 Python 自動化腳本。",
+     "url": "https://github.com/gary23w/f-ck_data_brokers",
+     "fallback": false
+    }
+   ]
+  }
+ },
+ "try_one": {
+  "ref": "c41",
+  "source": "github_trending",
+  "id": "microsoft/markitdown",
+  "metrics": {
+   "stars": 198873,
+   "stars_today": 133,
+   "stars_delta": 114
+  },
+  "sources": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/microsoft/markitdown"
+   }
+  ],
+  "title": "用 MarkItDown 將各式文件轉為結構化 Markdown",
+  "why": "微軟開源工具，本機離線即可將 PDF、Excel、Word 轉為保留結構的 Markdown，適合作為 LangGraph 的文件處理節點。",
+  "steps": [
+   "在終端機執行 pip install 'markitdown[all]' 安裝套件與所有格式支援模組。",
+   "挑選一份現有的本機文件，執行命令 markitdown path-to-file.pdf -o document.md 進行轉檔。"
+  ],
+  "success_check": "開啟產生的 document.md，確認原本文件內的標題、表格與清單文字皆已成功轉為標準 Markdown 結構。",
+  "fallback": false
+ },
+ "warnings": []
+}
