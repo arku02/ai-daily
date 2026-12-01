@@ -1,0 +1,667 @@
+{
+ "date": "2026-12-01",
+ "generated_at": "2026-12-01T00:45:49Z",
+ "models_used": [
+  "gemini-3.5-flash"
+ ],
+ "llm_calls": 18,
+ "tldr": [
+  "Anthropic 延後下一代 AI 模型的預訓練，執行長呼籲立法控管前沿技術發展。",
+  "Amazon 推出包含 Quick Docs 與 Sheets 的 AI 辦公套件，挑戰微軟與 Google。",
+  "IBM 發布 Granite Docling V2，主打輕量化端到端文件轉譯與結構化處理。"
+ ],
+ "sections": {
+  "news": {
+   "items": [
+    {
+     "ref": "c138",
+     "source": "rss",
+     "id": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "TechCrunch AI",
+       "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/"
+      }
+     ],
+     "title": "Anthropic 延後下一代 AI 模型預訓練，主張立法限制前沿模型開發速度",
+     "tags": [
+      "Anthropic",
+      "AI 安全",
+      "模型對齊",
+      "監管法規"
+     ],
+     "summary": "Anthropic 執行長 Dario Amodei 發表文章指出，為了改善模型權重安全與對齊品質，已將下一代 AI 模型的預訓練時程延後至少六週（從 2026 年 11 月推遲至 2027 年 1 月）。官方宣稱此舉非因安全事故，而是為了維持更高標準。Anthropic 已將 100 多名從事強化學習與預訓練的技術人員轉調至安全監控與對齊專案，同時重申應透過立法對缺乏安全措施的高能力模型實施強制暫停開發。",
+     "key_points": [
+      "下一代模型預訓練延後至少六週（由 2026 年 11 月延至 2027 年 1 月），以強化安全與對齊。",
+      "轉調超過 100 名前端研發人員投入對齊、安全與監控等相關專案。",
+      "宣稱將建立嚴格受限的運算資源池，並用內部開發軟體取代第三方依賴套件。",
+      "建議政府機構（如 CAISSI）評估風險並設立速度限制，防止無控制的遞迴自我改進（RSI）。"
+     ],
+     "how_to_use": "這項消息跟你的日常開發工作關係不大。這屬於頭部廠商的戰略與法規趨勢，不過你可以留意 Anthropic 官方強調的「對齊」與「監控」方向。這意味著企業未來部署 Agent 時，評估（Eval）與安全監管將成為標準規格。若你在 LangGraph 中有建立多 Agent 流程，可以提前思考如何設計獨立的 Audit 或 Guardrail 節點來監控 Agent 行為。",
+     "fallback": false
+    },
+    {
+     "ref": "c149",
+     "source": "rss",
+     "id": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "TechCrunch AI",
+       "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/"
+      }
+     ],
+     "title": "AWS 推出原生 AI 文書工具 Quick Docs、Sheets 與 Slides",
+     "tags": [
+      "AWS",
+      "Agent 協作",
+      "辦公自動化",
+      "AWS Quick"
+     ],
+     "summary": "AWS 宣布為其 Agent 工作區 AWS Quick 推出原生 AI 工具，包含 Quick Docs、Sheets 與 Slides。官方宣稱這些工具讓員工能與 AI Agent 共同處理雲端檔案，Agent 在文件中擁有專屬游標，可直接更新內容、留下意見、回應回饋並追蹤修訂。Agent 還能帶入專案歷史背景，並追蹤同事情緒或新資訊主動建議修改草稿。Quick Docs 將於 2026 年 12 月開放預覽，Sheets 與 Slides 預計 2027 年 1 月推出，月費 20 美元起。",
+     "key_points": [
+      "推出 AWS Quick Docs、Sheets 與 Slides 原生 AI 辦公應用程式。",
+      "官方宣稱 Agent 擁有獨立游標，可直接在檔案內編輯、留言與修訂追蹤。",
+      "支援帶入個人專案背景，並能根據最新的客戶郵件或新聞主動提出文件修改建議。",
+      "Quick Docs 於 2026 年 12 月開放預覽，Sheets 與 Slides 於 2027 年 1 月推出，定價每人每月 20 美元起。"
+     ],
+     "how_to_use": "這項產品目前跟你的 LangGraph 自建流程關係不大，因為它是 AWS 封閉式的 SaaS 企業服務。不過它展示了「Agent 擁有獨立游標與協作權限」的介面互動模式。如果你在製作內部自動化或報表生成 Agent（例如使用 pandas 處理數據後自動更新文件），可以參考這種把 Agent 當作共同編輯者的互動邏輯，透過 API 整合或自動化腳本來模擬類似的協作體驗。",
+     "fallback": false
+    },
+    {
+     "ref": "c133",
+     "source": "rss",
+     "id": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "Google AI Blog",
+       "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/"
+      }
+     ],
+     "title": "Google 團隊分享 Antigravity 如何透過多模型協作重構軟體工程流程",
+     "tags": [
+      "Google",
+      "Coding Agent",
+      "多 Agent 協作",
+      "Antigravity"
+     ],
+     "summary": "Google Antigravity 負責人 Varun Mohan 分享了團隊在 Antigravity 中推出的全新 Agent 功能，包括 Orchestrator、/swarm 與 Remote Agents。這些工具可在單一任務中協調多個 Gemini 4 模型（如 Neon、Hydrogen、Carbon），跨程式庫執行長期規劃、程式碼撰寫與測試。官方宣稱工程師的思維已從單行程式碼補全，轉變為將複雜的多步驟任務交由子 Agent 處理，並透過 Antigravity 自動迭代與修正其自身產品。",
+     "key_points": [
+      "Antigravity 推出 Orchestrator、/swarm 和 Remote Agents 等多 Agent 協作功能。",
+      "在單一任務中協調 Gemini 4 旗艦模型，處理跨 Repository 的規劃、執行與測試。",
+      "工作模式從單次補全轉換為交付長程任務，由子 Agent 自動處理多步驟作業。",
+      "官方宣稱其團隊使用 Antigravity 自身的 Agent 來維護與迭代 Antigravity 產品本體與數據分析。"
+     ],
+     "how_to_use": "這對你在 LangGraph 中建構 Coding Agent 或自動化流程很有參考價值。它的 Orchestrator 與 /swarm 架構，本質上就是由主控 Agent 拆解任務並分派給多個子 Agent 執行的多 Agent 模式。你可以借鏡這個設計，在 LangGraph 中利用免費的 Gemini API 實作 Orchestrator 節點，將複雜的數據處理或 SQL 查詢工作拆解給專屬的子 Agent 處理，並建立測試驗證節點來進行自我修復。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c3",
+     "source": "hn",
+     "id": "50687973",
+     "metrics": {
+      "points": 595,
+      "comments": 373
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://twitter.com/complex_maths/status/2126864616538165581"
+      },
+      {
+       "label": "HN 討論（595 分）",
+       "url": "https://news.ycombinator.com/item?id=50687973"
+      }
+     ],
+     "title": "競用 Gemini API 導致 Google 帳號遭停權？ Hacker News 引發熱烈討論",
+     "one_liner": "Hacker News 熱議有開發者因使用 Gemini API 導致 Google 個人帳號遭封鎖，引發使用風險關注。",
+     "url": "https://twitter.com/complex_maths/status/2126864616538165581",
+     "fallback": false
+    },
+    {
+     "ref": "c131",
+     "source": "rss",
+     "id": "https://www.theverge.com/ai-artificial-intelligence/1046922/openai-apple-trade-secrets-countersuit",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1046922/openai-apple-trade-secrets-countersuit"
+      }
+     ],
+     "title": "OpenAI 反訴 Apple 涉嫌竊取商業機密與破壞市場公平競爭",
+     "one_liner": "OpenAI 反訴 Apple 透過前員工竊取機密資訊，並指控對方以威脅手段破壞供應商關係與市場競爭。",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1046922/openai-apple-trade-secrets-countersuit",
+     "fallback": false
+    }
+   ]
+  },
+  "models": {
+   "items": [
+    {
+     "ref": "c142",
+     "source": "rss",
+     "id": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "Hugging Face Blog",
+       "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+      }
+     ],
+     "title": "IBM 發布 Granite Docling V2：文件轉結構化資料的視覺語言模型",
+     "tags": [
+      "視覺語言模型",
+      "文件處理",
+      "RAG",
+      "開源模型"
+     ],
+     "summary": "IBM 發布 Granite Docling V2 開源視覺語言模型，提供 2B 與 500M 兩種尺寸，旨在單一步驟將包含圖表、表格、公式與程式碼的檔案轉換為結構化文件（DocLang）。官方宣稱輸出不會將內容扁平化為純文字，可輕鬆轉換為 Markdown、HTML 或 JSON，適用於 RAG 與 Agent 流程。模型採 Apache 2.0 授權，支援 Hugging Face Transformers、vLLM 與 Docling Python 套件。500M 版本在單卡 GPU 上達到每秒 18.49 頁的轉換速度。",
+     "key_points": [
+      "提供 2B（高精準度）與 500M（速度達每秒 18.49 頁）兩種尺寸，採 Apache 2.0 授權",
+      "原生輸出 DocLang 格式，保留閱讀順序、表格與公式結構，可轉為 Markdown/HTML/JSON",
+      "可依需求單獨抽取頁面中的表格、公式或內文",
+      "支援 Hugging Face Transformers、vLLM 與 Docling 套件執行"
+     ],
+     "how_to_use": "在你的 LangGraph 知識庫 ingest 流程中，以往處理含表格或格式複雜的 PDF 檔需要多套工具串接。現在可以在 Python 中直接透過 docling 套件載入 Granite Docling V2，在 Windows 本機或 vLLM 上一步驟將文件解析為 Markdown，直接供 RAG 或自動化流程檢索，解決資料分析前處理的格式遺失問題。",
+     "fallback": false
+    },
+    {
+     "ref": "c88",
+     "source": "hf_models",
+     "id": "Qwen/Qwen3.8-27B",
+     "metrics": {
+      "likes": 22141,
+      "downloads": 5121847,
+      "trending_score": 107,
+      "likes_delta": 68
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
+      }
+     ],
+     "title": "阿里推出 Qwen3.8-27B：支援多步驟 Agent 與思考控制的原生視覺模型",
+     "tags": [
+      "開源模型",
+      "視覺語言模型",
+      "Agent 執行",
+      "思考控制"
+     ],
+     "summary": "阿里巴巴發布 Qwen3.8-27B 開源模型，採 Apache 2.0 授權。此模型為 27B 密實架構的原生視覺語言模型，支援圖像與影片理解。官方宣稱其在程式編寫與多步驟 Agent 任務的自主規劃與環境回饋處理上有顯著提升。模型提供靈活的思考控制，預設開啟 Thinking 模式，可個別關閉或透過 reasoning_effort 調整推理深度，並能利用 preserve_thinking 保留對話歷史中的推理上下文。",
+     "key_points": [
+      "27B 密實原生視覺語言模型，採 Apache 2.0 授權，支援圖像與影片理解",
+      "強化 Agent 自主規劃與處理環境回饋的能力，提高任務完成可靠度",
+      "支援 Thinking 模式控制、reasoning_effort 推理深度調整與歷史推理上下文保留",
+      "相容 Hugging Face Transformers、vLLM 與 SGLang 等部署工具"
+     ],
+     "how_to_use": "雖然 27B 參數較大，但可透過 Ollama 量化後在 Windows 本機執行，作為 LangGraph 中 Coding Agent 或自動化爬蟲 Agent 的推理核心。其提供的 reasoning_effort 調整與思考上下文保留功能，能在需要複雜步驟拆解與工具調用的任務中提供更穩定的推論，避免 Agent 在長任務中偏離目標。",
+     "fallback": false
+    },
+    {
+     "ref": "c136",
+     "source": "rss",
+     "id": "https://huggingface.co/blog/allenai/olmicro",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "Hugging Face Blog",
+       "url": "https://huggingface.co/blog/allenai/olmicro"
+      }
+     ],
+     "title": "Ai2 發布 Olmicro：275M 至 2.7B 完全開源的混合架構小模型",
+     "tags": [
+      "小型語言模型",
+      "開源模型",
+      "混合架構",
+      "長上下文"
+     ],
+     "summary": "Allen Institute for AI (Ai2) 推出 Olmicro 開源語言模型系列，涵蓋 275M 到 2.7B 共 5 種尺寸。該系列採用完全開源模式，公開預訓練至後訓練的所有中間檢查點、資料集與程式碼。架構上結合 80% Gated DeltaNet 與 20% 全注意力層，不使用位置編碼，全系列支援 64K token 上下文長度，旨在讓開發者以較低計算資源研究與訓練語言模型。",
+     "key_points": [
+      "提供 275M、450M、810M、1.4B 與 2.7B 共 5 種尺寸，支援 64K 上下文長度",
+      "採用 80% Gated DeltaNet + 20% Full Attention 混合架構，降低記憶體需求",
+      "完全開源訓練過程、中間權重、資料集與評測程式碼",
+      "官方顯示經少量計算進行後訓練即可大幅提升數學推理能力"
+     ],
+     "how_to_use": "跟你的日常資料分析或 Agent 開發工作關係不大，因為 Olmicro 主要定位在學術研究與模型學習機制測試。但若你想在 Windows 本機用極低硬體資源測試模型的微調與後訓練，或嘗試訓練超輕量級的專用路由 Agent，這套完整的開源權重與資料集相當值得參考。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c89",
+     "source": "hf_models",
+     "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "metrics": {
+      "likes": 6993,
+      "downloads": 553882,
+      "trending_score": 73.5,
+      "likes_delta": 68
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+      }
+     ],
+     "title": "DeepSeek 發布 DeepSeek-V4.1-Flash-1017",
+     "one_liner": "DeepSeek 上架 Flash 系列微調模型，獲得社群高度關注與數十萬次下載。",
+     "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "fallback": false
+    },
+    {
+     "ref": "c82",
+     "source": "hf_models",
+     "id": "thinkingmachines/Inkling-2-Mini",
+     "metrics": {
+      "likes": 6944,
+      "downloads": 241735,
+      "trending_score": 1088,
+      "likes_delta": 180
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+      }
+     ],
+     "title": "Thinking Machines 發布 Inkling-2-Mini",
+     "one_liner": "Inkling-2-Mini 小型模型登上 Hugging Face 趨勢榜，吸引眾多開發者關注。",
+     "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+     "fallback": false
+    }
+   ]
+  },
+  "arch": {
+   "items": [
+    {
+     "ref": "c11",
+     "source": "hn",
+     "id": "50702171",
+     "metrics": {
+      "points": 154,
+      "comments": 22
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses"
+      },
+      {
+       "label": "HN 討論（154 分）",
+       "url": "https://news.ycombinator.com/item?id=50702171"
+      }
+     ],
+     "title": "Agent Harness 架構圖解：比較 TinyAgent、Pi、OpenCode、Hermes 與 OpenClaw 的設計哲學",
+     "tags": [
+      "Agent Harness",
+      "架構設計",
+      "多 Agent 協作",
+      "開源專案"
+     ],
+     "summary": "Maarten Grootendorst 深入分析 LLM 外圍的 Agent Harness（控制裝備）。LLM 本身為無狀態機制，需透過 Harness 提供記憶、工具執行、Session 儲存與 Guardrails。作者透過原始碼分析與 30 多張圖解，比較不同 Harness 的特性：TinyAgent 為教學用極簡 Harness，Pi 追求極簡，OpenCode 採用共享伺服器處理多用戶端，Hermes 將技能循環存回記憶，OpenClaw 則支援超過 30 個聊天管道。研究強調即使採用相同 LLM，搭配不同 Harness 也會產生完全不同的 Agent 行為。",
+     "key_points": [
+      "LLM 僅處理 Token 讀寫，Harness 負責將 Token 轉化為實際環境動作與狀態管理。",
+      "Harness 對 Agent 產出的影響力不亞於模型本身，包含 Prompt 構建、工具執行與安全限制。",
+      "剖析 Pi (v1.2.0)、OpenCode (v2.0.29)、Hermes (0e427d7)、OpenClaw (v2026.10.3) 與 TinyAgent (v0.1.1) 的快照設計。"
+     ],
+     "how_to_use": "在以 LangGraph 構建 Agent 時，這篇文章提供豐富的圖解架構參考。LangGraph 本質上就是一種 Harness，掌握狀態儲存與 Tool Node 控制。你可以借鏡 Hermes 把已執行的 Python 技能存回記憶的模式，優化資料分析流程；或者參考 OpenCode 的伺服器/用戶端分離架構，將 Windows 本機運行的 Ollama 或 Gemini API 封裝為內部自動化服務。",
+     "fallback": false
+    },
+    {
+     "ref": "c107",
+     "source": "hf_papers",
+     "id": "2611.36826",
+     "metrics": {
+      "upvotes": 30,
+      "github_stars": null
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2611.36826"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2611.36826"
+      }
+     ],
+     "title": "特權線上策略蒸餾研究：給予教師模型更多資訊為何可能降低監督品質？",
+     "tags": [
+      "RAG",
+      "模型蒸餾",
+      "Agent 評測",
+      "學術論文"
+     ],
+     "summary": "本論文探討檢索增強生成（RAG）下的特權線上策略蒸餾（OPD）。傳統觀念認為提供教師模型黃金答案或支援證據能提升監督效果，但研究發現給予特權證據不一定能改善學習，在 HotpotQA 測試中甚至使 F1 分數下降 2.05。研究者解釋，這是因為特權教師雖然能選出正確答案，卻可能對學生模型的答案 Token 分配不相容的信用。對齊 OPD 與監督微調的答案序列，能消除 93.8% 至 99.3% 的層級梯度連貫性落差。",
+     "key_points": [
+      "OPD 更新的是學生模型採樣的 Token，而非教師模型直接產出的答案。",
+      "提供完整黃金證據的特權教師模型，可能因為信用分配不相容而導致監督效果逆轉。",
+      "單靠獎勵重繪尺度（reward rescaling）不足以解決問題，需實施答案空間投影與答案感知選擇。"
+     ],
+     "how_to_use": "這跟你的工作關係不大。論文主要針對訓練與微調模型的小組或 ML 工程師，探討模型蒸餾的梯度連貫問題。你目前使用 Gemini 免費 API 與本機 Ollama，並以 LangGraph 開發資料分析與工作流程自動化，不需要自己進行模型蒸餾。但如果你未來規劃訓練本機小模型來處理 SQL 生成或簽核自動化，這篇論文能提醒你避免直接將含完整答案的 Prompt 作為線上蒸餾獎勵。",
+     "fallback": false
+    },
+    {
+     "ref": "c109",
+     "source": "hf_papers",
+     "id": "2611.34646",
+     "metrics": {
+      "upvotes": 28,
+      "github_stars": 1
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2611.34646"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2611.34646"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/TokenWave-AI/REE"
+      }
+     ],
+     "title": "REE 基準測試：自主科學研究 AI Agent 的 12 小時迭代優化能力評估",
+     "tags": [
+      "Agent 評測",
+      "Scientific Agent",
+      "迭代優化",
+      "基準測試"
+     ],
+     "summary": "論文提出 REE（Research Entrance Exam）評測基準，專門評估 AI Agent 在跨學科開放式科學研究問題上的自主解決與迭代改進能力。REE 包含 100 個來自 5 大科學領域、23 個領域的真實問題，並由專家審查。評測給予 Agent 最長 12 小時時間改進初始程式碼解答。實驗顯示，前沿 Agent 如 Claude Opus 5.5 與 GPT-6.1 Sol 分別在 86% 和 81% 的問題上超越專家基準解答，且平均在前 2 小時內即完成超越。",
+     "key_points": [
+      "收錄 100 個源自真實研究的開放式問題，涵蓋 5 大領域與 23 個學科範疇。",
+      "採用「給予初始解答程式碼、限時 12 小時反覆實驗優化」的評測框架。",
+      "領先模型主要透過組合或調整該領域現有方法來超越專家解答，且多數在前 2 小時取得突破。"
+     ],
+     "how_to_use": "你可以借鏡 REE 的「給予基底程式碼並透過寫程式反覆實驗優化」機制，來設計自己的 LangGraph 評測流程。例如在處理複雜 SQL 查詢或 pandas 資料處理解答時，可以構建一個測試節點，讓本機 Ollama 或 Gemini API 針對任務執行 Python 腳本、讀取報錯或效能數字，並在指定時間內自我迭代修復，藉此建立自動化的 Code Agent 驗收流程。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c102",
+     "source": "hf_papers",
+     "id": "2611.24578",
+     "metrics": {
+      "upvotes": 86,
+      "github_stars": 23
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2611.24578"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2611.24578"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/beita6969/BaseRSI"
+      }
+     ],
+     "title": "BaseRSI：無須訓練即可將外圍 Harness 內化至視覺語言模型中",
+     "one_liner": "提出將 Prompt 與工具等外圍 Harness 內化至基礎模型的新範式，實現模型的遞迴自我改善。",
+     "url": "https://huggingface.co/papers/2611.24578",
+     "fallback": false
+    },
+    {
+     "ref": "c120",
+     "source": "hf_papers",
+     "id": "2611.35786",
+     "metrics": {
+      "upvotes": 11,
+      "github_stars": 20
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2611.35786"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2611.35786"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/XD111ds/GUI-JEV-REPO"
+      }
+     ],
+     "title": "GUI-JEV：實現快速 GUI 自動化的單次對齊動作選擇機制",
+     "one_liner": "將無打字 GUI 流程轉為單次對齊控制，避免顯式推理，大幅降低電腦操作 Agent 的解碼延遲。",
+     "url": "https://huggingface.co/papers/2611.35786",
+     "fallback": false
+    }
+   ]
+  },
+  "github": {
+   "items": [
+    {
+     "ref": "c43",
+     "source": "github_trending",
+     "id": "microsoft/markitdown",
+     "metrics": {
+      "stars": 199158,
+      "stars_today": 149,
+      "stars_delta": 158
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/microsoft/markitdown"
+      }
+     ],
+     "title": "Microsoft MarkItDown：將多種文件格式轉換為 Markdown 的輕量 Python 工具",
+     "tags": [
+      "Markdown轉換",
+      "文件處理",
+      "Python工具",
+      "RAG預處理"
+     ],
+     "summary": "由 Microsoft 開發的輕量級 Python 套件，旨在將 PDF、Word、Excel、PowerPoint、HTML、音訊、影像及 ZIP 等檔案轉為 Markdown 格式，供 LLM 與文字分析流程使用。官方宣稱相較於 textract，MarkItDown 更著重於保留標題、清單與表格等文件結構，且 Markdown 格式具備高 Token 效率。需注意該工具執行 I/O 時使用當前程序權限，官方建議在未信任環境中需注意輸入過濾與安全性。",
+     "key_points": [
+      "支援 PDF、Office 文件、HTML、CSV/JSON/XML 及 ZIP 等格式轉為 Markdown。",
+      "影像描述與語音轉譯功能依賴網路託管服務。",
+      "要求 Python 3.10 至 3.14 環境，可透過 pip 直接安裝。",
+      "官方提醒：轉換執行權限與當前程序相同，存取資源需注意安全性。"
+     ],
+     "how_to_use": "在你的 LangGraph 自動化流程或 RAG 知識庫建置中，可直接透過 `pip install 'markitdown[all]'` 安裝。在 Python 節點內將自動化爬取或指定的 Word、Excel、PDF 檔轉成 Markdown 字串，再送給 Ollama 或 Gemini 免費版模型做摘要與資料提取，省去手動解析複雜文件格式的麻煩。",
+     "fallback": false
+    },
+    {
+     "ref": "c30",
+     "source": "github_trending",
+     "id": "mvanhorn/last30days-skill",
+     "metrics": {
+      "stars": 78229,
+      "stars_today": 763,
+      "stars_delta": 755
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/mvanhorn/last30days-skill"
+      }
+     ],
+     "title": "last30days-skill：跨平台社群與熱門主題的 AI Agent 搜尋技能",
+     "tags": [
+      "Agent技能",
+      "社群搜尋",
+      "資訊檢索",
+      "自動化"
+     ],
+     "summary": "一款專為 AI Agent 設計的搜尋技能套件，可同時對 Reddit、X、YouTube、TikTok、Hacker News、Polymarket 與 GitHub 等平台進行平行檢索。官方宣稱其運作邏輯是由 AI Agent 依照實際使用者的點贊、高票回答與真實參與度進行評分與彙整，而非依賴傳統搜尋引擎編輯排序。無須額外設定即可直接查詢 Reddit、HN 與 GitHub，並能安裝於多種 Agent Skill 框架中。",
+     "key_points": [
+      "平行搜尋十多個被壁壘隔離的社群平台與開放資料庫。",
+      "整合權重機制，透過點贊數、影片字幕、交易賠率等真實互動進行排序。",
+      "支援 Claude Code Marketplace 安裝或經由 npx skills 命令全域安裝。",
+      "預設可直接使用，部分平台（如 X、YouTube）需設定 Session 或解鎖精靈。"
+     ],
+     "how_to_use": "這是一套給 Agent 宿主環境（如 Claude Code 或通用 Agent Skills 介面）使用的現成技能。跟你的 Python LangGraph 本地開發與資料分析工作關係不大，因為它主要依賴 npx / Node 生態系與專用 Skill 規範；但若你想了解如何設計「跨平台平行檢索與社群權重評分」的 Agent 流程，其架構想法仍具參考價值。",
+     "fallback": false
+    },
+    {
+     "ref": "c47",
+     "source": "github_trending",
+     "id": "google-research/paper-orchestra",
+     "metrics": {
+      "stars": 6992,
+      "stars_today": 123,
+      "stars_delta": 109
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/google-research/paper-orchestra"
+      }
+     ],
+     "title": "PaperOrchestra：Google 開源的多 Agent 自動化論文撰寫框架",
+     "tags": [
+      "多Agent協作",
+      "論文撰寫",
+      "LaTeX自動化",
+      "Gemini支援"
+     ],
+     "summary": "由 Google Cloud AI Research 團隊開發的多 Agent 框架，能將未結構化的前置研究資料（構想與實驗日誌）自動轉換為符合研討會格式的 LaTeX 論文手稿。系統由大綱、文獻回顧、章節撰寫、內容修飾與繪圖等專屬 Agent 協同運作，自動完成文獻合成與圖表生成。需要注意的是，論文生成所需的資料集未包含在現有程式庫中，官方表示日後會另行釋出。",
+     "key_points": [
+      "編排多個專責 Agent（大綱、文獻檢索、寫作、修飾、繪圖）完成端到端生成。",
+      "支援自動檢索與整合 Semantic Scholar 相關文獻。",
+      "環境需 Python 3.11 (Conda)，需透過 .env 設定金鑰。",
+      "原生支援 GEMINI_API_KEY 與 Vertex AI，無須 OpenAI 付費 Key 即可執行。"
+     ],
+     "how_to_use": "該專案原生支援設定 `GEMINI_API_KEY`，能直接搭配你的 Gemini 免費方案。雖然寫論文不是你的日常，但你可以參考其 Python CLI 與多 Agent 專職分工（Orchestrator）架構，將其「大綱->資料檢索->內文撰寫->圖表繪製」的協作邏輯轉化為 LangGraph 流程，應用在公司內部的自動化報告或文件生成 Agent 中。",
+     "fallback": false
+    },
+    {
+     "ref": "c77",
+     "source": "github_search",
+     "id": "SamuelZ12/research-sources",
+     "metrics": {
+      "stars": 647,
+      "forks": 35,
+      "stars_delta": 127
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/SamuelZ12/research-sources"
+      }
+     ],
+     "title": "research-sources：免 API Key 的 AI Agent 社群資料檢索 CLI 工具",
+     "tags": [
+      "Agent工具",
+      "CLI",
+      "社群爬蟲",
+      "JSON輸出"
+     ],
+     "summary": "一款名為 rsrc 的 CLI 命令列工具，專供 AI Agent 讀取傳統搜尋引擎涵蓋較差的平台，包含 X、Reddit、Hacker News、YouTube、LinkedIn、Instagram 與 App Store。官方宣稱大部分查詢可在 1 秒內完成，且 264 次測試中零假成功結果。此工具預設免 API 金鑰（僅 X 與 Reddit 部分搜尋功能需自身 Session），指令會直接輸出包含內文、作者、日期與互動數值的標準 JSON 物件。",
+     "key_points": [
+      "支援 7 大社群與內容平台的檢索與讀取，結果輸出為標準 JSON。",
+      "免 API 金鑰，環境僅需 Python 3.11 或更新版本以及 uv 工具。",
+      "可透過 npx skills 新增至 Agent 技能庫，或作為 Claude Code / Codex 的外掛。",
+      "內建 rsrc check 命令可快速檢查各平台連線狀態。"
+     ],
+     "how_to_use": "非常適合 15 分鐘內快速測試。在 Windows 上執行 `uv tool install research-sources` 後即可直接使用。在 LangGraph 的自動化爬蟲與資料蒐集 Agent 中，可撰寫 Python `subprocess` 呼叫 `rsrc hn search` 或 `rsrc youtube read` 取得 JSON 資料，完全無需申請額外 API 金鑰即可補充社群情報。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c29",
+     "source": "github_trending",
+     "id": "firecrawl/firecrawl",
+     "metrics": {
+      "stars": 213765,
+      "stars_today": 794,
+      "stars_delta": 797
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/firecrawl/firecrawl"
+      }
+     ],
+     "title": "Firecrawl",
+     "one_liner": "為 AI Agent 提供網頁內容爬取與結構化轉化的基礎設施。",
+     "url": "https://github.com/firecrawl/firecrawl",
+     "fallback": false
+    },
+    {
+     "ref": "c78",
+     "source": "github_search",
+     "id": "andrewngcanton-gif/MCP-SuperAssistant-G",
+     "metrics": {
+      "stars": 118,
+      "forks": 7,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G"
+      }
+     ],
+     "title": "MCP-SuperAssistant-G",
+     "one_liner": "透過 MCP 將 Gemini Web 與 Google AI Studio 轉為本地專案寫程式 Agent 的工具。",
+     "url": "https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G",
+     "fallback": false
+    },
+    {
+     "ref": "c38",
+     "source": "github_trending",
+     "id": "Tracer-Cloud/opensre",
+     "metrics": {
+      "stars": 17021,
+      "stars_today": 320,
+      "stars_delta": 310
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Tracer-Cloud/opensre"
+      }
+     ],
+     "title": "opensre",
+     "one_liner": "聚焦於 CI/CD 與系統可靠性維運的開源 AI Agent。",
+     "url": "https://github.com/Tracer-Cloud/opensre",
+     "fallback": false
+    }
+   ]
+  }
+ },
+ "try_one": {
+  "ref": "c43",
+  "source": "github_trending",
+  "id": "microsoft/markitdown",
+  "metrics": {
+   "stars": 199158,
+   "stars_today": 149,
+   "stars_delta": 158
+  },
+  "sources": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/microsoft/markitdown"
+   }
+  ],
+  "title": "用 MarkItDown 將多種文件轉為 Markdown 供 Agent 讀取",
+  "why": "微軟開源的 Python 套件，能將 PDF、Word、Excel 等轉換為 Markdown，適合放入 LangGraph 的文件處理或 RAG 輸入流程中。",
+  "steps": [
+   "在終端機執行 `pip install 'markitdown[all]'` 安裝 MarkItDown 及選配套件。",
+   "準備一份 PDF 或 Excel 等格式的本地檔案，執行 `markitdown path-to-file.pdf -o document.md` 進行轉換。",
+   "開啟產出的 document.md 檔案，檢查 Markdown 轉換結果。"
+  ],
+  "success_check": "順利產出 document.md 檔案，且檔案內包含由原文件轉換而來的標題、表格或清單等 Markdown 結構內容。",
+  "fallback": false
+ },
+ "warnings": []
+}
