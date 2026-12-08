@@ -1,0 +1,833 @@
+{
+ "date": "2026-12-08",
+ "generated_at": "2026-12-08T00:45:52Z",
+ "models_used": [
+  "gemini-3.7-flash",
+  "gemini-3.8-flash",
+  "gemini-3.5-flash"
+ ],
+ "llm_calls": 9,
+ "tldr": [
+  "微軟、OpenAI 與輝達等巨頭聯手推動跨平台 AI Agent 互聯協議，加速打破智慧體生態孤島。",
+  "Gemini API 正式支援交談途中動態更新系統指令，讓多步驟與狀態轉換 Agent 架構更有彈性。",
+  "開源社群釋出免金鑰搜尋 MCP 與 Windows 本機桌面操作 Agent，大幅降低工作流落地門檻。"
+ ],
+ "sections": {
+  "news": {
+   "items": [
+    {
+     "ref": "c114",
+     "source": "rss",
+     "id": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect"
+      }
+     ],
+     "title": "OpenAI、Nvidia 與微軟聯手推動跨平台 Agent 互操作性標準",
+     "tags": [
+      "產業標準",
+      "多Agent協作",
+      "OpenAI",
+      "微軟"
+     ],
+     "summary": "OpenAI、Nvidia、微軟與 Notion 宣布聯手發起名為「Interoperable Context」的倡議，承諾推動與擴展跨平台 AI Agent 互操作性標準。該聯盟目標在於讓不同平台的 Agent 能共享技能、外掛與指令，避免使用者在導入新 Agent 時必須重新設定或訓練。聯盟指出，雖然現有已有如 Model Context Protocol (MCP)、AGENTS.md、Agent Skills 等規範，但這些僅是起點，未來若標準不足將共同制定新架構。",
+     "key_points": [
+      "四大科技公司共同承諾支援並擴展既有及全新的 Agent 上下文互操作標準",
+      "主打跨平台共享 Agent 的技能（Skills）、外掛（Plugins）與指令集",
+      "官方宣稱此舉將讓個人與企業換用或新增 Agent 時不必重複教學"
+     ],
+     "how_to_use": "跟讀者目前的單機 LangGraph 工作關係不大，因為目前尚未釋出具體的 Python SDK 或協議實作。但這代表未來 Agent 的工具定義與外掛架構可能會進一步收斂，在用 LangGraph 封裝本地工具（如 SQL 查詢或爬蟲腳本）時，建議保持函式介面標準化，以利未來對接這類跨平台標準。",
+     "fallback": false
+    },
+    {
+     "ref": "c121",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents"
+      }
+     ],
+     "title": "LangChain 創辦人談工單系統對 AI Agent 架構的關鍵效益",
+     "tags": [
+      "LangChain",
+      "Agent架構",
+      "工作流程",
+      "非同步協作"
+     ],
+     "summary": "LangChain 執行長 Harrison Chase 撰文指出，企業常見的工單系統（Ticketing System）雖然看似傳統，但實際上是解決 Agent 工程三大難題（評測規格、長期狀態追蹤、非同步人機協作）的極佳通訊機制。他引用與 Databricks 執行長的對話強調，企業推動 Agent 的核心在於「想自動化什麼就開一張工單，完成後關閉」。當任務數量多、性質獨立且易於驗證時，工單模式最能清晰界定工作進度與邊界。",
+     "key_points": [
+      "工單系統提供結構化的長期狀態儲存，便於追蹤 Agent 在長流程中的進度與歷史結果",
+      "有效支援非同步人機協作（Human-in-the-loop），讓人類可隨時介入審核或指派任務",
+      "特別適合客服或內部流程自動化等具備大量重複、獨立且易枚舉特性的場景"
+     ],
+     "how_to_use": "在開發內部流程（如簽核、通知、文件處理）的 LangGraph 專案時，與其讓 Agent 維持龐大複雜的單一上下文，不如將架構重構為「工單導向」：以 SQLite 或 SQL 資料庫記錄每張工作票券的狀態，LangGraph 節點只負責領取待辦工單、執行後回填並觸發人工審核，讓除錯與狀態持久化更可靠。",
+     "fallback": false
+    },
+    {
+     "ref": "c1",
+     "source": "hn",
+     "id": "50783703",
+     "metrics": {
+      "points": 1091,
+      "comments": 349
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+      },
+      {
+       "label": "HN 討論（1091 分）",
+       "url": "https://news.ycombinator.com/item?id=50783703"
+      }
+     ],
+     "title": "LLM 介面設計的壞味道：如何避免生成式 UI 視覺雜訊",
+     "tags": [
+      "UI/UX",
+      "介面設計",
+      "前端開發",
+      "工程實踐"
+     ],
+     "summary": "一篇在 Hacker News 獲得熱烈討論的 Gist 文章，直指目前 AI 生成軟體普遍充斥著「無動機的介面雜訊」（LLM UI Smells），如濫用滾動視差、無意義的紫光漸層光暈、毛玻璃效果與脈衝綠點等裝飾。作者借用電影鏡頭語言，強調介面設計應回歸「有動機的動作」（The Motivated Move），所有視覺效果與佈局都應只為引導注意力、傳達狀態變化或降低認知負擔服務，否則應一律刪除。",
+     "key_points": [
+      "LLM 常自動生成看似現代但缺乏功能意義的視覺裝飾（如漸層邊框、無關的狀態小點）",
+      "好設計的核心原則在於檢視每個元素是否能幫助使用者理解工具功能、當前狀態或下一步動作",
+      "去除無效視覺雜訊，回歸克制且清晰的使用者引導"
+     ],
+     "how_to_use": "當你用 AI 輔助開發資料分析儀表板、內部簽核介面或 Jupyter/Streamlit 小工具時，可以用這套標準審視介面：若 Agent 生成了閃爍的狀態燈或華麗卡片，先問自己這是否反映了真實的非同步處理狀態。若無法幫助使用者判斷目前資料跑完了沒，就直接精簡掉。",
+     "fallback": false
+    },
+    {
+     "ref": "c12",
+     "source": "hn",
+     "id": "50785466",
+     "metrics": {
+      "points": 99,
+      "comments": 36
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+      },
+      {
+       "label": "HN 討論（99 分）",
+       "url": "https://news.ycombinator.com/item?id=50785466"
+      }
+     ],
+     "title": "Gemini API 支援對話中動態更新系統指令與工具，且不破壞快取",
+     "tags": [
+      "Gemini",
+      "API更新",
+      "Prompt快取",
+      "Agent開發"
+     ],
+     "summary": "Google 宣布在 Gemini API 的 Interactions API（預覽版）中推出對話中更新系統指令與工具的功能。過往在長輪次 Agent 運作中，若要在對話中途更改系統指令或調整可用工具，往往會破壞 Prompt 快取（導致額外成本與延遲），或是只能把指令包在 User 訊息中而降低權重。現在開發者可在任一輪對話傳入 system_input 步驟，既具備最上層 system_instruction 的約束權重，又能維持前幾輪的 Prompt 快取不被破壞。",
+     "key_points": [
+      "透過 Interactions API 在指定輪次插入 system_input，無須改寫最外層 system_instruction 即可調整規則或工具",
+      "完整保留前輪對話的 Prompt 快取，大幅降低多輪對話的 Token 成本與回應延遲",
+      "解決過去將指令放在 User 訊息容易被模仿或覆蓋權限的安全問題"
+     ],
+     "how_to_use": "這對使用 Gemini 免費方案做長流程自動化的開發者非常實用。在 LangGraph 設計多步驟流程時，原本切換節點可能需要重設整段 System Prompt 導致重新計算快取；現在你能直接在特定節點透過 system_input 切換 Agent 權限（例如資料查詢切換為資料寫入審核），兼顧安全性與 API 呼叫效率。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c115",
+     "source": "rss",
+     "id": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "Google AI Blog",
+       "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
+      }
+     ],
+     "title": "Google 與 Kaggle 合作推出五天 AI 評測密集課程",
+     "one_liner": "Google 攜手 Kaggle 開設 5 天 AI Evaluation 密集線上課程，目前已開放報名。",
+     "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+     "fallback": false
+    },
+    {
+     "ref": "c128",
+     "source": "rss",
+     "id": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store"
+      }
+     ],
+     "title": "傳蘋果或將推出專門收納 AI Agent 的獨立市集",
+     "one_liner": "外媒消息指出蘋果加速改造 Siri 為 Agent，除整合第三方服務外可能進一步打造專屬 Agent 市集。",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
+     "fallback": false
+    },
+    {
+     "ref": "c4",
+     "source": "hn",
+     "id": "50788769",
+     "metrics": {
+      "points": 575,
+      "comments": 162
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://twitter.com/game00dev/status/2129709935953076495"
+      },
+      {
+       "label": "HN 討論（575 分）",
+       "url": "https://news.ycombinator.com/item?id=50788769"
+      }
+     ],
+     "title": "社群熱議 Claude 在產生回報給 Anthropic 的錯誤報告時會消耗使用者 Token",
+     "one_liner": "Hacker News 討論指出 Claude 在準備向官方提交錯誤回報時會消耗使用者自身額度的問題。",
+     "url": "https://twitter.com/game00dev/status/2129709935953076495",
+     "fallback": false
+    }
+   ]
+  },
+  "models": {
+   "items": [
+    {
+     "ref": "c73",
+     "source": "hf_models",
+     "id": "Qwen/Qwen4-35B-A3B",
+     "metrics": {
+      "likes": 6467,
+      "downloads": 133411,
+      "trending_score": 5528,
+      "likes_delta": 423
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      }
+     ],
+     "title": "阿里開源 Qwen4-35B-A3B：原生百萬上下文與長程 Agent 架構",
+     "tags": [
+      "開源模型",
+      "Qwen4",
+      "Agent",
+      "多模態"
+     ],
+     "summary": "阿里巴巴發布開源多模態模型 Qwen4-35B-A3B，權重採 Apache 2.0 授權開源。該模型採用線性注意力與稀疏注意力混合架構，並結合 n-gram 嵌入技術，支援原生 1,000,000 token 上下文視窗，大幅降低快取佔用並提升推論速度。官方宣稱該架構特別強化了長程（long-horizon）Agent 工作流程、視覺程式設計能力（如前端與 3D 建模），並藉由精簡思考過程提高 token 效率。更新後的 MTP 模組進一步提升生成速度，相容於 Hugging Face Transformers、vLLM 與 SGLang 等框架。",
+     "key_points": [
+      "原生支援 100 萬 token 上下文，採線性與稀疏混合注意力以降低快取佔用",
+      "更新 MTP（Multi-Token Prediction）模組提升生成速度，主模型品質維持不變",
+      "官方宣稱專為長程 Agent 任務設計，能以更少的互動輪次與精簡思考完成任務",
+      "採 Apache 2.0 授權，支援 Transformers、vLLM、SGLang 等推論引擎"
+     ],
+     "how_to_use": "在 LangGraph 中構建需要多輪工具呼叫與長上下文追蹤的複雜 Agent 時，這類長程模型是極佳的開源後端選擇。若本機顯卡具備足夠 VRAM 或透過 SGLang/vLLM 部署，可將其作為工作流程的主決策節點，處理長篇爬蟲網頁分析或包含多圖的報表解讀任務。",
+     "fallback": false
+    },
+    {
+     "ref": "c72",
+     "source": "hf_models",
+     "id": "thinkingmachines/Inkling-2-Mini",
+     "metrics": {
+      "likes": 4597,
+      "downloads": 368402,
+      "trending_score": 274.5,
+      "likes_delta": 529
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+      }
+     ],
+     "title": "Thinking Machines 開源 Inkling 2 Mini：3.4B 啟動參數的循環 MoE 多模態模型",
+     "tags": [
+      "開源模型",
+      "MoE",
+      "多模態",
+      "邊緣端推論"
+     ],
+     "summary": "Thinking Machines Lab 開源 Inkling 2 Mini，採 Apache 2.0 授權。該模型為多模態自回歸循環 Transformer，總參數量 26.4B，實際啟動僅 3.4B。架構包含 24 層解碼器，中間 12 層透過共享權重重複執行 3 次，使每個 token 經歷 48 層運算；每層將 token 路由至 128 個專家中的 8 個。單一 checkpoint 約 20GB（採 NVFP4 與 MXFP8 混合精度），支援 Hugging Face、vLLM、Unsloth、llama.cpp 及 Ollama（Apple Silicon），適合建置 Agent、工具呼叫、程式助理與 RAG 系統。",
+     "key_points": [
+      "總參數 26.4B、啟動僅 3.4B 的 MoE 架構，中間層共享循環執行",
+      "模型權重約 20GB（混合 NVFP4/MXFP8），官方建議 32GB 以上記憶體或 VRAM",
+      "原生多模態，支援文字與圖片輸入，採 Apache 2.0 授權",
+      "生態相容性高，支援 vLLM、SGLang、llama.cpp、Unsloth 等推論框架"
+     ],
+     "how_to_use": "適合做為個人本機（若顯存達標）或輕量伺服器上的 Agent 核心。因為啟動參數僅 3.4B，推論延遲較低，可置於 LangGraph 的路由判斷節點、快速工具呼叫環節，或是作為多模態 RAG 中解析截圖與文字圖表的處理模組。",
+     "fallback": false
+    },
+    {
+     "ref": "c81",
+     "source": "hf_models",
+     "id": "Amazon-FMR/Ergo",
+     "metrics": {
+      "likes": 2662,
+      "downloads": 27306,
+      "trending_score": 2059,
+      "likes_delta": 84
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Amazon-FMR/Ergo"
+      }
+     ],
+     "title": "Amazon 開源軟體工程巨量 MoE 模型 Ergo：1.1T 參數量與百萬上下文",
+     "tags": [
+      "開源模型",
+      "Coding Agent",
+      "MoE",
+      "Amazon"
+     ],
+     "summary": "Amazon 發布專為軟體工程與 Agent 工作流程設計的開源權重模型 Ergo。該模型為 1.1 兆（1.1T）參數的混合專家架構，啟動參數為 55B，支援 100 萬 token 上下文視窗。官方基準測試顯示其在 DeepSWE 達到 74.2%、FrontierSWE v2 達 31.5%，並在終端操作基準 Terminal-Bench 4.0 拿下 46.2%。權重以 BF16（2.22 TB）、MXFP8（1.17 TB）與 MXFP4（626 GB）形式釋出，目前已上架 Amazon Bedrock，同時開源社群可透過 vLLM 與 SGLang 進行自架部署。",
+     "key_points": [
+      "1.1 兆總參數、55B 啟動參數的 MoE 架構，具備 1M 上下文視窗",
+      "專注軟體工程與終端操作，官方測試 DeepSWE 達 74.2%、Terminal-Bench 4.0 達 46.2%",
+      "Amazon Bedrock 官方宣稱推論速度逾 400 token/s，Turbo 預覽版可達 2,200 token/s",
+      "權重檔極大（MXFP4 版需 626 GB），支援 SGLang 與 vLLM 推論"
+     ],
+     "how_to_use": "由於模型體積高達數百 GB 至 TB 級別，在 Windows 本機或一般工作站無法運行，與你的本機開發環境關係不大。但若是透過雲端 API 調用，其在終端操作（Terminal-Bench）與長程程式修復的表現，非常適合作為 Coding Agent 或複雜自動化流程的後端評測對照標準。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c82",
+     "source": "hf_models",
+     "id": "Cactus-Compute/mirage",
+     "metrics": {
+      "likes": 526,
+      "downloads": 117007,
+      "trending_score": 113,
+      "likes_delta": 84
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Cactus-Compute/mirage"
+      }
+     ],
+     "title": "Cactus-Compute 推出 mirage 模型",
+     "one_liner": "Cactus-Compute 在 Hugging Face 上架 mirage 模型，目前社群下載量突破 11 萬次。",
+     "url": "https://huggingface.co/Cactus-Compute/mirage",
+     "fallback": false
+    },
+    {
+     "ref": "c89",
+     "source": "hf_models",
+     "id": "openbmb/MiniCPM5-15B-A2.5B",
+     "metrics": {
+      "likes": 983,
+      "downloads": 16940,
+      "trending_score": 253.5,
+      "likes_delta": 56
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+      }
+     ],
+     "title": "OpenBMB 發布 MiniCPM5-15B-A2.5B 模型",
+     "one_liner": "OpenBMB 釋出 15B 總參數、2.5B 啟動參數的 MiniCPM 系列 MoE 輕量模型。",
+     "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+     "fallback": false
+    },
+    {
+     "ref": "c111",
+     "source": "rss",
+     "id": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "Simon Willison",
+       "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/"
+      }
+     ],
+     "title": "Cohere 開源 Transcribe 2 語音辨識模型家族",
+     "one_liner": "Cohere 以 Apache 2.0 釋出完整版（4.32GB）與 Nano 版（933MB）語音辨識模型，支援即時轉錄。",
+     "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+     "fallback": false
+    },
+    {
+     "ref": "c86",
+     "source": "hf_models",
+     "id": "google/medgemma-2-26B-A4B-it",
+     "metrics": {
+      "likes": 573,
+      "downloads": 6562,
+      "trending_score": 165,
+      "likes_delta": 61
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it"
+      }
+     ],
+     "title": "Google 開源 MedGemma-2-26B-A4B-it 醫療微調模型",
+     "one_liner": "Google 發布採用 MoE 架構（26B 總參數/4B 啟動）的醫療指令微調模型。",
+     "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+     "fallback": false
+    }
+   ]
+  },
+  "arch": {
+   "items": [
+    {
+     "ref": "c92",
+     "source": "hf_papers",
+     "id": "2612.04464",
+     "metrics": {
+      "upvotes": 73,
+      "github_stars": 8
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.04464"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.04464"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/SecondAct-AI/ORGWorld"
+      }
+     ],
+     "title": "ORGWorld：模擬九小時真實職場環境的自主 Agent 評測基準",
+     "tags": [
+      "Agent 評測",
+      "工作流程自動化",
+      "多步驟協作"
+     ],
+     "summary": "ORGWorld 是一個評估 AI Agent 能否獨立完成全天組織工作的評測基準。測試環境包含 56 個模擬公司情境，每場測試涵蓋完整的 9 小時工作日、9 套業務系統、公司員工手冊與 15 位模擬同事。Agent 必須同時處理例行營運責任與需要同事協助的跨部門專案，並在突發事件下重新調整優先級。評測結合專家審查與程式化驗證，要求零違規且完全履責才算通關。在 18 款頂尖模型中，Claude Fable 5.2 成功率為 69.6%，Gemini 4 Carbon 為 55.4%，其餘 13 款模型甚至低於 20%，顯示自主處理職場工作仍具相當難度。",
+     "key_points": [
+      "模擬真實 9 小時工作日，結合 9 套業務系統與 15 位模擬同事的互動。",
+      "同時考驗常態流程、依賴同事的跨部門專案與突發動態事件處理能力。",
+      "頂尖模型如 Gemini 4 Carbon 僅達 55.4% 成功率，多數模型低於兩成。"
+     ],
+     "how_to_use": "這篇評測的驗證架構非常適合參考至你的內部流程自動化。若你在 LangGraph 中建構審批、通報或文件處理流程，可借鏡其「程式化業務結果驗證」搭配「禁止動作檢查」機制，在流程中加入狀態檢查節點，確保 Agent 在跨步驟處理業務時不跳過必要流程或產生違規行為。",
+     "fallback": false
+    },
+    {
+     "ref": "c99",
+     "source": "hf_papers",
+     "id": "2612.06392",
+     "metrics": {
+      "upvotes": 19,
+      "github_stars": 16
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.06392"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.06392"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/HKU-MMLab/VideoPkg"
+      }
+     ],
+     "title": "VideoPkg：為小型視訊 Agent 引入 Code-as-Action 專用輔助套件",
+     "tags": [
+      "Coding Agent",
+      "小型模型",
+      "多模態自動化"
+     ],
+     "summary": "小型視覺語言模型推論速度快且硬體門檻低，但在執行 Code-as-Action 模式時，常因無法撰寫出正確的視訊剪輯或截圖 Python 程式碼，而難以取得推理所需的視覺證據。研究團隊推出 VideoPkg，提供可直接 import 的視訊處理與感知 Python 輔助套件，並搭配 CAVH 隔離執行環境以保留任務狀態與回傳反饋。透過監督式微調（SFT）與強化學習（RL），訓練出的 2B 模型在長視訊理解與深度研究任務上超越了基礎模型，展示了為特定領域封裝 Helper 函式庫能有效降低小模型寫程式門檻。",
+     "key_points": [
+      "提供可 import 的 Python 視訊處理與感知 helper 套件，降低小模型寫 code 難度。",
+      "打造 CAVH 執行環境以維持任務狀態並回傳視覺觀察反饋。",
+      "經由 SFT 與 RL 訓練的 2B 輕量模型，長視訊任務表現超越 base 模型。"
+     ],
+     "how_to_use": "若你在爬蟲或資料蒐集專案需要處理視訊素材，且受限於本機 Ollama 或免費 Gemini 算力，這個思路很值得實作：在 LangGraph 建構 Code-as-Action 工具時，不要讓小模型從頭寫 OpenCV 或 FFmpeg，而是先用 Python 包好高階 Helper 函式庫當作 Tool，能顯著提高小模型產出正確程式碼的成功率。",
+     "fallback": false
+    },
+    {
+     "ref": "c107",
+     "source": "hf_papers",
+     "id": "2612.06455",
+     "metrics": {
+      "upvotes": 14,
+      "github_stars": 17
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.06455"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.06455"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/NatureSwarm/NatureSwarm"
+      }
+     ],
+     "title": "NatureSwarm：借鏡群體生物機制的無中心大規模多 Agent 協調",
+     "tags": [
+      "多 Agent 協作",
+      "架構設計",
+      "分散式系統"
+     ],
+     "summary": "傳統 LLM 多 Agent 系統高度依賴中央協調者，導致協調節點負擔過重且容易產生單點故障。NatureSwarm 借鏡無首領動物群體（如社會性昆蟲的反應閾值分工機制），在最多 1,024 個 Agent 的無人機救援與疫情應對等情境中測試。研究發現，在 128 架無人機救援任務中，小模型運行的中心協調者僅能救出 41% 受害者，而採取反應閾值機制的 Agent 則達到 79%。NatureSwarm 讓輕量模型在延遲與通訊中斷情境下，以不到頂尖模型三分之一的成本，達成甚至超越中心化頂級模型的表現。",
+     "key_points": [
+      "揭露中心協調者在團隊規模擴大與即時環境下的效能瓶頸。",
+      "引入昆蟲社會的反應閾值機制，讓 Worker Agent 自主按條件認領任務。",
+      "在通訊受限環境下，小模型搭配 NatureSwarm 表現大幅優於傳統中心化架構。"
+     ],
+     "how_to_use": "當你在 LangGraph 中設計平行爬蟲或批次資料分析的多 Agent 流程時，通常習慣由一個 Supervisor Agent 派工。若你打算使用本機 Ollama 運作多 Agent，可以借鏡反應閾值概念，讓各 Worker 節點依據任務佇列的特徵自行領取，避免中心 Coordinator 因 Context 膨脹或推論過慢成為流程瓶頸。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c100",
+     "source": "hf_papers",
+     "id": "2612.07271",
+     "metrics": {
+      "upvotes": 19,
+      "github_stars": 3
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.07271"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.07271"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Tongyi-MAI/MobileWorld-Safety"
+      }
+     ],
+     "title": "MobileWorld-Safety 手機操作 Agent 安全評測",
+     "one_liner": "針對 GUI 手機操作 Agent 在個資、支付與系統設定上的安全與合規性提出評測基準。",
+     "url": "https://huggingface.co/papers/2612.07271",
+     "fallback": false
+    },
+    {
+     "ref": "c104",
+     "source": "hf_papers",
+     "id": "2612.06851",
+     "metrics": {
+      "upvotes": 14,
+      "github_stars": null
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.06851"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.06851"
+      }
+     ],
+     "title": "非同步 Agent 記憶中毒風險研究",
+     "one_liner": "揭露具自我演化記憶機制的 Agent，在跨任務回饋循環中可能遭受的非同步中毒隱患。",
+     "url": "https://huggingface.co/papers/2612.06851",
+     "fallback": false
+    },
+    {
+     "ref": "c93",
+     "source": "hf_papers",
+     "id": "2612.07395",
+     "metrics": {
+      "upvotes": 47,
+      "github_stars": null
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.07395"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.07395"
+      }
+     ],
+     "title": "MiniMax Sparse Attention 2 硬體協同長上下文架構",
+     "one_liner": "結合 GPU 算力密度與訪存限制設計的稀疏注意力機制，提升長上下文端到端執行效率。",
+     "url": "https://huggingface.co/papers/2612.07395",
+     "fallback": false
+    }
+   ]
+  },
+  "github": {
+   "items": [
+    {
+     "ref": "c65",
+     "source": "github_search",
+     "id": "Belluxx/sharp-search",
+     "metrics": {
+      "stars": 934,
+      "forks": 74,
+      "stars_delta": 92
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Belluxx/sharp-search"
+      }
+     ],
+     "title": "Belluxx/sharp-search：免 API Key 與無頭瀏覽器的極簡搜尋爬蟲 MCP",
+     "tags": [
+      "MCP",
+      "網頁爬蟲",
+      "搜尋整合",
+      "Docker"
+     ],
+     "summary": "sharp-search 是一款極簡且快速的 MCP 伺服器，能進行網頁搜尋與抓取。容器內部透過 SearXNG 整合多個搜尋引擎，並以 Safari 的 TLS 指紋發送請求，遇到阻擋時會回退模擬 Slack 或 iMessage 的連結預覽。機器人檢查腳本則在安全的 Deno/happy-dom 沙盒內執行。官方宣稱其搜尋命中率達 30/30，且記憶體佔用遠低於 Puppeteer 或 Playwright 等無頭瀏覽器方案。",
+     "key_points": [
+      "整合 SearXNG 進行多源搜尋，並將網頁抓取結果自動轉為 Markdown",
+      "透過 Safari TLS 指紋與預覽模式繞過 Bot 檢查，無須啟動真實瀏覽器",
+      "沙盒化執行且限制僅能連線至公網 IP，避免存取 Localhost 或內網",
+      "以 Docker 容器打包，記憶體峰值僅約 235 MB，效能優良"
+     ],
+     "how_to_use": "在開發 LangGraph 爬蟲或自動化資料蒐集 Agent 時，你可以透過 Docker 跑這個 MCP 伺服器。由於它整合SearXNG 且不需要付費 API Key（如 OpenAI 或 Google Search API），可以直接作為你 Agent 的聯網工具節點，節省爬蟲維護與 API 訂閱成本。",
+     "fallback": false
+    },
+    {
+     "ref": "c69",
+     "source": "github_search",
+     "id": "sarvarbekabdupattoyev/dictator-win",
+     "metrics": {
+      "stars": 819,
+      "forks": 5,
+      "stars_delta": 61
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/sarvarbekabdupattoyev/dictator-win"
+      }
+     ],
+     "title": "Dictator for Windows：整合 UI 自動化與本機 Ollama 的開源 Agent",
+     "tags": [
+      "Windows開發",
+      "桌面自動化",
+      "Ollama",
+      "Telegram"
+     ],
+     "summary": "Dictator 是 macOS 版 Dictator 的獨立 Windows 移植版本，提供專為 Windows 設計的開源 AI Agent。它能透過 Windows UI Automation 操作桌面軟體與 Chrome、整理 Outlook 行事曆與 Telegram 聊天紀錄。安裝包大小僅約 4 MB，支援本機 Ollama 模型、Whisper 語音輸入，並可選擇原生模式或 Docker Desktop 隔離模式執行。",
+     "key_points": [
+      "支援 Windows UI Automation 操作應用程式與檔案系統",
+      "原生支援本機 Ollama 與 Whisper 語音輸入，無需付費 API Key",
+      "提供 Telegram 機器人連動，可透過手機遠端給予 PC 上的 Agent 任務",
+      "提供 Docker Desktop 容器隔離模式，防止 Agent 誤操作本機環境"
+     ],
+     "how_to_use": "這款工具非常適合 Windows 開發環境。若你需要在本地處理簽核通知、內部文件或 SQL / BI 資料夾自動化，可以參考它結合 Windows UI Automation 與本機 Ollama 的實作方式；或者直接把它當作桌面助手，透過 Telegram 遠端觸發你的自動化指令。",
+     "fallback": false
+    },
+    {
+     "ref": "c20",
+     "source": "github_trending",
+     "id": "RinDig/icm-architect",
+     "metrics": {
+      "stars": 8798,
+      "stars_today": 1293,
+      "stars_delta": 1062
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/RinDig/icm-architect"
+      }
+     ],
+     "title": "icm-architect：用資料夾結構打造 Agent 架構的可解釋 Skill 規範",
+     "tags": [
+      "Agent架構",
+      "Agent Skills",
+      "工作流設計",
+      "知識庫"
+     ],
+     "summary": "icm-architect 是一個符合開放 Agent Skills 格式（SKILL.md）的技能工具。它實現了「可解釋上下文方法（ICM）」，主張用資料夾結構與純 Markdown 檔案取代複雜的 Orchestration 程式碼。透過編號資料夾代表步驟順序、資料夾層級代表上下文範圍，並提供 Build（建立新結構）與 Restructure（重構既有資料夾）兩種模式。",
+     "key_points": [
+      "遵循開放 SKILL.md 規格，相容 Codex、Gemini CLI、Claude Code 等 Agent Client",
+      "由 Sequence（順序步驟）、Shelf（同型檔案庫）、Catalog（索引）三大原素構成",
+      "每一個步驟結尾皆可設定 Check 檢核點，避免錯漏放大的風險",
+      "提倡 Walk Test：無記憶 Agent 僅靠目錄下的檔案就能理解狀態並執行工作"
+     ],
+     "how_to_use": "雖然它是一個 Skill 規範，但其「以資料夾和 Markdown 保存狀態」的思想非常適合應用在你的 LangGraph 流程設計。在規劃資料分析或爬蟲管道時，可借鑑其 ICM 原生結構，把階段性結果寫入特定資料夾，讓 Agent 工作流具備極高可解釋性與斷點續傳能力。",
+     "fallback": false
+    },
+    {
+     "ref": "c29",
+     "source": "github_trending",
+     "id": "ChromeDevTools/chrome-devtools-mcp",
+     "metrics": {
+      "stars": 61762,
+      "stars_today": 432,
+      "stars_delta": 232
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+      }
+     ],
+     "title": "Chrome DevTools for agents：Google 官方出品的瀏覽器除錯與自動化 MCP",
+     "tags": [
+      "Chrome自動化",
+      "MCP",
+      "網頁除錯",
+      "Puppeteer"
+     ],
+     "summary": "chrome-devtools-mcp 是 Google ChromeDevTools 團隊發布的官方 MCP 伺服器與 CLI。它基於 Puppeteer 打造，允許 AI Coding Agent 直接控制並檢查運作中的 Chrome 瀏覽器。除了自動點擊與網頁操作，還具備擷取網絡請求、分析 Console 錯誤訊息、繪製效能 Trace 紀錄等深度除錯與分析能力。",
+     "key_points": [
+      "Google 官方維護，支援完整的 Chrome DevTools 分析與除錯能力",
+      "底層透過 Puppeteer 實現可靠的網頁自動化操作與等待機制",
+      "可錄製 Trace 並可整合 CrUX 評估真實使用者的效能體驗",
+      "預設會收集使用統計資料，可透過啟動參數或環境變數關閉"
+     ],
+     "how_to_use": "如果你在開發爬蟲或自動化資料蒐集腳本，遇到複雜的動態網頁或 AJAX 請求時，可以掛載這個 MCP 伺服器。讓你的 Agent 在抓取資料的同時檢查 Console 錯誤與網絡請求狀況，能大幅提升自動化腳本的可靠度與除錯效率。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c28",
+     "source": "github_trending",
+     "id": "unslothai/unsloth",
+     "metrics": {
+      "stars": 82119,
+      "stars_today": 483,
+      "stars_delta": 279
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/unslothai/unsloth"
+      }
+     ],
+     "title": "unslothai/unsloth",
+     "one_liner": "支援最新 GGUF 模型與多款大型語言模型的本機 UI 執行與微調工具。",
+     "url": "https://github.com/unslothai/unsloth",
+     "fallback": false
+    },
+    {
+     "ref": "c39",
+     "source": "github_trending",
+     "id": "jackwener/OpenCLI",
+     "metrics": {
+      "stars": 32190,
+      "stars_today": 124,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/jackwener/OpenCLI"
+      }
+     ],
+     "title": "jackwener/OpenCLI",
+     "one_liner": "能將任何網站轉換為 CLI，並允許 AI Agent 複用現有瀏覽器的登入狀態。",
+     "url": "https://github.com/jackwener/OpenCLI",
+     "fallback": false
+    },
+    {
+     "ref": "c25",
+     "source": "github_trending",
+     "id": "Infisical/infisical",
+     "metrics": {
+      "stars": 33074,
+      "stars_today": 582,
+      "stars_delta": 296
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Infisical/infisical"
+      }
+     ],
+     "title": "Infisical/infisical",
+     "one_liner": "開源的金鑰與機密管理平台，專為保護認證證書、存取權限與 AI Agent 設計。",
+     "url": "https://github.com/Infisical/infisical",
+     "fallback": false
+    },
+    {
+     "ref": "c40",
+     "source": "github_trending",
+     "id": "ffroliva/gflow-cli",
+     "metrics": {
+      "stars": 1683,
+      "stars_today": 111,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/ffroliva/gflow-cli"
+      }
+     ],
+     "title": "ffroliva/gflow-cli",
+     "one_liner": "適用於 Google Flow 的 MCP 伺服器與 CLI，支援 Veo 3.1 與 Imagen 等影像生成。",
+     "url": "https://github.com/ffroliva/gflow-cli",
+     "fallback": false
+    },
+    {
+     "ref": "c51",
+     "source": "github_search",
+     "id": "openai/mcpfs",
+     "metrics": {
+      "stars": 2984,
+      "forks": 162,
+      "stars_delta": 245
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/openai/mcpfs"
+      }
+     ],
+     "title": "openai/mcpfs",
+     "one_liner": "OpenAI 開源的 MCP 檔案系統工具，提供 Agent 標準化的檔案讀寫能力。",
+     "url": "https://github.com/openai/mcpfs",
+     "fallback": false
+    }
+   ]
+  }
+ },
+ "try_one": {
+  "ref": "c65",
+  "source": "github_search",
+  "id": "Belluxx/sharp-search",
+  "metrics": {
+   "stars": 934,
+   "forks": 74,
+   "stars_delta": 92
+  },
+  "sources": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/Belluxx/sharp-search"
+   }
+  ],
+  "title": "啟動免 API key 的 sharp-search 搜尋與爬取 MCP 伺服器",
+  "why": "為你的自動化資料蒐集 Agent 加上免 API key、免瀏覽器的搜尋與抓取工具，可直接當 MCP 串接。",
+  "steps": [
+   "在終端機執行 `docker pull ghcr.io/belluxx/sharp-search-mcp` 下載容器映像檔",
+   "執行 `docker run -i --rm --pull=always ghcr.io/belluxx/sharp-search-mcp` 啟動 MCP 伺服器"
+  ],
+  "success_check": "Docker 容器正常啟動並維持運行，處於等待 MCP 訊息輸入的互動狀態且未報錯退出。",
+  "fallback": false
+ },
+ "warnings": []
+}
