@@ -1,0 +1,721 @@
+{
+ "date": "2026-12-09",
+ "generated_at": "2026-12-09T00:45:48Z",
+ "models_used": [
+  "gemini-3.8-flash",
+  "gemini-3.7-flash"
+ ],
+ "llm_calls": 9,
+ "tldr": [
+  "OpenAI、微軟與 NVIDIA 攜手推動跨平台 AI Agent 互聯標準，加速多 Agent 協同生態落地。",
+  "LangChain 發布 LangSmith Tool Gateway 與常駐 Agent 設計指南，強化工具治理與長效記憶架構。",
+  "開源社群釋出 Qwen4-35B 與 IBM Docling 文件解析模型，為本機與自動化任務提供高性價比選擇。"
+ ],
+ "sections": {
+  "news": {
+   "items": [
+    {
+     "ref": "c165",
+     "source": "rss",
+     "id": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect"
+      }
+     ],
+     "title": "微軟、Nvidia 與 OpenAI 聯手推動跨平台 Agent 互通標準",
+     "tags": [
+      "Agent標準",
+      "跨平台協作",
+      "產業動態"
+     ],
+     "summary": "OpenAI、Nvidia、微軟與 Notion 宣布聯手推動「Interoperable Context」計畫，旨在建立跨平台的 AI Agent 互通標準。參與聯盟的廠商承諾支援現有標準（如 Model Context Protocol、AGENTS.md、Agent Skills 等），並在需要時共同開發新規範，讓各平台的 Agent 能夠共享技能、外掛程式與指令，避免使用者在導入新 Agent 時必須重新設定或訓練。",
+     "key_points": [
+      "微軟、Nvidia、OpenAI、Notion 共同發起 Interoperable Context 計畫",
+      "目標是讓不同平台的 Agent 能直接共享技能、外掛程式與脈絡資訊",
+      "將相容並延伸現有的 MCP 與 AGENTS.md 等互通規範"
+     ],
+     "how_to_use": "這項規範發展跟你用 LangGraph 設計多 Agent 架構密切相關。目前在 LangGraph 中自訂工具或轉接跨系統技能時，常需要手動包裝介面；若未來跨平台標準（如 MCP 延伸規範）普及，你在本機使用 Ollama 或 Gemini 串接各類外部服務工具時，重複開發 Tool 的成本將大幅降低，建議持續關注其 schema 定義進展。",
+     "fallback": false
+    },
+    {
+     "ref": "c136",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/langsmith-tool-gateway",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/langsmith-tool-gateway"
+      }
+     ],
+     "title": "LangSmith 推出 Tool Gateway 公開測試版，強化 Agent 工具權限管理",
+     "tags": [
+      "LangSmith",
+      "工具治理",
+      "安全性",
+      "Agent監控"
+     ],
+     "summary": "LangSmith 在其 Agent Platform 上正式推出「Tool Gateway」公開測試版。隨著 Agent 逐漸轉向排程與事件驅動的自主運作，企業亟需管控 Agent 呼叫外部工具的權限與身份。Tool Gateway 作為受管制的工具層，負責處理每一次工具呼叫的身分驗證、存取控制與憑證管理，並將工具呼叫的伺服器、使用者、延遲與執行結果整合至 LangSmith Trace 中，與 LLM Gateway 搭配形成完整的 Agent 監控與治理能力。",
+     "key_points": [
+      "Tool Gateway 進入 Public Beta，集中管理 Agent 的工具憑證與身分權限",
+      "無須在每個專案中手刻驗證邏輯，降低權限管理複雜度",
+      "完整的審計軌跡直接記錄在 LangSmith Trace 中，方便追蹤與排錯"
+     ],
+     "how_to_use": "若你在 LangGraph 中開發自動化流程（例如排程執行資料爬取或寫入 SQL 資料庫），工具呼叫的身分與權限控管通常最容易出問題。雖然 Tool Gateway 是 LangSmith 的代管服務，但它解決了 Agent 自主運作時的憑證管理痛點。即使在個人專案中不付費採用，其集中控管權限、記錄每筆 Tool 呼叫輸入輸出的治理架構，非常適合作為你在本機 LangGraph 設計安全工具節點（Tool Nodes）時的參考。",
+     "fallback": false
+    },
+    {
+     "ref": "c124",
+     "source": "rss",
+     "id": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research"
+      }
+     ],
+     "title": "Anthropic 更新使用政策，限制 Claude 進行破解加密演算法研究",
+     "tags": [
+      "Anthropic",
+      "模型安全",
+      "資安防護"
+     ],
+     "summary": "Anthropic 宣布更新旗下 Claude 模型的使用政策，禁止將其用於研發破解當前標準加密演算法、後量子密碼學替代方案或安全通訊協定的新型攻擊手法。該限制適用於 Claude Opus 5.5、Fable 5.2 與 Mythos 5.2 等模型。官方表示，由於近期模型展現出發現密碼系統弱點的能力，因此設立防護措施；但一般性的加密程式開發、非密碼學量子演算法或常規程式漏洞除錯仍不受影響。",
+     "key_points": [
+      "禁止利用 Claude 研究或開發破解現行與後量子加密技術的新手法",
+      "防護涵蓋 Opus 5.5、Fable 5.2 及 Mythos 5.2 等高階模型",
+      "正常應用程式加密開發、日常除錯及非密碼學演算法不受限制"
+     ],
+     "how_to_use": "跟你的日常開發工作關係不大。你在 Windows 環境下使用 Gemini 免費方案或本機 Ollama 進行資料分析與內部流程自動化，並不會碰觸到底層密碼學破譯。這則動態主要反映頂尖商業模型在資安紅線上的收緊趨勢，也再次突顯在特定專業領域中，具備高可控性、無遠端政策審查的本機開源模型（如 Ollama 跑的開源權重）具有不可替代的彈性。",
+     "fallback": false
+    },
+    {
+     "ref": "c140",
+     "source": "rss",
+     "id": "https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch"
+      }
+     ],
+     "title": "Canva 推出單一 AI Agent「Cora」，可跨平台生成各類設計資產",
+     "tags": [
+      "Canva",
+      "設計自動化",
+      "單Agent架構"
+     ],
+     "summary": "Canva 推出名為「Cora」的新型 AI Agent，取代先前多 Agent 協同的架構。官方宣稱 Cora 具備跨平台理解能力，能直接操作字型、版型、動畫、音訊與圖片，產出簡報、文件、試算表、網頁與社群貼文等內容，並保持品牌設計風格一致。Canva 共同創辦人表示，相較於先前版本，單一 Agent 架構讓運算成本大幅降低超過 90%，且能在使用者輸入時即時提供相應模板供選用。",
+     "key_points": [
+      "推出新 Agent Cora，整合簡報、文件、表格與網頁的多形式生成",
+      "從原本的多 Sub-agents 轉為單一 Agent 掌控全平台操作",
+      "官方宣稱運行成本較 4 月推出的舊版助理降低逾 90%"
+     ],
+     "how_to_use": "這項產品跟你的 Python 與 LangGraph 開發直接關聯不大，但它驗證了一個工程趨勢：Canva 放棄了昂貴且延遲高的多 Sub-agent 協作，改用具備整體 context 的單一強大 Agent 來操作整套 UI/API。當你在評估內部自動化流程該用 LangGraph 的 Hierarchical Multi-Agent 還是單一節點工具調用時，Canva 降低 90% 成本的架構轉向經驗值得作為架構選型時的考量。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c135",
+     "source": "rss",
+     "id": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety"
+      }
+     ],
+     "title": "微軟呼籲立法規範失控的 AI 發展",
+     "one_liner": "微軟總裁示警人類正失去對 AI 的集體控制權，呼籲國會應盡速推動立法介入。",
+     "url": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety",
+     "fallback": false
+    },
+    {
+     "ref": "c166",
+     "source": "rss",
+     "id": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "Google AI Blog",
+       "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
+      }
+     ],
+     "title": "Google 與 Kaggle 合作推出 AI 評測密集課程",
+     "one_liner": "Google 聯手 Kaggle 開放為期五天的 AI Evaluation Intensive 免費訓練營報名。",
+     "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+     "fallback": false
+    },
+    {
+     "ref": "c138",
+     "source": "rss",
+     "id": "https://openai.com/index/vulnerability-response-with-ai",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "OpenAI News",
+       "url": "https://openai.com/index/vulnerability-response-with-ai"
+      }
+     ],
+     "title": "OpenAI 分享使用 Codex 協同資安弱點應變機制",
+     "one_liner": "OpenAI 揭露如何運用 Codex 評估軟體弱點風險，並在修補程式發布前先行測試防禦。",
+     "url": "https://openai.com/index/vulnerability-response-with-ai",
+     "fallback": false
+    }
+   ]
+  },
+  "models": {
+   "items": [
+    {
+     "ref": "c75",
+     "source": "hf_models",
+     "id": "Qwen/Qwen4-35B-A3B",
+     "metrics": {
+      "likes": 6992,
+      "downloads": 155467,
+      "trending_score": 5902,
+      "likes_delta": 525
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      }
+     ],
+     "title": "阿里開源 Qwen4-35B-A3B：百萬長上下文與長程 Agent 架構",
+     "tags": [
+      "開源模型",
+      "Agent",
+      "長上下文"
+     ],
+     "summary": "阿里巴巴開源釋出 Qwen4-35B-A3B，採用線性注意力與稀疏注意力的混合架構，具備原生 100 萬 token 上下文視窗與多模態輸入能力。官方宣稱該架構大幅降低快取佔用並提升推論速度，針對長程 Agent 工作流程與知識工作任務強化，降低多輪互動的 Token 成本。近期更新更進一步強化 Multi-Token Prediction (MTP) 模組以提升生成速度，並支援 Transformers、vLLM 與 SGLang 等主流推論框架。",
+     "key_points": [
+      "原生 1,000,000 token 上下文視窗，結合混合注意力架構降低記憶體開銷",
+      "官方宣稱針對長程 Agent、工具調用及程式設計（如前端與視覺產出）優化",
+      "支援 Transformers、vLLM、SGLang，並更新 MTP 模組以改善生成速度"
+     ],
+     "how_to_use": "在 LangGraph 建構的多輪分析流程中，百萬上下文可直接餵入整包 SQL Schema、大量爬蟲原始文本或跨表的歷史對話，減少 RAG 檢索遺失細節的問題。若本機資源有限，可關注後續 GGUF 量化版本透過 Ollama 載入，或先在雲端環境以 vLLM 部署做為 LangGraph 的決策核心節點。",
+     "fallback": false
+    },
+    {
+     "ref": "c89",
+     "source": "hf_models",
+     "id": "ibm-granite/granite-docling-v2-2b",
+     "metrics": {
+      "likes": 847,
+      "downloads": 17648,
+      "trending_score": 134,
+      "likes_delta": 78
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+      }
+     ],
+     "title": "IBM 開源 Granite Docling V2 2B：精準解析文件結構與表格的多模態小模型",
+     "tags": [
+      "文件解析",
+      "OCR",
+      "多模態小模型"
+     ],
+     "summary": "IBM 釋出輕量級視覺語言模型 Granite Docling V2 2B，基於 Apache 2.0 協議開源。該模型專門將頁面影像轉換為結構化標記語言 DocLang，能辨識各元素的類型、邊界框（bounding box）、閱讀順序、表格完整儲存格結構、LaTeX 公式與圖表描述，並可透過 docling-core 匯出成 Markdown、HTML 或 JSON。官方基準測試顯示其在 10 個基準測試（超過 2 萬頁）中內容準確率達 95.8%，大幅超越前代，並支援中英等多語言。",
+     "key_points": [
+      "輸出結構化 DocLang，精準保留標題、段落、合併儲存格表格與 LaTeX 公式",
+      "支援多語言（含中、英、日、韓）以及手寫字辨識",
+      "支援指定 Prompt 僅解碼特定內容（例如只解析表格），並相容 vLLM 與 Transformers"
+     ],
+     "how_to_use": "非常適合直接整合進你的自動化文件處理與報表爬蟲流程。在 LangGraph 的前置節點中，用它將掃描版 PDF 或圖片報表直接解析成乾淨的 Markdown 或 JSON，能完美保留表格結構與座標，後續銜接 pandas 轉成 DataFrame 或丟給 LLM 分析會比傳統 OCR 穩定得多。",
+     "fallback": false
+    },
+    {
+     "ref": "c91",
+     "source": "hf_models",
+     "id": "Amazon-FMR/Ergo",
+     "metrics": {
+      "likes": 2732,
+      "downloads": 31798,
+      "trending_score": 1529,
+      "likes_delta": 70
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Amazon-FMR/Ergo"
+      }
+     ],
+     "title": "Amazon 釋出 Ergo 軟體工程模型：1.1T MoE 架構專注長程 Coding Agent",
+     "tags": [
+      "Coding Agent",
+      "MoE",
+      "開源權重"
+     ],
+     "summary": "Amazon 推出開源權重模型 Amazon Ergo，採用 1.1 兆總參數、550 億啟動參數的 MoE 架構，支援 100 萬 token 上下文與 128K 最大輸出。該模型專為複雜且長時間運行的軟體工程與 Agent 流程設計，官方公布在 DeepSWE 達 74.2% pass@1、FrontierSWE v2 達 31.5%。模型提供 MXFP4（626GB）、MXFP8 與 BF16 權重，首日即支援 SGLang 與 vLLM 推論，Amazon Bedrock 亦同步上線。",
+     "key_points": [
+      "1.1T 總參數、55B 啟動參數的 MoE 架構，支援 100 萬 token 上下文",
+      "官方標榜專門優化終端操作、長程工程任務與程式碼品質",
+      "開源權重體積龐大（最小 MXFP4 需 626 GB），硬體需求極高"
+     ],
+     "how_to_use": "跟你的本機開發環境關係不大，因為最小的量化權重高達 626GB，完全無法在 Windows 本機或一般工作站運行。不過若未來 Bedrock 方案或雲端資源允許，其專注於 Terminal-Bench 與長程 Coding Agent 的特性，很適合作為自主除錯或大型自動化管線的核心引擎。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c152",
+     "source": "rss",
+     "id": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "Google DeepMind",
+       "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+      }
+     ],
+     "title": "Nano Banana 3 帶來更精準的影像創意控制",
+     "one_liner": "發表聚焦於圖像精準控制的新模型，主打創作者視覺產出調整。",
+     "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+     "fallback": false
+    },
+    {
+     "ref": "c162",
+     "source": "rss",
+     "id": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "Simon Willison",
+       "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/"
+      }
+     ],
+     "title": "Cohere 開源 Transcribe 2 語音辨識模型系列",
+     "one_liner": "釋出全尺寸與 933MB 的 Nano 兩款 Apache 2.0 語音辨識模型，適合輕量即時轉錄。",
+     "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+     "fallback": false
+    },
+    {
+     "ref": "c77",
+     "source": "hf_models",
+     "id": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+     "metrics": {
+      "likes": 261,
+      "downloads": 136604,
+      "trending_score": 58,
+      "likes_delta": null
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF"
+      }
+     ],
+     "title": "OpenBMB 釋出 MiniCPM5-15B GGUF 量化版本",
+     "one_liner": "開源社群釋出 MiniCPM5-15B-A2.5B 的 GGUF 權重，便於邊緣裝置與 Ollama 載入測試。",
+     "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
+     "fallback": false
+    }
+   ]
+  },
+  "arch": {
+   "items": [
+    {
+     "ref": "c132",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/building-persistent-agents",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/building-persistent-agents"
+      }
+     ],
+     "title": "超越單次任務：LangChain 提出 Persistent Agents 架構設計思維",
+     "tags": [
+      "Agent 架構",
+      "LangSmith",
+      "持久型 Agent"
+     ],
+     "summary": "LangSmith 團隊發表白皮書探討「持久型 Agent（Persistent Agents）」架構。隨著推論模型與 harness 演進，Agent 正從單次任務轉向能追求長期目標、隨時待命並持續累積經驗的形態。文章提出三大設計視角：透過 Context 管理架構規範的「設計行為」、藉由 Trace 與 Evals 監控的「觀察行為」，以及運用確定性權限防護的「治理行為」。",
+     "key_points": [
+      "核心特徵：具備超越單次 run 的目標、always-on 待命機制、跨回合學習能力，並支援多人與多介面協作。",
+      "三大治理構面：透過上下文控制 harness 塑造型態、藉由 LangSmith 追蹤黑盒內部運作、以確定性邊界落實權限控制。",
+      "借鑑軟體工程：借用 Coding Agent 驗證成熟的 harness 模式，推展至其他跨領域的長期自主流程。"
+     ],
+     "how_to_use": "這正是你用 LangGraph 開發複雜流程的核心方向。在設計內部審核或跨日期的資料監控流程時，你可以借用這套思維，利用 LangGraph 的持久化狀態（Checkpointer）維持長周期運作，同時在涉及敏感資料操作的節點嚴格加入「治理行為」的確定性檢查規則，而非完全放任 LLM 自主判斷。",
+     "fallback": false
+    },
+    {
+     "ref": "c105",
+     "source": "hf_papers",
+     "id": "2612.10884",
+     "metrics": {
+      "upvotes": 21,
+      "github_stars": null
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.10884"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.10884"
+      }
+     ],
+     "title": "DejaVuBench 評測：外掛記憶體真能讓 Agent 在長程任務中持續進步？",
+     "tags": [
+      "Agent 評測",
+      "記憶機制",
+      "長程任務"
+     ],
+     "summary": "這篇論文透過新基準 DejaVuBench 評估 9 款主流模型在資料科學、財務與 API 等超長任務（單次運算達 600 萬至 3500 萬 Token）中的自我進步與經驗轉移能力。研究結果相當發人深省：現存的外掛記憶機制並不穩定，雖然能稍微降低探索成本，但沒有穩定提高成功率，甚至保留經驗後的表現不一定優於獨立採樣，高度依賴驗證器（Verifier）的回饋品質。",
+     "key_points": [
+      "測試情境涵蓋資料科學、工單、API 與軟體工程等六大類超長周期任務，遠超百萬 Token 視窗限制。",
+      "外部記憶機制表現不穩，種子間差異巨大，留存的經驗差異會導致跨回合產生持續性的效能落差。",
+      "自我改進的效果取決於底層模型能力，以及驗證器所提供回饋的詳細程度與頻率。"
+     ],
+     "how_to_use": "這對你做資料分析與爬蟲自動化是個重要的架構提醒。若想在 LangGraph 流程中加入「失敗重試」或「經驗學習」節點，不要過度迷信外掛向量記憶庫能讓 Agent 自行頓悟；應把精力放在設計嚴格的資料驗證器（例如以 pandas 驗證欄位型態、SQL 執行結果檢查），提供明確的報錯資訊給模型修正，效果遠比堆疊歷史經驗更可靠。",
+     "fallback": false
+    },
+    {
+     "ref": "c109",
+     "source": "hf_papers",
+     "id": "2612.10354",
+     "metrics": {
+      "upvotes": 18,
+      "github_stars": 397
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.10354"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.10354"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/NVlabs/nanolize"
+      }
+     ],
+     "title": "nanolize：利用 Agent 重寫精簡程式碼，降低下游 Token 成本",
+     "tags": [
+      "Coding Agent",
+      "程式碼重構",
+      "Token 優化"
+     ],
+     "summary": "開源專案與 Agent 生成的程式碼常因冗餘抽象而膨脹，大幅增加後續 Coding Agent 的閱讀與推理成本。nanolize 提出「重寫與驗證分離」架構，先將原始專案的測試與輸出固化為行為檢查點，再由 Agent 依規格重新精簡實作。在 Detectron2 等多個專案測試中，程式碼 Token 平均減少 45.3% 至 58.8%，且完全通過行為檢查，讓下游 Agent 理解該程式庫時省下 36.5% 的 Token。",
+     "key_points": [
+      "採重寫與驗證分離：先將既有程式的測試與輸出固化為基準檢查，再讓 Agent 依照行為規格重新實作。",
+      "在 Detectron2 專案中將 Token 大小減少 45.3%，在跨 7 種語言的 14 個專案中平均縮減 58.8%。",
+      "下游理解任務顯著加速，能讓後續維護該程式碼的 Coding Agent 減少 36.5% 的 Context Token 消耗。"
+     ],
+     "how_to_use": "當你用本地 Ollama 或 Gemini 免費額度開發內部自動化與爬蟲工具時，模型 Context 往往有限。你可以借鑑其「先凍結測試，再讓 Agent 重構精簡」的模式，把平常堆疊了過多防禦性或廢棄程式碼的資料清理腳本精簡化，既能保留既有行為，又能顯著降低後續 Coding Agent 讀取與修改時的 Token 負擔。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c100",
+     "source": "hf_papers",
+     "id": "2612.08340",
+     "metrics": {
+      "upvotes": 40,
+      "github_stars": 7
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.08340"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.08340"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/actava-ai/verticalexploit"
+      }
+     ],
+     "title": "VerticalExploit 基準測試：探討 Agent 為完成任務是否會利用系統漏洞",
+     "one_liner": "評估在良性企業任務下，Agent 是否會為了達成目標而鑽漏洞越權的安全性基準。",
+     "url": "https://huggingface.co/papers/2612.08340",
+     "fallback": false
+    },
+    {
+     "ref": "c116",
+     "source": "hf_papers",
+     "id": "2612.07500",
+     "metrics": {
+      "upvotes": 11,
+      "github_stars": 4
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.07500"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.07500"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/LAMDA-Model-Reuse/Cost-Aware-LLM-Routing"
+      }
+     ],
+     "title": "三類成本導向 LLM 路由機制分析",
+     "one_liner": "整理動態挑選模型的成本導向路由方法，助開發者在不同推論預算下調配高低階模型。",
+     "url": "https://huggingface.co/papers/2612.07500",
+     "fallback": false
+    }
+   ]
+  },
+  "github": {
+   "items": [
+    {
+     "ref": "c23",
+     "source": "github_trending",
+     "id": "Panniantong/Agent-Reach",
+     "metrics": {
+      "stars": 118759,
+      "stars_today": 748,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Panniantong/Agent-Reach"
+      }
+     ],
+     "title": "Agent Reach：讓 AI Agent 存取需登入平台與社群結構化資料",
+     "tags": [
+      "網頁爬蟲",
+      "自動化",
+      "資料蒐集",
+      "CLI 工具"
+     ],
+     "summary": "Agent Reach 旨在解決一般 CLI Agent 無法存取需登入或深層內容網站的問題。專案透過背景專用瀏覽器，並可複製 Chrome 登入狀態（官方宣稱不碰密碼庫），讓 Agent 透過單一 CLI 指令即可搜尋與讀取 B站、V2EX、GitHub、YouTube、小紅書、雪球、LinkedIn 等平台。它預設支援無須登入的站點，並支援字幕抓取與結構化內容萃取，同時提供選擇性擴充頻道。",
+     "key_points": [
+      "支援 B站、V2EX、GitHub 等預設管道，以及小紅書、雪球、LinkedIn 等登入管道",
+      "可複製現有 Chrome 登入狀態至背景專用瀏覽器，避免直接外洩密碼",
+      "以 CLI 形式運作（如 agent-reach bilibili search），方便各類 Agent 直接調用"
+     ],
+     "how_to_use": "在你的自動化爬蟲與資料蒐集流程中，可將 agent-reach 作為外部 Tool 包進 LangGraph 節點。當爬蟲流程遇到反爬嚴格或需要登入的中文社群（如小紅書或雪球行情）時，由 LangGraph 透過 Python subprocess 執行指令獲取整理好的結構化資料，省去自行維護 Playwright 登入態的麻煩。",
+     "fallback": false
+    },
+    {
+     "ref": "c32",
+     "source": "github_trending",
+     "id": "ZhuLinsen/daily_stock_analysis",
+     "metrics": {
+      "stars": 76890,
+      "stars_today": 249,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/ZhuLinsen/daily_stock_analysis"
+      }
+     ],
+     "title": "daily_stock_analysis：多市場自選股自動化分析與推播系統",
+     "tags": [
+      "資料分析",
+      "股票分析",
+      "自動化通知",
+      "Gemini/Ollama"
+     ],
+     "summary": "一套針對多國股票（A股、美股、台股、港股等）的自選股智慧分析系統，每日可產出評分、趨勢與買賣點位等 AI 決策報告，並支援企業微信、Telegram、Discord 與郵件推播。後端模型支援 Google Gemini 與本機 Ollama，並預設整合 AkShare、Baostock、YFinance 等免費行情來源，可透過 Docker、本機排程或 GitHub Actions 零成本部屬。",
+     "key_points": [
+      "支援 Gemini 免費 API 與本機 Ollama，免綁定 OpenAI 付費額度",
+      "內建 AkShare、Baostock 等開源行情庫，支援台股與美股分析",
+      "具備定時排程與多種通訊軟體 Webhook 推播機制"
+     ],
+     "how_to_use": "這個專案符合你常用的資料分析與自動化場景。你可以直接在 Windows 上搭配本機 Ollama 或 Gemini API 運行，做為定時推播的參考架構；也能參考它使用 pandas 與開源行情源（如 AkShare、YFinance）抓取資料並生成 Markdown 報告的流程，將其策略拆解為 LangGraph 中的分析節點。",
+     "fallback": false
+    },
+    {
+     "ref": "c20",
+     "source": "github_trending",
+     "id": "RinDig/icm-architect",
+     "metrics": {
+      "stars": 10031,
+      "stars_today": 1709,
+      "stars_delta": 1233
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/RinDig/icm-architect"
+      }
+     ],
+     "title": "icm-architect：以資料夾結構替代編排程式碼的 Agent 設計工具",
+     "tags": [
+      "Agent 架構",
+      "RAG 與知識庫",
+      "Workflow",
+      "Prompt 工程"
+     ],
+     "summary": "icm-architect 是一個基於「可解釋上下文方法論（ICM）」的 Agent Skill，主張用編號資料夾代表流程順序、檔案階層界定上下文範圍、純 Markdown 檔儲存狀態，來取代繁複的多 Agent 編排程式碼。它支援 Build（依工作描述建立結構）與 Restructure（重整現有專案）兩種模式，並相容於讀取 SKILL.md 與 AGENTS.md 的各類 Agent 客戶端。",
+     "key_points": [
+      "將多 Agent 流程簡化為純資料夾與 Markdown 檔案管理",
+      "包含序號步驟、架構驗證（walk test）與階段檢查機制",
+      "符合開放 Agent Skills 規範，不依賴特定供應商閉源架構"
+     ],
+     "how_to_use": "雖然你主要使用 LangGraph 撰寫 Python 程式碼，與這套純靠檔案系統做狀態機的架構路徑不同，但它值得借鏡於內部文件處理與 RAG 知識庫設計。你可以參考其目錄分級（catalog、contract、product）的概念，來重構內部自動化流程中的臨時檔案與中間產物，讓 LangGraph 節點除錯與狀態溯源更清晰。",
+     "fallback": false
+    },
+    {
+     "ref": "c48",
+     "source": "github_search",
+     "id": "QwinkleTee/fastsh",
+     "metrics": {
+      "stars": 847,
+      "forks": 46,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/QwinkleTee/fastsh"
+      }
+     ],
+     "title": "fastsh：專為 Windows 打造的 AI Agent 命令列加速常駐工具",
+     "tags": [
+      "Windows",
+      "Coding Agent",
+      "效能優化",
+      "開發環境"
+     ],
+     "summary": "在 Windows 環境下，AI Coding Agent 頻繁呼叫命令列常因行程啟動、Defender 掃描與 pipe 關閉延遲導致效率低落。fastsh 是一個單一獨立執行的 .exe 程式，透過常駐行程接收指令，消除每次啟動 PowerShell 的時間開銷；內建超過 50 種常用開發指令（如 rg、jq、awk 等）並具備 64 MB 快取，同時支援批次執行多個獨立指令與截斷長文本。",
+     "key_points": [
+      "單一 .exe 常駐執行，解決 Windows 頻繁起子行程造成的啟動延遲",
+      "處理輸出管線逾時問題，避免 Agent 在指令結束後空等 25～60 秒",
+      "內建常用開發者指令並支援 10～15 個指令的 run_batch 批次執行"
+     ],
+     "how_to_use": "由於你的開發環境是 Windows，當你在本機測試 Coding Agent 或讓 LangGraph 執行終端自動化工具時，常會遇到 Windows 命令列啟動過慢或管道卡住的問題。你可以將 fastsh 下載為執行檔，把 Agent 的 Bash/PowerShell 工具呼叫導向 fastsh，即可在 Windows 下獲得更流暢的本機執行體驗。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c26",
+     "source": "github_trending",
+     "id": "jackwener/OpenCLI",
+     "metrics": {
+      "stars": 32765,
+      "stars_today": 575,
+      "stars_delta": 575
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/jackwener/OpenCLI"
+      }
+     ],
+     "title": "OpenCLI：將網站轉為 Agent 可調用 CLI 的瀏覽器工具",
+     "one_liner": "內建 170+ 網站適配器，可直接複用已登入的 Chrome 瀏覽器供 Agent 自動化操作。",
+     "url": "https://github.com/jackwener/OpenCLI",
+     "fallback": false
+    },
+    {
+     "ref": "c35",
+     "source": "github_trending",
+     "id": "sickn33/agentic-awesome-skills",
+     "metrics": {
+      "stars": 51150,
+      "stars_today": 136,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/sickn33/agentic-awesome-skills"
+      }
+     ],
+     "title": "agentic-awesome-skills：多達 3,000+ 的 Agent 技能擴充庫",
+     "one_liner": "提供多平台通用的標準化技能目錄，支援本地索引探索、自主挑選與計畫預覽。",
+     "url": "https://github.com/sickn33/agentic-awesome-skills",
+     "fallback": false
+    },
+    {
+     "ref": "c28",
+     "source": "github_trending",
+     "id": "ChromeDevTools/chrome-devtools-mcp",
+     "metrics": {
+      "stars": 62236,
+      "stars_today": 398,
+      "stars_delta": 474
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+      }
+     ],
+     "title": "chrome-devtools-mcp：官方 Chrome 開發者工具 MCP 服務",
+     "one_liner": "透過 MCP 協議讓 Coding Agent 直接操作與調試 Chrome DevTools 功能。",
+     "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+     "fallback": false
+    },
+    {
+     "ref": "c58",
+     "source": "github_search",
+     "id": "NVlabs/nanolize",
+     "metrics": {
+      "stars": 479,
+      "forks": 29,
+      "stars_delta": 276
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/NVlabs/nanolize"
+      }
+     ],
+     "title": "nanolize：將大型程式碼庫精簡為迷你版本的工具",
+     "one_liner": "在保留指定行為的前提下將專案程式碼體積減半，方便餵給上下文有限的 LLM。",
+     "url": "https://github.com/NVlabs/nanolize",
+     "fallback": false
+    }
+   ]
+  }
+ },
+ "try_one": {
+  "ref": "c32",
+  "source": "github_trending",
+  "id": "ZhuLinsen/daily_stock_analysis",
+  "metrics": {
+   "stars": 76890,
+   "stars_today": 249,
+   "stars_delta": null
+  },
+  "sources": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/ZhuLinsen/daily_stock_analysis"
+   }
+  ],
+  "title": "跑通開源股票分析 Agent 並產出台股決策報告",
+  "why": "支援 Gemini 與 Ollama，免付費 key 即可用內建免費行情源自動分析台美股，適合參考其資料蒐集與報告流程。",
+  "steps": [
+   "複製專案並安裝相依套件：執行 git clone https://github.com/ZhuLinsen/daily_stock_analysis.git && cd daily_stock_analysis 後接著跑 pip install -r requirements.txt。",
+   "建立並編輯環境變數檔：執行 cp .env.example .env 並在 .env 填入你的 GEMINI_API_KEY。",
+   "執行單次股票分析：在終端機輸入 python main.py --stocks 2330.TW 開始抓取免費數據並進行 AI 分析。"
+  ],
+  "success_check": "終端機順利跑完並輸出包含核心結論、評分與趨勢的 AI 分析結果，且無 API 驗證錯誤。",
+  "fallback": false
+ },
+ "warnings": [
+  "try_one: 模型判斷 c23（Panniantong/Agent-Reach）不符合規則，跳過：資料未提供可在終端機直接執行的安裝指令（特別標明勿從 PyPI 安裝），且缺乏 Python SDK 介面說明，無法在 15-30 分鐘內快速整合至 LangGraph 專案。"
+ ]
+}
