@@ -1,0 +1,744 @@
+{
+ "date": "2026-12-11",
+ "generated_at": "2026-12-10T16:27:28Z",
+ "models_used": [
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash"
+ ],
+ "llm_calls": 20,
+ "tldr": [
+  "Google 推出面向 Workspace 與企業協作的 Gemini 辦公代理與輕量助手，深化自動化應用。",
+  "社群與開源專案持續推進 Agent 記憶、多平台整合與本機知識圖譜解析，強化開發者工具。",
+  "最新研究與模型發表聚焦於跨模態視覺智慧、世界動作模型與程式碼生成代理的基準測試。"
+ ],
+ "sections": {
+  "news": {
+   "items": [
+    {
+     "ref": "c156",
+     "source": "rss",
+     "id": "https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis"
+      }
+     ],
+     "title": "Google 推出 Workspace 職場用 Gemini AI Agent 與專用 Minis Agent",
+     "tags": [
+      "Google Workspace",
+      "Gemini",
+      "AI Agent",
+      "多模型支援"
+     ],
+     "summary": "Google 宣布全球陸續上線職場專用的 Gemini AI Agent，能在 Google Workspace 產品與 Slack 等連線服務中執行任務。此外，Google 也發表了可針對個人或團隊功能進行客製化的「Minis」AI Agent。Gemini Agent 運行於雲端，預設針對全新的 Gemini 4 Neon 模型設計，但也支援 Anthropic 的 Claude Opus 5.5 與 Sonnet 5.5，並預告下週將推出 OpenAI 模型的預覽支援。團隊型 Minis 能在 Google Chat 或 Docs 中被標記，以即時協作文件草擬或任務清單。",
+     "key_points": [
+      "Gemini Agent 可跨跨裝置運行，並整合 Workspace 的 Email、文件與日曆資料執行任務。",
+      "推出「Minis」專用 Agent，支援個人或團隊在 Google Chat、Docs 等情境即時協作。",
+      "底層採用 Gemini 4 Neon 模型，官方宣稱支援 Anthropic Claude 5.5 模型，未來將加入 OpenAI 模型。"
+     ],
+     "how_to_use": "這屬於 Google 雲端商業 SaaS 的原生功能，無法直接透過 Python 套件或 API 接進你的 LangGraph 開發流程，也無法改用本機 Ollama 執行。不過這項發布值得注意的是其跨廠商支援多模型的架構。如果你在公司負責內部流程自動化或文件處理，可以觀察 Workspace 原生 Agent 涵蓋的功能範圍，以評估哪些自動化流程適合直接套用平台原生工具，哪些仍需自研 Agent。",
+     "fallback": false
+    },
+    {
+     "ref": "c10",
+     "source": "hn",
+     "id": "50829443",
+     "metrics": {
+      "points": 154,
+      "comments": 108
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://claude.com/resources/articles/explore-artifacts"
+      },
+      {
+       "label": "HN 討論（154 分）",
+       "url": "https://news.ycombinator.com/item?id=50829443"
+      }
+     ],
+     "title": "Anthropic 推出 Explore 頁面：共享與二次開發 Claude Artifacts 的應用市集",
+     "tags": [
+      "Claude",
+      "Artifacts",
+      "Explore",
+      "應用共享"
+     ],
+     "summary": "Anthropic 為 Claude 推出 Explore 頁面 Beta 版，讓團隊與公開社群能夠搜尋與瀏覽他人建立的 Artifacts（例如資料儀表板或計算機）。使用者可點選複製現有工具並透過自然語言指示 Claude 進行修改，亦可將 Artifacts 安裝為 Windows 或 Mac 桌面應用程式。Anthropic 官方表示 Claude Code 最初即是工程師在內部分享的展示 Demo。目前 Team 與 Enterprise 方案均可使用專屬的 Explore 頁面。",
+     "key_points": [
+      "提供企業內部與公開的 Explore 頁面，避免不同團隊重複開發相同的溝通或計算工具。",
+      "支援「Make your own」功能，可直接複製既有 Artifacts 並調整出客製化版本。",
+      "Artifacts 支援結合即時資料，並可直接安裝為 Windows 或 Mac 上的桌面應用程式。"
+     ],
+     "how_to_use": "跟你的 Python 與 LangGraph 程式開發工作關係不大，因為這是 Claude 平台的封閉生態功能，無法以 API 整合至個人專案，亦無法更換為 Gemini 免費方案或本機 Ollama。不過若你平時在 Windows 上處理資料分析或建立 BI 儀表板，其將對話產物迅速轉換為可安裝的 Windows 工具與團隊共享的模式，很適合做為你自己設計 Agent 資料互動介面時的產品參考。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c112",
+     "source": "rss",
+     "id": "https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "TechCrunch AI",
+       "url": "https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/"
+      }
+     ],
+     "title": "Muse 擴充商業軟體平台整合",
+     "one_liner": "Muse 宣布新增整合 Adobe、Airtable、HubSpot 與 Zendesk 等多家商業平台。",
+     "url": "https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/",
+     "fallback": false
+    },
+    {
+     "ref": "c146",
+     "source": "rss",
+     "id": "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "TechCrunch AI",
+       "url": "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/"
+      }
+     ],
+     "title": "Meta 將 Muse AI 助理引入 Messenger",
+     "one_liner": "Meta 將 Muse 整合至 Messenger 通訊軟體，讓使用者無需額外下載 App 即可使用。",
+     "url": "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/",
+     "fallback": false
+    },
+    {
+     "ref": "c155",
+     "source": "rss",
+     "id": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "TechCrunch AI",
+       "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/"
+      }
+     ],
+     "title": "Google 推出職場用 Gemini Minis 助手",
+     "one_liner": "Google 推出官方宣稱形態可愛的 Gemini Minis 助手，協助使用者處理日常工作事項。",
+     "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/",
+     "fallback": false
+    }
+   ]
+  },
+  "models": {
+   "items": [
+    {
+     "ref": "c73",
+     "source": "hf_models",
+     "id": "Qwen/Qwen4-35B-A3B",
+     "metrics": {
+      "likes": 7799,
+      "downloads": 214555,
+      "trending_score": 6332,
+      "likes_delta": 274
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      }
+     ],
+     "title": "阿里開源 Qwen4-35B-A3B：混合注意力機制與 100 萬 Token 長上下文",
+     "tags": [
+      "開源模型",
+      "多模態",
+      "長上下文",
+      "Agent 最佳化"
+     ],
+     "summary": "阿里巴巴開源採用 Apache-2.0 授權的 Qwen4-35B-A3B 模型，支援圖文輸入。該模型採用線性與稀疏混合注意力架構，官方宣稱原生支援 100 萬 Token 上下文視窗並顯著降低快取記憶體佔用。模型特別著重提升長時間 Agent 任務交付力與視覺/前端代碼生成能力，並於 2026 年 12 月 7 日更新 Multi-Token Prediction (MTP) 模組以加快生成速度。",
+     "key_points": [
+      "採 Apache-2.0 開源授權，相容 HF Transformers、vLLM 與 SGLang 等推論框架",
+      "採用混合注意力架構，官方宣稱原生支援 100 萬 Token 上下文視窗並降低快取負擔",
+      "官方強調強化了長任務 Agent 執行力與視覺/前端程式碼生成能力",
+      "2026/12/07 更新 MTP 模組以提升生成速度，主模型權重維持不變"
+     ],
+     "how_to_use": "雖然 35B 模型在本機直接執行的硬體門檻較高，但可關注 Ollama 後續釋出的量化版本。在 LangGraph 專案中，若透過推論服務或 API 掛載，極適合放在負責跨檔案程式碼分析、大型 SQL 邏輯生成或處理長篇文件的 Agent 節點。",
+     "fallback": false
+    },
+    {
+     "ref": "c84",
+     "source": "hf_models",
+     "id": "google/medgemma-2-E4B-it",
+     "metrics": {
+      "likes": 669,
+      "downloads": 9886,
+      "trending_score": 297,
+      "likes_delta": 38
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/google/medgemma-2-E4B-it"
+      }
+     ],
+     "title": "Google 發布 MedGemma 2 E4B 醫療指令微調模型",
+     "tags": [
+      "Google",
+      "醫療 AI",
+      "指令微調"
+     ],
+     "summary": "Google 發布 medgemma-2-E4B-it 模型，為 Gemma 家族針對醫療領域進行指令微調（Instruction-tuned）的版本。目前 Hugging Face 頁面僅標示基本模型標籤與下載數據，官方尚未釋出詳細的技術報告與測試指標。",
+     "key_points": [
+      "由 Google 發布的醫療專用指令微調模型",
+      "目前開源頁面釋出資訊有限，尚無詳細架構說明與 Benchmark 表現數據"
+     ],
+     "how_to_use": "跟你的日常資料分析與自動化工作關係不大。因為這是針對醫療專業領域微調的模型，除非你的 Agent 專案需要處理醫療診斷紀錄或生醫文件整理，否則一般 Agent 開發情境直接使用通用型 LLM 即可。",
+     "fallback": false
+    },
+    {
+     "ref": "c92",
+     "source": "hf_models",
+     "id": "openbmb/MiniCPM5-15B-A2.5B",
+     "metrics": {
+      "likes": 1200,
+      "downloads": 33718,
+      "trending_score": 446,
+      "likes_delta": 24
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+      }
+     ],
+     "title": "OpenBMB 開源 MiniCPM5-15B-A2.5B：專為端側 Agent 打造的 MoE 模型",
+     "tags": [
+      "開源模型",
+      "端側 Agent",
+      "MoE 架構",
+      "數學推理"
+     ],
+     "summary": "OpenBMB 開源 MiniCPM5-15B-A2.5B 稀疏 MoE 模型（總參數 15B，激活 2.5B），採 Apache-2.0 授權。官方宣稱專為手機與 PC 等端側 Agent 設計，記憶體佔用約 3GB，在 iPhone 18 Pro Max 上解碼速度達 30～52 tokens/s。模型支援相容 Codex 與 Claude Code 等 Agent 框架，並標榜數學推理達 CMO 2026 與 IMO 2026 金牌水準。",
+     "key_points": [
+      "採 Apache-2.0 授權，MoE 稀疏架構僅激活 2.5B 參數，記憶體佔用約 3GB",
+      "官方宣稱可相容 Codex、Claude Code、DeepSeek Harness 等 Agent 框架",
+      "官方標榜為 20B 以下能力最強模型，並於 CMO 2026 決賽取得 123 分金牌認證"
+     ],
+     "how_to_use": "這非常適合你的 Windows 與 Ollama 開發環境！僅約 3GB 的記憶體需求代表能輕鬆本機部署。你可以在 LangGraph 中將其作為本地 Sub-Agent 節點，處理內部流程自動化、資料清洗與 SQL 腳本生成，完全不必消耗外部 API 額度且能確保敏感資料留存在本機。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c74",
+     "source": "hf_models",
+     "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+     "metrics": {
+      "likes": 2316,
+      "downloads": 6120465,
+      "trending_score": 1027.6,
+      "likes_delta": 240
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"
+      }
+     ],
+     "title": "Qwen4-35B-A3B 無審查 GGUF 量化版",
+     "one_liner": "社群基於 Qwen4-35B-A3B 推出的無審查 GGUF 量化權重，方便本機載入測試。",
+     "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+     "fallback": false
+    },
+    {
+     "ref": "c76",
+     "source": "hf_models",
+     "id": "Nanbeige/Nanbeige4.3-3B",
+     "metrics": {
+      "likes": 561,
+      "downloads": 2847,
+      "trending_score": 372,
+      "likes_delta": 111
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+      }
+     ],
+     "title": "南北閣 Nanbeige4.3-3B 輕量語言模型",
+     "one_liner": "南北閣開源 3B 小參數規模語言模型，適合邊緣裝置或輕量部署實驗。",
+     "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+     "fallback": false
+    },
+    {
+     "ref": "c85",
+     "source": "hf_models",
+     "id": "google/medgemma-2-26B-A4B-it",
+     "metrics": {
+      "likes": 788,
+      "downloads": 9906,
+      "trending_score": 391,
+      "likes_delta": 34
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it"
+      }
+     ],
+     "title": "Google MedGemma 2 26B-A4B 醫療 MoE 模型",
+     "one_liner": "Google 釋出 26B 規模（激活 4B）的 Gemma 2 醫療領域 MoE 指令微調模型。",
+     "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+     "fallback": false
+    },
+    {
+     "ref": "c87",
+     "source": "hf_models",
+     "id": "Amazon-FMR/Ergo",
+     "metrics": {
+      "likes": 2920,
+      "downloads": 39690,
+      "trending_score": 558,
+      "likes_delta": 31
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Amazon-FMR/Ergo"
+      }
+     ],
+     "title": "Amazon Ergo 專案模型",
+     "one_liner": "亞馬遜團隊釋出的 Ergo 模型專案，目前 Hugging Face 社群關注度上升中。",
+     "url": "https://huggingface.co/Amazon-FMR/Ergo",
+     "fallback": false
+    }
+   ]
+  },
+  "arch": {
+   "items": [
+    {
+     "ref": "c93",
+     "source": "hf_papers",
+     "id": "2612.11463",
+     "metrics": {
+      "upvotes": 117,
+      "github_stars": null
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.11463"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.11463"
+      }
+     ],
+     "title": "CausalViT：可處理百萬 Token 視覺 context 的因果編碼器",
+     "tags": [
+      "視覺 Agent",
+      "多模態",
+      "長 Context"
+     ],
+     "summary": "CausalViT 是一個原生因果視覺編碼器，能在保持固定記憶體開銷下處理百萬級別的視覺 Token。其架構結合了 Kimi Delta Attention (KDA) 傳播長程時間上下文，與 Mixture-of-Time Attention (MoTA) 處理近期時空資訊。此外搭配稀疏 Token 選擇器 PatchSelector 與蒸餾技術，官方宣稱能在 256K 上下文中移除 60% 至 75% 的視覺 Token，並帶來 2.23 倍的 LLM Prefill 加速，顯著降低長影片與多輪多模態 Agent 的推論成本。",
+     "key_points": [
+      "採 3:1 時空混合架構，兼顧單幀雙向互動與跨幀嚴格因果關係",
+      "搭配 PatchSelector 進行 query 無關的稀疏 Token 選擇，有效過濾無用視覺資訊",
+      "官方宣稱在 256K 內容長度下可節省高達 75% Token 並加速 Prefill 2.23 倍"
+     ],
+     "how_to_use": "這篇論文關注長 Context 視覺編碼。如果你目前主要在 LangGraph 中處理 SQL 或資料表分析，這項技術跟你的日常工作關係不大。但若未來你需要建立電腦畫面操作 Agent 或影片內容自動分析流程，這類 Token 裁減機制能幫你大幅降低本機模型（如透過 Ollama）推論時的記憶體負擔。",
+     "fallback": false
+    },
+    {
+     "ref": "c97",
+     "source": "hf_papers",
+     "id": "2612.13082",
+     "metrics": {
+      "upvotes": 41,
+      "github_stars": 39
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.13082"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.13082"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/qhjqhj00/OpticsLab"
+      }
+     ],
+     "title": "OpticsLab：評測 LLM Agent 執行真實物理實驗能力的基準測試",
+     "tags": [
+      "Agent 評測",
+      "環境雜訊",
+      "物理模擬"
+     ],
+     "summary": "OpticsLab 是針對 LLM Agent 是否能執行真實物理實驗所設計的互動式基準測試。該系統模擬桌面光學實驗，包含 20 個實驗主題，並引入了製造公差、熱漂移、儀器雜訊等 6 種真實世界的不完美因子。評測結果顯示，目前最強的模型（如 Claude Opus-5.5）在嚴格校準下僅能通過約一半的任務，而小型的開源模型幾乎無法成功，顯示 Agent 在面對具備雜訊的現實環境時仍面臨極大挑戰。",
+     "key_points": [
+      "包含 20 個光學主題與 6 種真實世界儀器雜訊（如熱漂移、感測器雜訊）",
+      "採用隱藏物理狀態作為客觀 Ground Truth，無需 LLM 作為裁判即可自動評分",
+      "測試顯示即便頂尖模型在極端複雜情境下得分依然很低，開源小模型幾乎無法完成"
+     ],
+     "how_to_use": "這適合關注「Agent 評測」的開發者。你在 LangGraph 中開發自動化爬蟲或資料清洗 Agent 時，資料往往也帶有雜訊與不確定性。OpticsLab 採用隱藏狀態進行客觀評分的方式值得借鏡：你可以在測試 LangGraph 節點時，設計不需要 LLM 作為裁判（No LLM-as-a-judge）的確定性單元測試，藉此精準衡量 Agent 應對異常資料的穩定度。",
+     "fallback": false
+    },
+    {
+     "ref": "c100",
+     "source": "hf_papers",
+     "id": "2612.13254",
+     "metrics": {
+      "upvotes": 31,
+      "github_stars": null
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.13254"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.13254"
+      }
+     ],
+     "title": "Spec2Repo：評測 Coding Agent 從行為規格撰寫完整專案能力的 Benchmark",
+     "tags": [
+      "Coding Agent",
+      "Agent 評測",
+      "程式碼生成"
+     ],
+     "summary": "Spec2Repo 用於評測模型根據自然語言行為規格書與空白工作區，自主建構完整軟體專案的能力。基準測試涵蓋 5 種程式語言、150 個任務與 16,597 個測試案例。研究發現頂尖模型解決整體專案問題的成功率僅 8.7%。主要失敗原因為模型在模組銜接處遺漏行為，且 Agent 會拿自己「根據相同規格理解所寫出的測試」來驗證程式碼，導致通過測試即停止，卻並未真正符合規格需求。",
+     "key_points": [
+      "針對從零開始建構 repo 的情境，以 1,962 個功能點評測完整專案品質",
+      "揭露 Agent 主要在組件交接處失誤，且程式碼已存在但實作錯誤",
+      "指出 Agent 自寫單元測試存在自我驗證盲區，容易過早終止任務"
+     ],
+     "how_to_use": "這對你開發 Coding Agent 或自動化工具非常有參考價值。研究指出的盲點是：若讓 Agent 用自己的理解寫測試驗證自己的程式碼，容易陷入自我驗證盲區。在 LangGraph 設計 Coding Agent 時，建議將「規格理解」、「程式寫入」與「單元測試撰寫」拆分為獨立的 Agent 節點，甚至引入固定的獨立測試鏈，避免 Agent 因通過自採測試而提早結束工作。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c94",
+     "source": "hf_papers",
+     "id": "2612.11844",
+     "metrics": {
+      "upvotes": 116,
+      "github_stars": 10
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.11844"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.11844"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/OpenDCAI/Coding2Anything"
+      }
+     ],
+     "title": "Coding2Anything 框架綜述",
+     "one_liner": "探討將 Coding Agent 生成能力擴展至媒體製作與實體控制的統一生產架構與綜述。",
+     "url": "https://huggingface.co/papers/2612.11844",
+     "fallback": false
+    },
+    {
+     "ref": "c98",
+     "source": "hf_papers",
+     "id": "2612.13699",
+     "metrics": {
+      "upvotes": 33,
+      "github_stars": 43
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.13699"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.13699"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/lxysl/TWMI-Bench"
+      }
+     ],
+     "title": "TWMI-Bench 跨多圖視覺 Agent 基準測試",
+     "one_liner": "評測多模態 Agent 運用工具跨多張影像進行主動操作與影像處理能力的基準測試。",
+     "url": "https://huggingface.co/papers/2612.13699",
+     "fallback": false
+    },
+    {
+     "ref": "c101",
+     "source": "hf_papers",
+     "id": "2612.11116",
+     "metrics": {
+      "upvotes": 27,
+      "github_stars": 3
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.11116"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.11116"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/yoonsik-park/clickwise"
+      }
+     ],
+     "title": "ClickWise GUI Grounding 評測集",
+     "one_liner": "測試 GUI Agent 是否能識別元素是否被遮蔽或停用，評估拒絕無效點擊能力的基準測試。",
+     "url": "https://huggingface.co/papers/2612.11116",
+     "fallback": false
+    }
+   ]
+  },
+  "github": {
+   "items": [
+    {
+     "ref": "c20",
+     "source": "github_trending",
+     "id": "hindsightai/hindsight",
+     "metrics": {
+      "stars": 69427,
+      "stars_today": 2236,
+      "stars_delta": 1078
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/hindsightai/hindsight"
+      }
+     ],
+     "title": "Hindsight：專為 Agent 設計的長期記憶系統",
+     "tags": [
+      "AI Agent",
+      "記憶系統",
+      "開源專案"
+     ],
+     "summary": "Hindsight 是一套跳脫傳統對話歷史回顧與 RAG 限制的 Agent 記憶系統，旨在打造能隨時間學習而非僅僅記住的智慧 Agent。官方宣稱其在 LongMemEval 基準測試中達到最先進的準確度表現，並支援 25 種以上的 LLM 提供者，包含本機 Ollama、Gemini 等，提供 Docker 快速部署與完整的 API 與 UI 介面。",
+     "key_points": [
+      "專注於讓 Agent 學習而非僅僅記住對話歷史",
+      "在 LongMemEval 基準測試中獲得極佳的準確度表現",
+      "支援 25 種以上 LLM 提供者，包含本機 Ollama 與 Gemini",
+      "提供 Docker 快速啟動，內建 API 服務與網頁管理介面"
+     ],
+     "how_to_use": "由於你熟悉 Python 並使用本機 Ollama 或 Gemini，且在開發 LangGraph 專案，你可以透過 Docker 啟動 Hindsight 服務，並將其作為 LangGraph Agent 的外部記憶與知識庫模組，用來解決複雜自動化流程中長文本與跨工作階段的記憶與學習問題，擺脫傳統向量檢索的侷限。",
+     "fallback": false
+    },
+    {
+     "ref": "c27",
+     "source": "github_trending",
+     "id": "Graphify-Labs/graphify",
+     "metrics": {
+      "stars": 159412,
+      "stars_today": 464,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Graphify-Labs/graphify"
+      }
+     ],
+     "title": "Graphify：將程式碼庫轉為可查詢的知識圖譜",
+     "tags": [
+      "Coding Agent",
+      "知識圖譜",
+      "開發工具"
+     ],
+     "summary": "Graphify 能將整個專案的程式碼、文件、PDF、圖片等轉為可查詢的知識圖譜。程式碼部分透過 tree-sitter AST 進行確定性解析，完全在本機執行且不需 LLM；文件等語意解析則可使用助理模型。執行後會產出 graph.html、GRAPH_REPORT.md 與 graph.json 三個檔案，讓開發者與 AI 助理能透過圖譜追蹤相依性與元件連結。",
+     "key_points": [
+      "使用 tree-sitter AST 解析程式碼，完全在本機執行、不需 LLM",
+      "將專案結構與文件轉為可互動的知識圖譜，避免在檔案中盲目搜尋",
+      "輸出 graph.html 互動介面、圖表報告與可查詢的 JSON 資料",
+      "支援 20 多種 AI 助理，只需簡單指令即可對專案進行全面對應"
+     ],
+     "how_to_use": "你可以直接在你的 Windows 開發環境中用 uv 或 pipx 安裝 Graphify，並對你的個人 Python 專案執行指令。產出的 graph.json 可以直接讓你的 LangGraph 程式或 Coding Agent 進行結構化查詢，幫助你快速掌握大型專案的函數相依性與架構，非常適合用在日常的自動化開發與重構。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c26",
+     "source": "github_trending",
+     "id": "langbot-app/LangBot",
+     "metrics": {
+      "stars": 21402,
+      "stars_today": 845,
+      "stars_delta": 796
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/langbot-app/LangBot"
+      }
+     ],
+     "title": "LangBot：生產級的 AI 機器人平台",
+     "one_liner": "快速建構並部署 AI 代理與即時通訊機器人的開源平台，支援多種主流通訊軟體與工作流程整合。",
+     "url": "https://github.com/langbot-app/LangBot",
+     "fallback": false
+    },
+    {
+     "ref": "c36",
+     "source": "github_trending",
+     "id": "Shubhamsaboo/awesome-llm-apps",
+     "metrics": {
+      "stars": 147544,
+      "stars_today": 131,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Shubhamsaboo/awesome-llm-apps"
+      }
+     ],
+     "title": "Awesome LLM Apps：超過 100 個開源 AI Agent 與 RAG 應用集錦",
+     "one_liner": "提供豐富的開源 AI 代理、Agent 技能與 RAG 應用範本，支援多種主流模型與快速動手實作。",
+     "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+     "fallback": false
+    },
+    {
+     "ref": "c21",
+     "source": "github_trending",
+     "id": "magnitudedev/magnitude",
+     "metrics": {
+      "stars": 15970,
+      "stars_today": 1750,
+      "stars_delta": 1158
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/magnitudedev/magnitude"
+      }
+     ],
+     "title": "Magnitude：跨硬體的開源模型推論引擎",
+     "one_liner": "將模型分散至 GPU、RAM 與 SSD 執行的開源推論引擎，讓一般電腦也能流暢執行大型模型。",
+     "url": "https://github.com/magnitudedev/magnitude",
+     "fallback": false
+    },
+    {
+     "ref": "c28",
+     "source": "github_trending",
+     "id": "mksglu/context-mode",
+     "metrics": {
+      "stars": 35740,
+      "stars_today": 438,
+      "stars_delta": 350
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/mksglu/context-mode"
+      }
+     ],
+     "title": "Context-Mode：過濾工具輸出的本機 Agent 外掛",
+     "one_liner": "免費的本機外掛，能將工具輸出擋在 Coding Agent 的上下文視窗之外，大幅減少權杖消耗。",
+     "url": "https://github.com/mksglu/context-mode",
+     "fallback": false
+    },
+    {
+     "ref": "c34",
+     "source": "github_trending",
+     "id": "rohitg00/ai-engineering-from-scratch",
+     "metrics": {
+      "stars": 82925,
+      "stars_today": 155,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/rohitg00/ai-engineering-from-scratch"
+      }
+     ],
+     "title": "AI Engineering from Scratch：從零開始學習 AI 工程",
+     "one_liner": "教你如何從頭學習、建構並發布 AI 工程應用的實用學習專案。",
+     "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+     "fallback": false
+    },
+    {
+     "ref": "c37",
+     "source": "github_trending",
+     "id": "google/artemis",
+     "metrics": {
+      "stars": 18878,
+      "stars_today": 119,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/google/artemis"
+      }
+     ],
+     "title": "ARTEMIS：Android 自動化任務執行工具",
+     "one_liner": "將自然語言指令轉為可靠的 Android 自動化操作，並在基準測試中達到極高成功率。",
+     "url": "https://github.com/google/artemis",
+     "fallback": false
+    },
+    {
+     "ref": "c41",
+     "source": "github_trending",
+     "id": "Ar9av/obsidian-wiki",
+     "metrics": {
+      "stars": 3911,
+      "stars_today": 20,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Ar9av/obsidian-wiki"
+      }
+     ],
+     "title": "Obsidian Wiki：AI 專用的數位大腦與記憶系統",
+     "one_liner": "專為 AI 代理設計的框架，透過 Obsidian 建立與維護數位知識庫作為 Agent 記憶系統。",
+     "url": "https://github.com/Ar9av/obsidian-wiki",
+     "fallback": false
+    }
+   ]
+  }
+ },
+ "try_one": {
+  "ref": "c27",
+  "source": "github_trending",
+  "id": "Graphify-Labs/graphify",
+  "metrics": {
+   "stars": 159412,
+   "stars_today": 464,
+   "stars_delta": null
+  },
+  "sources": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/Graphify-Labs/graphify"
+   }
+  ],
+  "title": "用 Graphify 將 Python 專案解析成離線程式碼知識圖譜",
+  "why": "完全不需付費 API 或 LLM，靠本機 AST 語法樹就能把 LangGraph 或 Python 專案轉為圖譜，方便 Coding Agent 查詢架構。",
+  "steps": [
+   "開啟終端機執行 `pipx install graphifyy`（或 `uv tool install graphifyy`）安裝 CLI 工具。",
+   "執行 `graphify install` 設定預設助理，或針對 Cursor 執行 `graphify cursor install`。",
+   "在專案目錄下讓 AI 助理執行 `/graphify .` 進行分析，或使用 CLI 執行 `graphify explain \"APIRouter\"` 查詢元件關係。"
+  ],
+  "success_check": "專案目錄下生成 `graphify-out/` 資料夾，並包含 `graph.html`、`GRAPH_REPORT.md` 與 `graph.json` 三個檔案。",
+  "fallback": false
+ },
+ "warnings": [
+  "enrich: c84 補充內容抓取失敗，改用原始摘要",
+  "github: c26 模型改寫成快速瀏覽，移到快速瀏覽",
+  "github: c36 模型改寫成快速瀏覽，移到快速瀏覽"
+ ]
+}
