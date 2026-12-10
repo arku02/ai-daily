@@ -1,0 +1,604 @@
+{
+ "date": "2026-12-10",
+ "generated_at": "2026-12-10T00:45:48Z",
+ "models_used": [
+  "gemini-3.8-flash"
+ ],
+ "llm_calls": 6,
+ "tldr": [
+  "Google 與 LangChain 分別推出針對工作流程與工具調用治理的 Agent 企業級解決方案。",
+  "微軟 MarkItDown 與 Geefox 爬蟲為資料處理與流程自動化提供了即裝即用的輕量開源解方。",
+  "Qwen4 新架構與 IBM Docling 文件解析小模型登場，大幅強化本地與端側多模態應用能力。"
+ ],
+ "sections": {
+  "news": {
+   "items": [
+    {
+     "ref": "c145",
+     "source": "rss",
+     "id": "https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis"
+      }
+     ],
+     "title": "Google 推出工作用 Gemini Agent 與 Minis 客製化代理",
+     "tags": [
+      "Google Workspace",
+      "Gemini",
+      "工作自動化"
+     ],
+     "summary": "Google 正式在全球逐步推出工作用 Gemini Agent，可在 Google Workspace（Gmail、Docs、Calendar）及 Slack 等連線服務中調用工作資料來執行任務。同時推出「Minis」功能，讓使用者建立具備專屬功能與權限邊界的小型代理，例如在 Google Chat 標記專用帳號起草檢查清單。官方宣稱該 Agent 原生針對 Gemini 4 Neon 模型設計，但也支援 Claude Opus/Sonnet 5.5，並預告下週將預覽支援 OpenAI 模型。",
+     "key_points": [
+      "整合 Google Workspace 跨服務拉取資料，支援雲端非同步執行任務",
+      "可建立具特定功能與邊界的「Minis」代理，支援在 Docs 即時建議內容或 Chat 協作",
+      "核心採用 Gemini 4 Neon，同時相容 Claude 5.5 系列模型，近期將加入 OpenAI 模型"
+     ],
+     "how_to_use": "雖然這是 Google 官方生態的託管功能，無法直接嵌進本機的 LangGraph 程式碼，但若你的內部流程常需要跨 Google 文件、日曆與郵件做資料整理，這能直接當作開箱即用的辦公助理；若想在 LangGraph 打造類似的工作流，其利用「Minis」劃分專屬權限與單一任務的架構設計也值得參考。",
+     "fallback": false
+    },
+    {
+     "ref": "c153",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/langsmith-tool-gateway",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/langsmith-tool-gateway"
+      }
+     ],
+     "title": "LangSmith 推出 Tool Gateway 公測：代理工具呼叫治理層",
+     "tags": [
+      "LangSmith",
+      "LangGraph",
+      "工具治理",
+      "Agent監控"
+     ],
+     "summary": "LangSmith 在 Agent Platform 上推出「Tool Gateway」公開測試版。隨著 Agent 逐漸走向排程或事件觸發的自主執行模式，團隊需要更嚴格控管工具呼叫權限與身分。Tool Gateway 提供代管的工具存取層，負責處理各項工具呼叫的身分憑證與授權，免去開發者手動實作驗證邏輯的負擔。它能與 LLM Gateway 搭配，在 LangSmith 的追蹤介面中記錄工具呼叫的伺服器、使用者、延遲與執行結果，提供完整的稽核監控。",
+     "key_points": [
+      "提供託管式工具存取層，集中管理 Agent 呼叫外部工具時的憑證與身分權限",
+      "解決多使用者環境中憑證頻繁更新與權限隔離的複雜治理問題",
+      "在 LangSmith 追蹤紀錄中完整呈現工具呼叫來源、使用者身分、結果與延遲等稽核數據"
+     ],
+     "how_to_use": "這與你的 LangGraph 開發直接相關。當你在 LangGraph 建立存取 SQL 資料庫或執行爬蟲的 Tool 節點時，若未來專案需要部署給內部多個使用者，可直接透過 Tool Gateway 設定工具層級的存取控管與稽核追蹤，省去在 Python 程式碼中手寫權限過濾與 Token 刷新的繁瑣工作。",
+     "fallback": false
+    },
+    {
+     "ref": "c10",
+     "source": "hn",
+     "id": "50811208",
+     "metrics": {
+      "points": 227,
+      "comments": 222
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+      },
+      {
+       "label": "HN 討論（227 分）",
+       "url": "https://news.ycombinator.com/item?id=50811208"
+      }
+     ],
+     "title": "Anthropic 更新使用政策與安全防護：限制密碼分析研究",
+     "tags": [
+      "Anthropic",
+      "模型安全",
+      "密碼學"
+     ],
+     "summary": "Anthropic 宣布更新使用政策並擴大網路安全防護機制，主要針對高階模型增強的數學能力，禁止使用 Claude 開發破解主流密碼學的新方法或解決其背後的關鍵數學問題。此防護已在 Claude Opus 5.5、Fable 5.2 與 Mythos 5.2 上線，官方宣稱對 Opus 一般對話的影響低於 0.006%。一般應用程式加入加密演算法、修補弱隨機種子等安全實務仍受允許，但涉及數論等部分理論數學研究可能面臨誤判攔截。",
+     "key_points": [
+      "禁止利用 Claude 發展破解主流加密或解決相關數學問題的新技術",
+      "規則已套用至 Claude Opus 5.5 等模型，受影響請求將分類為 cryptanalysis",
+      "一般程式碼加入加密、修復已知弱點不受限制，但數論研究可能出現誤判"
+     ],
+     "how_to_use": "這跟你的日常資料分析與自動化工作關係不大。一般在自動化流程中實作資料庫連線加密或金鑰處理完全不受影響；值得留意的是前線大模型的純數學推論能力已提升到促使廠商對密碼分析學設立專門防護欄，後續在設計敏感領域的 Prompt 時需留意避免觸發誤判。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c121",
+     "source": "rss",
+     "id": "https://simonwillison.net/2026/Dec/9/running-local-llms/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "Simon Willison",
+       "url": "https://simonwillison.net/2026/Dec/9/running-local-llms/"
+      }
+     ],
+     "title": "Datasette 支援本機 Qwen 模型進行資料分析",
+     "one_liner": "Datasette 推出新外掛，可透過 llama.cpp 在本機執行 Qwen 模型進行資料查詢與儀表板製作。",
+     "url": "https://simonwillison.net/2026/Dec/9/running-local-llms/",
+     "fallback": false
+    },
+    {
+     "ref": "c18",
+     "source": "hn",
+     "id": "50807502",
+     "metrics": {
+      "points": 51,
+      "comments": 29
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://github.com/riseandignite/minimail"
+      },
+      {
+       "label": "HN 討論（51 分）",
+       "url": "https://news.ycombinator.com/item?id=50807502"
+      }
+     ],
+     "title": "Minimail：支援 AI Agent 的多帳號 Gmail 客戶端",
+     "one_liner": "一款開源的多帳號 Gmail 客戶端，專為結合 AI Agent 處理收發信與自動化操作設計。",
+     "url": "https://github.com/riseandignite/minimail",
+     "fallback": false
+    }
+   ]
+  },
+  "models": {
+   "items": [
+    {
+     "ref": "c76",
+     "source": "hf_models",
+     "id": "Qwen/Qwen4-35B-A3B",
+     "metrics": {
+      "likes": 7525,
+      "downloads": 185717,
+      "trending_score": 6222,
+      "likes_delta": 533
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      }
+     ],
+     "title": "Qwen4-35B-A3B：具備百萬 Context 的長期 Agent 開源多模態模型",
+     "tags": [
+      "開源模型",
+      "長上下文",
+      "Coding Agent",
+      "多模態"
+     ],
+     "summary": "Qwen 發布 Qwen4-35B-A3B 開源多模態模型，採用線性注意力與稀疏注意力的混合架構，官方宣稱支援原生 1,000,000 token 的上下文視窗，能顯著降低推論與記憶體開銷。該模型針對長時間跨度的 Agent 任務與視覺相關程式開發（如前端與 3D 建模）進行特化，主打更少的互動輪數與精簡的思考過程。模型採 Apache-2.0 授權，相容 Transformers 與 vLLM 等框架，並更新了 MTP 模組以提升生成速度。",
+     "key_points": [
+      "原生 1,000,000 token 上下文視窗，混合線性與稀疏注意力降低快取記憶體負擔",
+      "官方主打長任務處理能力的強化，提升多輪 Agent 工作效率與視覺程式碼生成",
+      "採 Apache-2.0 開源授權，相容 Transformers、vLLM 與 SGLang 等開源推論工具"
+     ],
+     "how_to_use": "適合放在 LangGraph 中作為負責多輪決策的 Coding Agent 核心。如果你的自動化流程需要讀入大量程式碼或長篇歷程，這款模型的超長 Context 能大幅減少資訊遺失。35B 規模本機硬體若吃緊，可等社群釋出 Ollama 4-bit 量化版，或透過 Qwen API 進行串接整合。",
+     "fallback": false
+    },
+    {
+     "ref": "c84",
+     "source": "hf_models",
+     "id": "ibm-granite/granite-docling-v2-2b",
+     "metrics": {
+      "likes": 1039,
+      "downloads": 20747,
+      "trending_score": 229,
+      "likes_delta": 192
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+      }
+     ],
+     "title": "Granite Docling V2 2B：輕量級文件結構解析模型，精準萃取表格與排版",
+     "tags": [
+      "文件處理",
+      "RAG",
+      "輕量模型",
+      "資料萃取"
+     ],
+     "summary": "IBM 推出 2B 大小的視覺語言模型 Granite Docling V2，專門將文件影像轉換為結構化標記語言 DocLang。官方宣稱在多項基準評測中準確率達 95.8%，能完整保留標題、段落、合併儲存格的表格、LaTeX 數學公式與圖表文字，並支援繁簡中文等多國語言與手寫筆跡。輸出成果可搭配 docling-core 轉為 Markdown 或 JSON，模型採 Apache-2.0 開源授權。",
+     "key_points": [
+      "2B 輕量化參數量，能精確輸出帶有邊界框與閱讀順序的結構化 DocLang",
+      "可完整解析複雜表格儲存格、LaTeX 公式，支援多語言混排與手寫表單辨識",
+      "支援 Prompt 條件抽取（如指定只要表格或公式），結果能直接匯出為 Markdown/JSON"
+     ],
+     "how_to_use": "非常適合用在你工作中的內部文件處理與 RAG 知識庫前處理節點。2B 大小在 Windows 開發環境透過 Python 即可輕鬆推論；在 LangGraph 的自動化爬蟲或表單簽核流程中，可先掛上它將掃描檔與報表轉為乾淨的 Markdown 或結構化 JSON，再交給 pandas 整理或存入 SQL。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c93",
+     "source": "hf_models",
+     "id": "openbmb/MiniCPM5-15B-A2.5B",
+     "metrics": {
+      "likes": 1176,
+      "downloads": 28078,
+      "trending_score": 565,
+      "likes_delta": 137
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+      }
+     ],
+     "title": "OpenBMB 發布 MiniCPM5-15B-A2.5B",
+     "one_liner": "OpenBMB 釋出 MiniCPM5 系列 15B 規模開源模型，社群下載與討論熱度快速攀升。",
+     "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+     "fallback": false
+    },
+    {
+     "ref": "c87",
+     "source": "hf_models",
+     "id": "Amazon-FMR/Ergo",
+     "metrics": {
+      "likes": 2889,
+      "downloads": 35188,
+      "trending_score": 775,
+      "likes_delta": 157
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Amazon-FMR/Ergo"
+      }
+     ],
+     "title": "Amazon 發布 Ergo 開源模型",
+     "one_liner": "Amazon FMR 團隊發布 Ergo 新模型，上線後已在 Hugging Face 獲得破千收藏。",
+     "url": "https://huggingface.co/Amazon-FMR/Ergo",
+     "fallback": false
+    }
+   ]
+  },
+  "arch": {
+   "items": [
+    {
+     "ref": "c98",
+     "source": "hf_papers",
+     "id": "2612.12838",
+     "metrics": {
+      "upvotes": 69,
+      "github_stars": 240
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.12838"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.12838"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/aiming-lab/RSI-Exam"
+      }
+     ],
+     "title": "RSI-Exam 1.0：評測 Agent 是否具備「真正泛化」的遞迴自我改進能力",
+     "tags": [
+      "Agent 評測",
+      "自我改進",
+      "Coding Agent"
+     ],
+     "summary": "這篇論文提出了評測 Agent 遞迴自我改進（RSI）能力的基準測試 RSI-Exam 1.0。過去的 Agent 能在循環中不斷修改程式碼以提高可見數據上的指標，但往往在未見過的測試資料上失效。該基準包含 80 項研究任務（35 項公開、45 項非公開），涵蓋 6 個領域。Agent 擁有最多 12 小時在可見資料上驗證並改進現有程式，最後由驗證器在隱藏資料上執行一次以檢驗泛化度。在評測的 19 個系統中，最強的 GPT-6.2 Astra 搭配 Codex 僅取得 48.7 分（基準為 0，參考解法為 60），所有系統在隱藏資料上的表現皆低於可見資料，顯示真實自我改進仍有極大進步空間。",
+     "key_points": [
+      "設計包含 80 項研究任務的基準測試，用隱藏資料驗證 Agent 改進方案的泛化能力",
+      "分數以起始程式為 0 分、參考解為 60 分、理想上限為 100 分，最強系統僅達 48.7 分",
+      "所有系統在隱藏資料上的分數皆衰退，其中 Claude 系列模型的分數下滑幅度最小"
+     ],
+     "how_to_use": "在你的 LangGraph 工作流中，若有設計「產生程式碼 ➔ 本地測試 ➔ 自動修正」的自我修正迴圈（例如寫 pandas 資料清理或爬蟲指令碼），這個研究提醒你必須引入保留的驗證集節點。不能只讓 Agent 在單一測試資料上跑到通過，否則在實際生產環境處理新資料時容易破功。",
+     "fallback": false
+    },
+    {
+     "ref": "c111",
+     "source": "hf_papers",
+     "id": "2612.06285",
+     "metrics": {
+      "upvotes": 17,
+      "github_stars": null
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.06285"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.06285"
+      }
+     ],
+     "title": "FireAnt：捨棄純截圖視覺，改用 API 優先架構實現高效裝置操作 Agent",
+     "tags": [
+      "電腦操作",
+      "API 架構",
+      "端側推理"
+     ],
+     "summary": "現行手機或電腦操作 Agent 多依賴大型視覺語言模型（VLM）讀取螢幕截圖，導致延遲與資源消耗居高不下。FireAnt 提出「API 優先」架構，主張效率應由環境與 Agent 共同設計。作者將目標應用模擬為輕量 FastAPI 伺服器，讓 Agent 直接對結構化 API 進行規劃與操作，完全不依賴像素層級。透過「可攜式動作層」（Portable Action Layer），同一套策略無需重新訓練即可部署到真實裝置。官方宣稱該方案在 MobileWorld 與 MobileGym++ 上的成功率與效率權衡大幅超越純 GUI 與通用基準，能在低資源限制下流暢運行。",
+     "key_points": [
+      "將 GUI 操作抽象為 FastAPI 模擬介面，擺脫大耗損的純視覺截圖模式",
+      "Portable Action Layer 彌合模擬環境與實機差異，訓練後可直接跨環境部署",
+      "在資源與延遲受限的終端裝置上，兼顧執行成功率與推理效率"
+     ],
+     "how_to_use": "對你的自動化流程（如內部簽核、資料抓取）非常具啟發性。如果你正嘗試用 LangGraph 結合本機 Ollama 操控介面，別執著於讓視覺模型截圖辨識按鈕；將常規步驟封裝成 Python FastAPI 或內部結構化 Tool，讓 Agent 只調用 API，能大幅降低本機運算負擔並提高穩定度。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c110",
+     "source": "hf_papers",
+     "id": "2612.13675",
+     "metrics": {
+      "upvotes": 18,
+      "github_stars": 8
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.13675"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.13675"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/zyy182/OSCP"
+      }
+     ],
+     "title": "OSCP：透過有序狀態變化預測強化 Agent 互動學習效率",
+     "one_liner": "提出有序狀態變化預測方法，解決輔助環境預測只著眼單步文字反饋的問題，提升強化學習效率。",
+     "url": "https://huggingface.co/papers/2612.13675",
+     "fallback": false
+    },
+    {
+     "ref": "c99",
+     "source": "hf_papers",
+     "id": "2612.12517",
+     "metrics": {
+      "upvotes": 52,
+      "github_stars": 775
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.12517"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.12517"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/adventists-ai/sophon-realtime"
+      }
+     ],
+     "title": "Sophon-Realtime v2：主播與製作人架構的全雙工語音思考模型",
+     "one_liner": "以單一 27B 模型模擬新聞主播與耳機製作人分工，達成邊流暢發話邊深度推理的全雙工語音互動。",
+     "url": "https://huggingface.co/papers/2612.12517",
+     "fallback": false
+    }
+   ]
+  },
+  "github": {
+   "items": [
+    {
+     "ref": "c21",
+     "source": "github_trending",
+     "id": "hindsightai/hindsight",
+     "metrics": {
+      "stars": 68349,
+      "stars_today": 1573,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/hindsightai/hindsight"
+      }
+     ],
+     "title": "Hindsight：支援本機 Ollama 與 Gemini 的開源 Agent 長期記憶系統",
+     "tags": [
+      "Agent 記憶",
+      "LangGraph 整合",
+      "Ollama",
+      "開源框架"
+     ],
+     "summary": "Hindsight 是一套專為 AI Agent 設計的長期記憶系統，核心理念是讓 Agent 能隨時間「持續學習」而非僅單純儲存對話歷史。官方宣稱其在 LongMemEval 評測基準上取得了當前最佳表現，相關數據由維吉尼亞理工學院與華盛頓郵報的研究合作者獨立重現。系統採 MIT 授權，提供 Docker 部署，支援包含本機 Ollama、Gemini 免費 API 在內的 25 種以上 LLM 提供者，內建觀察、心智模型與決策模型等多種記憶架構，並附帶 Web UI 供管理與檢視。",
+     "key_points": [
+      "官方宣稱在 LongMemEval 評測達到 SOTA，記憶能力經第三方研究人員獨立重現",
+      "原生支援本機 Ollama 與 Gemini，不綁定付費 OpenAI 或 Anthropic 帳號",
+      "以 Docker 容器化提供 API（8888 埠）與管理 UI（9999 埠），架構清晰好維護"
+     ],
+     "how_to_use": "在 Windows 啟動 Docker 後，設定環境變數使用 Ollama 或 Gemini 作為後端。你可以在 LangGraph 的自訂 State 或 Checkpointer 之後加一層 Hindsight 記憶節點：當資料分析或內部審核流程執行完畢，將 Agent 的推論過程與結果以 Observation 形式存入，下一次執行跨 Session 任務時即可回調過往決策經驗，避免重覆犯錯。",
+     "fallback": false
+    },
+    {
+     "ref": "c32",
+     "source": "github_trending",
+     "id": "microsoft/markitdown",
+     "metrics": {
+      "stars": 200621,
+      "stars_today": 204,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/microsoft/markitdown"
+      }
+     ],
+     "title": "MarkItDown：微軟開源的多格式文件轉 Markdown 輕量工具",
+     "tags": [
+      "文件處理",
+      "資料前處理",
+      "Python",
+      "RAG"
+     ],
+     "summary": "MarkItDown 是微軟推出的輕量級 Python 工具，專門將各種非結構化與半結構化檔案轉換為適合 LLM 與文字分析管線處理的 Markdown 格式。支援的格式包含 PDF、PowerPoint、Word、Excel、HTML、CSV/JSON/XML、ZIP 與音訊/圖片等。與一般 OCR 或純文字抽取工具不同，它特別著重保留文件中的標題層級、清單、表格與超連結等結構，以便大幅降低 LLM 辨識成本並提高語義解析精準度。",
+     "key_points": [
+      "支援辦公室常見的 Office 檔案（Word、Excel、PPT）、PDF 與文字資料檔",
+      "重點保留表格與標題層級等 Markdown 結構，利於後續 LLM 分析與分塊",
+      "支援 Python 3.10 至 3.14，可直接透過 pip 安裝，並提供命令列與 Python API"
+     ],
+     "how_to_use": "非常適合加入你的日常 Jupyter 筆記本或內部文件審核流程。使用 pip install 'markitdown[all]' 安裝後，在 LangGraph 的文件載入節點直接呼叫它，將業務同仁上傳的 Excel 報表或 PDF 簽核單轉成乾淨的 Markdown 表格與文字，再交給免費的 Gemini API 進行欄位檢查與摘要，省去自行撰寫多種解析套件的麻煩。",
+     "fallback": false
+    },
+    {
+     "ref": "c56",
+     "source": "github_search",
+     "id": "gee-fox/geefox",
+     "metrics": {
+      "stars": 264,
+      "forks": 58,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/gee-fox/geefox"
+      }
+     ],
+     "title": "GeeFox：免寫程式碼的 Agent 視覺化反檢測爬蟲桌面工作台",
+     "tags": [
+      "自動化爬蟲",
+      "資料蒐集",
+      "Windows 應用",
+      "工作流程"
+     ],
+     "summary": "GeeFox 是一款專為 Windows、macOS 與 Linux 打造的視覺化爬蟲桌面應用程式。整合了視覺化流程畫布、自然語言 Agent 採集助手、反檢測瀏覽器核心與排程引擎。使用者可透過自然語言描述要抓取的站點與目標欄位，由內建 Agent 自動完成偵察、拼裝節點與真機試跑；亦可手動在自由畫布上編排條件分支、分頁迴圈與容錯定位。系統同時內建代理池管理、SQLite/Redis 去重機制，以及支援定時排程與 Webhook 外部資料投遞。",
+     "key_points": [
+      "提供 Windows 原生安裝檔（x64 .exe），開箱即用不需繁瑣 Python 環境設定",
+      "內建指紋反檢測瀏覽器（CloakBrowser）並支援接管本機 Chrome/Edge 登入會話",
+      "提供資料中心功能，支援 CSV/JSON 匯出、去重快取，以及 Webhook 與 SQL 投遞"
+     ],
+     "how_to_use": "能直接取代撰寫 Selenium 或 Playwright 腳本的繁重工作。你可以下載 Windows 安裝包，用自然語言生成日常資料蒐集流程（如監控公開商情或競品價格），設定好定時 Cron 排程與去重規則。採集完成後，透過其 Webhook 或 SQL 投遞功能將結構化資料打入你的本機資料庫，再接回 pandas 進行後續 BI 與資料分析。",
+     "fallback": false
+    },
+    {
+     "ref": "c43",
+     "source": "github_trending",
+     "id": "CursorTouch/Windows-MCP",
+     "metrics": {
+      "stars": 12689,
+      "stars_today": 47,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/CursorTouch/Windows-MCP"
+      }
+     ],
+     "title": "Windows-MCP：讓 Agent 直接操控 Windows 視窗與 UI 的 MCP 伺服器",
+     "tags": [
+      "電腦操作 Agent",
+      "Windows 自動化",
+      "MCP",
+      "UI 自動化"
+     ],
+     "summary": "Windows-MCP 是一套開源的 MCP（Model Context Protocol）伺服器，讓 AI Agent 能直接與 Windows 10/11 作業系統進行原生互動。它不依賴傳統電腦視覺或特定微調模型，即可執行檔案導航、視窗控制、UI 互動與鍵盤滑鼠模擬，操作延遲官方表示約在 0.2 至 0.5 秒。針對瀏覽器自動化，它提供特別的 DOM 模式（支援 Chrome、Edge、Firefox），能自動過濾瀏覽器外框 UI，只專注提取網頁 DOM 內容供模型分析。",
+     "key_points": [
+      "原生結合 Windows 輔助技術與 API，一般文字型 LLM 即可驅動，不強制要求 Vision 模型",
+      "提供 DOM 模式瀏覽器操作，支援 Edge 與 Chrome，大幅提升網頁操作準確率",
+      "已發布至 PyPI，系統環境要求為 Windows 10/11 及 Python 3.14+，支援 uvx 快速啟動"
+     ],
+     "how_to_use": "若你的內部行政流程涉及沒有 API 的 Windows 老舊客端軟體，可在 Windows 環境下透過 uvx windows-mcp 啟動伺服器。接著在 LangGraph 專案中將其 MCP 工具包掛載為 ToolNode，串接 Gemini 免費方案或本機 Ollama，讓 Agent 讀取本機視窗清單、點擊按鈕或自動將產出的報表貼入指定桌面軟體，完成跨軟體流程自動化。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c28",
+     "source": "github_trending",
+     "id": "langbot-app/LangBot",
+     "metrics": {
+      "stars": 20606,
+      "stars_today": 265,
+      "stars_delta": 517
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/langbot-app/LangBot"
+      }
+     ],
+     "title": "LangBot：支援 LINE 與 Telegram 等多通訊平台的開源 Agent 開發框架",
+     "one_liner": "支援多種 IM 平台與 Ollama、Gemini，能快速串接知識庫打造自動化內部通訊與通知機器人。",
+     "url": "https://github.com/langbot-app/LangBot",
+     "fallback": false
+    },
+    {
+     "ref": "c37",
+     "source": "github_trending",
+     "id": "mksglu/context-mode",
+     "metrics": {
+      "stars": 35390,
+      "stars_today": 114,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/mksglu/context-mode"
+      }
+     ],
+     "title": "context-mode：將工具輸出移至本地 SQLite FTS5 的 Coding Agent 瘦身外掛",
+     "one_liner": "透過本地沙盒與全文檢索，減少 coding agent 工具輸出 99% 的 context 消耗。",
+     "url": "https://github.com/mksglu/context-mode",
+     "fallback": false
+    },
+    {
+     "ref": "c48",
+     "source": "github_search",
+     "id": "QwinkleTee/fastsh",
+     "metrics": {
+      "stars": 1596,
+      "forks": 98,
+      "stars_delta": 749
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/QwinkleTee/fastsh"
+      }
+     ],
+     "title": "fastsh：以單一 Rust 檔案運作的 Windows 指令執行器與 MCP 伺服器",
+     "one_liner": "專為 Windows 10/11 設計的高速指令工具與網頁內容提煉器，可直接作為輕量 MCP 伺服器使用。",
+     "url": "https://github.com/QwinkleTee/fastsh",
+     "fallback": false
+    }
+   ]
+  }
+ },
+ "try_one": {
+  "ref": "c32",
+  "source": "github_trending",
+  "id": "microsoft/markitdown",
+  "metrics": {
+   "stars": 200621,
+   "stars_today": 204,
+   "stars_delta": null
+  },
+  "sources": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/microsoft/markitdown"
+   }
+  ],
+  "title": "用 MarkItDown 把辦公文件轉成 LLM 友善的 Markdown",
+  "why": "在 LangGraph 的文件處理或 RAG 流程中，可用它離線將 Office 與 PDF 轉為結構化 Markdown，不需付費 API。",
+  "steps": [
+   "執行 pip install 'markitdown[all]' 安裝工具與各類文件格式支援。",
+   "準備一份現有的 PDF 或 Word、Excel 檔案（例如 sample.pdf）。",
+   "在終端機執行 markitdown sample.pdf -o document.md 進行轉檔。"
+  ],
+  "success_check": "開啟產生的 document.md，確認文件標題、列表或表格內容已正確轉換成標準 Markdown 格式。",
+  "fallback": false
+ },
+ "warnings": []
+}
