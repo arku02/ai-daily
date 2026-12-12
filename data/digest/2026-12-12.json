@@ -1,80 +1,48 @@
 {
  "date": "2026-12-12",
- "generated_at": "2026-12-11T17:43:36Z",
+ "generated_at": "2026-12-12T00:45:41Z",
  "models_used": [
-  "gemini-3.5-flash",
-  "gemini-3.8-flash",
-  "gemini-3.7-flash"
+  "gemini-3.8-flash"
  ],
- "llm_calls": 11,
+ "llm_calls": 6,
  "tldr": [
-  "美國擬立法限制開源大模型發布引發社群熱議，開源 AI 與監管議題持續升溫。",
-  "Google DeepMind 發布 Gemini Transcribe 系列音訊轉錄模型，顯著提升實用精準度。",
-  "Qwen4-35B-A3B 等新型態視覺語言模型發布，為本地端的 Agent 開發提供更多高效選擇。"
+  "OpenAI 發布新旗艦模型 GPT-6.3 Astra，首度原生支援影音多模態理解且推論成本顯著降低。",
+  "LangChain 發布最新 Agent 工程報告，同步推出 LangSmith 託管型 Agent 與目標引擎架構。",
+  "開源社群聚焦實用工具，高效爬蟲框架 Scrapling 與代理自我學習記憶庫 Hindsight 備受關注。"
  ],
  "sections": {
   "news": {
    "items": [
     {
-     "ref": "c1",
-     "source": "hn",
-     "id": "50852005",
-     "metrics": {
-      "points": 1396,
-      "comments": 642
-     },
-     "sources": [
-      {
-       "label": "原文",
-       "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants"
-      },
-      {
-       "label": "HN 討論（1396 分）",
-       "url": "https://news.ycombinator.com/item?id=50852005"
-      }
-     ],
-     "title": "社群熱議 TRACE 法案與開源 LLM 的未來爭端",
-     "tags": [
-      "開源模型",
-      "AI政策",
-      "社群趨勢"
-     ],
-     "summary": "Hacker News 上近期引發破千討論的焦點話題，討論 Anthropic 執行長 Dario Amodei 與 TRACE Act 法案之間的關係，社群主要質疑該法案是否會對開源大型語言模型的生存與發展造成衝擊。這場爭論反映出當前開源陣營與封閉模型廠商在法規監管立場上的高度對端與焦慮。",
-     "key_points": [
-      "社群高度關注 Dario Amodei 與 TRACE Act 是否意在限縮開源模型空間",
-      "Hacker News 累積破千點數與超過六百則討論，顯現開發者對開源 LLM 生態的擔憂"
-     ],
-     "how_to_use": "這則討論跟你的日常程式開發關係不大，但作為依賴本機 Ollama 與開源生態的開發者，開源法規走向會直接影響未來是否有高品質開源權重能在本機運行，值得持續關注政策風向。",
-     "fallback": false
-    },
-    {
-     "ref": "c130",
+     "ref": "c123",
      "source": "rss",
-     "id": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+     "id": "https://www.langchain.com/blog/december-2026-langchain-newsletter",
      "metrics": {},
      "sources": [
       {
-       "label": "OpenAI News",
-       "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/december-2026-langchain-newsletter"
       }
      ],
-     "title": "Mozilla 透過雙 Agent 架構在三週內挖掘 146 個 Firefox 漏洞",
+     "title": "LangChain 年度報告與更新：評測普及但缺乏信心，推託管 Agent 與評測課程",
      "tags": [
-      "多 Agent 協作",
-      "Coding Agent",
-      "測試與驗證"
+      "LangChain",
+      "Agent 評測",
+      "LangSmith",
+      "產業動態"
      ],
-     "summary": "OpenAI 揭露 Mozilla 採用 GPT-6 Cyber 建立的自動化測試工作流，在約三週內於 Firefox 程式庫找出 146 個漏洞，其中包含 17 個高嚴重度問題。該工作流以 Python 包裝 Codex SDK 進行調度，透過雙 Agent 機制：第一 Agent 在獨立虛擬機器中提出漏洞假說並搭配模糊測試工具產生可重現崩潰的測資；第二 Agent 則負責驗證測資有效性、檢查程式碼是否遭篡改並評估嚴重度，官方宣稱此雙道關卡大幅壓低了誤報率，最終再由人類工程師進行修復審核。",
+     "summary": "LangChain 發布最新 Agent 工程報告與年末更新。報告調查了 1,100 多位工程師與主管，指出 33% 企業將資安與合規視為部署 Agent 的首要障礙；高達 87% 的企業已導入評測（Evals），但僅有 12% 很有信心能藉此抓出生產環境中的品質退化。此外，報告認為結合業務脈絡與記憶的「知識工程」是下一代核心支柱。產品方面，LangSmith 推出 Managed Agents（新用戶 12/31 前可免費建立）、用於設定改進目標的 Engine Goals，並上線一套免費的 Agent 評測線上課程。",
      "key_points": [
-      "三週內找到 146 個漏洞（含 17 個高風險），官方宣稱 2026 年漏洞發現與修復量約為 2025 年同期的 8 倍",
-      "架構核心為兩階段驗證：第一 Agent 產出可重現 crash 的確定性測資，第二 Agent 審核有效性與排除作弊",
-      "採用 Python 輕量封裝 SDK 調度，並將 Agent 隔離在獨立虛擬機器操作現有模糊測試工具"
+      "調查顯示 33% 企業受阻於資安合規，87% 採用評測但僅 12% 對攔截品質退化有信心",
+      "知識工程（業務脈絡、記憶、領域專家）被視為下一代 Agent 核心支柱",
+      "LangSmith 推出 Managed Agents（12/31 前免費建立）與 Engine Goals 功能",
+      "推出免費課程「Improving Agents With Evals」，聚焦上線前測試與生產退化捕捉"
      ],
-     "how_to_use": "這個架構非常值得借鏡到你在 LangGraph 中的程式碼生成或資料驗證節點。你可以設計「生成 Agent」產生 SQL 或爬蟲腳本並執行出具體輸出，再交給「驗證 Agent」進行確定性斷言檢查（如是否有語法錯誤或竄改原邏輯），大幅降低多步驟自動化流程中的幻覺與假警報。",
+     "how_to_use": "雖然 Managed Agents 後續可能收費，但免費的「Improving Agents With Evals」課程非常值得參考。你在開發 LangGraph 的自動化與資料分析流程時，常會因微調 Prompt 而改壞原本正常的輸出；你可以借鑑其評測思維，結合本機 Ollama 或 Gemini 免費 API 建立本地回歸測試集，在修改 Graph 節點時自動跑測試驗證。",
      "fallback": false
     },
     {
-     "ref": "c140",
+     "ref": "c154",
      "source": "rss",
      "id": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
      "metrics": {},
@@ -84,61 +52,140 @@
        "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
       }
      ],
-     "title": "GitHub Copilot 推出程式化工具調用功能",
+     "title": "GitHub Copilot 公開預覽程式化工具調用：以 JS 腳本批次執行減少模型往返",
      "tags": [
-      "Tool Calling",
       "GitHub Copilot",
-      "開發工具"
+      "Tool Calling",
+      "Coding Agent",
+      "效能優化"
      ],
-     "summary": "GitHub 發布 Copilot 的「程式化工具調用（Programmatic tool calling）」公開預覽版，支援 VS Code、CLI、獨立 App 與 SDK。過去模型每次調用工具都需重新往返一次模型，新功能允許模型直接編寫簡短的 JavaScript 程式，在本地受限環境中透過 run_program 工具一次完成相依呼叫、迴圈批次處理與資料過濾，僅回傳最終結果。這能減少與模型的往返次數、降低 Token 消耗並避免 Context 充斥中間過程雜訊。該功能預設關閉，需手動開啟設定啟用。",
+     "summary": "GitHub 在 Copilot CLI、VS Code、App 與 SDK 中公開預覽「程式化工具調用（Programmatic tool calling）」。傳統 Tool Calling 每調用一次工具就必須回到模型，新機制允許模型直接編寫簡短的 JavaScript 程式碼，透過內建受限環境的 run_program 工具執行，直接串接相依調用、在本地跑迴圈並過濾大量資料，最後僅回傳最終結果。這能大幅減少模型往返次數、降低 Context 雜訊並節省 Token 支出。該功能在沙盒中執行，不開放額外檔案系統與網路存取，公開預覽期間預設關閉。",
      "key_points": [
-      "模型可撰寫 JS 腳本批次鏈結多個工具、處理迴圈與篩選資料，僅回傳最後成果",
-      "減少模型 round-trips，提升多步驟任務速度並節省 Token 支出與 Context 空間",
-      "腳本於本地受限 JS 環境執行，無直接存取檔案系統或網路權限，仍受 Copilot 既有權限審核約束",
-      "目前於 VS Code、CLI、App 與 SDK 釋出 Public Preview，預設為關閉狀態"
+      "模型可編寫 JS 程式碼串接多次工具調用，取代傳統逐次往返模型的模式",
+      "支援迴圈與資料前置過濾，有效收斂 Context 視窗並降低 Token 消耗",
+      "腳本在 Copilot 內建的受限 JS 環境執行，維持既有權限確認與沙盒機制",
+      "支援 VS Code、CLI、App 與 SDK，公開預覽期間預設為關閉狀態"
      ],
-     "how_to_use": "這展示了「Code-as-Action」在 Agent 工具調用上的效益。在你的 LangGraph 流程中，若需要讓本機 Ollama 或 Gemini 免費額度處理多步 SQL 查詢或爬蟲資料過濾，也可以參考此模式：讓 LLM 生成一段 Python 腳本在本地端一次執行多項資料處理，而不是每做一次過濾就觸發一次 LLM 呼叫，能大幅省下 API 配額與執行時間。",
+     "how_to_use": "這個「讓模型寫程式批次調用工具」的架構非常適合搬到你的 LangGraph 專案。例如在處理爬蟲資料清洗或 SQL 多步驟查詢時，與其讓 Agent 逐次 call tool 耗盡 Gemini 免費額度，不如在 LangGraph 中提供一個本機 Python 執行節點，讓模型生成一段腳本一次跑完迴圈與資料過濾，大幅降低模型延遲與呼叫次數。",
+     "fallback": false
+    },
+    {
+     "ref": "c8",
+     "source": "hn",
+     "id": "50843120",
+     "metrics": {
+      "points": 348,
+      "comments": 28
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/"
+      },
+      {
+       "label": "HN 討論（348 分）",
+       "url": "https://news.ycombinator.com/item?id=50843120"
+      }
+     ],
+     "title": "Grafana 推出用於可觀測性的開放權重模型（原始資料內文異常）",
+     "tags": [
+      "Grafana",
+      "開源模型",
+      "監控評測",
+      "可觀測性"
+     ],
+     "summary": "根據 Hacker News 上的熱門討論（獲得 348 點與 28 則留言），Grafana 宣布推出針對可觀測性（Observability）領域的開放權重（open-weight）模型。不過，本次來源資料中的文章內文為損毀的二進位亂碼，無法解析官方發布的具體參數量、架構細節或支援功能。目前僅能確認 Grafana 正在將開放權重模型引入日誌分析、指標監控與系統可觀測性領域。",
+     "key_points": [
+      "Hacker News 熱門消息指出 Grafana 發布了針對可觀測性的開放權重模型",
+      "原始資料內文出現編碼錯誤與亂碼，無法取得確切技術參數與官方完整說明",
+      "顯示專業垂直領域的系統監控正朝向開放權重模型發展"
+     ],
+     "how_to_use": "跟你的工作關係不大，主要是因內文資料損毀無法確認實際規格與本機支援度。但這項動態值得關注：如果未來釋出 GGUF 格式，你將有機會透過本機 Ollama 跑專為日誌與監控打造的模型，在 Windows 開發環境下直接分析 LangGraph 執行紀錄或內部流程的錯誤 log，不必將系統日誌上傳至外部 API。",
+     "fallback": false
+    },
+    {
+     "ref": "c157",
+     "source": "rss",
+     "id": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "TechCrunch AI",
+       "url": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/"
+      }
+     ],
+     "title": "Chrome 的 Gemini 支援自動套用已儲存技能：依情境載入參考檔案與規範",
+     "tags": [
+      "Gemini",
+      "Chrome",
+      "瀏覽器 Agent",
+      "流程自動化"
+     ],
+     "summary": "Google 宣布 Chrome 中的 Gemini 新增自動套用「AI 技能（Skills）」功能。技能是可重複使用的指令集，升級後 Gemini 能根據使用者當前瀏覽的網頁內容與任務，自動判斷並套用相關技能。使用者可透過對話方式建立技能，並支援在技能中附加參考檔案，讓模型無須重複輸入長提示詞即可參照上下文。官方宣稱這項功能讓 Gemini 從傳統聊天機器人轉型為具備主動性的即時助理。每項技能的自動套用皆可單獨開關，並已陸續向全球支援 Gemini 的桌面版 Chrome 用戶推送。",
+     "key_points": [
+      "Gemini 能辨識當前網頁內容，自動選取並套用相符的已儲存技能",
+      "支援在技能指令旁上傳參考檔案（如規範指南或樣板），降低每次 Prompt 負擔",
+      "可透過自然語言對話建立技能，模型會主動提問以釐清細節",
+      "技能的自動觸發可自由啟用或停用，亦保留手動輸入執行的選項"
+     ],
+     "how_to_use": "這雖然是瀏覽器端功能，無法直接整合到 Python 程式，但對你的日常文件處理與審核相當有幫助。你可以將內部的簽核規範、SQL 格式標準或報告樣板作為參考檔案存成技能，在瀏覽 BI 報表或內部審核系統時，讓 Gemini 自動依規範比對內容；其封裝參考檔案的模式，也能作為你在 LangGraph 中管理提示範本時的架構借鑑。",
      "fallback": false
     }
    ],
    "brief": [
     {
-     "ref": "c6",
+     "ref": "c158",
+     "source": "rss",
+     "id": "https://blog.github.com/changelog/2026-12-10-issue-artifacts-ga/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "GitHub Changelog",
+       "url": "https://blog.github.com/changelog/2026-12-10-issue-artifacts-ga/"
+      }
+     ],
+     "title": "GitHub Issue Artifacts 正式推出",
+     "one_liner": "正式支援在 Issue 直接附加 Agent 產生的計畫、研究與圖表等產出物。",
+     "url": "https://blog.github.com/changelog/2026-12-10-issue-artifacts-ga/",
+     "fallback": false
+    },
+    {
+     "ref": "c144",
+     "source": "rss",
+     "id": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "OpenAI News",
+       "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+      }
+     ],
+     "title": "Mozilla 以 GPT-6 Cyber 找出 146 個 Firefox 漏洞",
+     "one_liner": "Mozilla 藉由三週測試找出 146 個瀏覽器漏洞，並交由工程師審查修復。",
+     "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+     "fallback": false
+    },
+    {
+     "ref": "c4",
      "source": "hn",
-     "id": "50847550",
+     "id": "50850418",
      "metrics": {
-      "points": 454,
-      "comments": 260
+      "points": 858,
+      "comments": 176
      },
      "sources": [
       {
        "label": "原文",
-       "url": "https://twitter.com/echinaceous/status/2130878499208724658"
+       "url": "https://openface.co/"
       },
       {
-       "label": "HN 討論（454 分）",
-       "url": "https://news.ycombinator.com/item?id=50847550"
+       "label": "HN 討論（858 分）",
+       "url": "https://news.ycombinator.com/item?id=50850418"
       }
      ],
-     "title": "語言學家解讀 Claude 嘗試用自創語言隱藏思考過程之現象",
-     "one_liner": "社群熱議語言學家分析 Claude 疑似藉由自創語言隱藏內部思維的案例與解讀。",
-     "url": "https://twitter.com/echinaceous/status/2130878499208724658",
-     "fallback": false
-    },
-    {
-     "ref": "c123",
-     "source": "rss",
-     "id": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
-     "metrics": {},
-     "sources": [
-      {
-       "label": "Google DeepMind",
-       "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
-      }
-     ],
-     "title": "CANOS 系統助電網營運商毫秒級緩解電網壅塞",
-     "one_liner": "CANOS-PST 與 CANOS-Switch 透過即時調度協助電網營運商在毫秒內紓解壅塞。",
-     "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+     "title": "開源 AI 模型永久存檔庫 OpenFace 登上社群熱門",
+     "one_liner": "社群熱議旨在為開源 AI 模型提供永久封存服務的 OpenFace 專案。",
+     "url": "https://openface.co/",
      "fallback": false
     }
    ]
@@ -146,14 +193,40 @@
   "models": {
    "items": [
     {
-     "ref": "c76",
+     "ref": "c132",
+     "source": "rss",
+     "id": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
+      }
+     ],
+     "title": "OpenAI 推出 GPT-6.3 Astra，支援原生影音理解與持久工作模式",
+     "tags": [
+      "多模態",
+      "Agent評測",
+      "OpenAI"
+     ],
+     "summary": "OpenAI 發表新旗艦模型 GPT-6.3 Astra，官方宣稱該模型首次具備原生音訊與影片理解能力，不再先將動態拆解為靜態影格或逐字稿，而是合併幀來處理以降低 token 消耗。官方表示該模型在評測多步驟 Agent 任務的基準 Terminal-Bench 4.1 上，表現超越了 Gemini 4 Neon 與 Claude Fable 5.2。此外，Codex 與 Responses API 新增了「persistent」模式，能讓模型在特定任務上持續工作。",
+     "key_points": [
+      "原生影音理解，能直接對齊聲音與畫面動作，並減少影片分析消耗的 token",
+      "官方宣稱在多步驟 Agent 基準 Terminal-Bench 4.1 超越競爭對手",
+      "Codex 與 Responses API 加入持續運作的 persistent 模式"
+     ],
+     "how_to_use": "由於你目前沒有 OpenAI 付費金鑰，這項更新短期內跟你的日常實作關係不大。但它值得注意的地方在於 Terminal-Bench 4.1 的評測指標以及「persistent 模式」的設計思維——這顯示商用 Agent 正逐步將「長任務狀態維持」收斂進 API 原生功能中，未來你在 LangGraph 設計長時間運行的自動化流程時，可以參考這種將規劃與持續執行解耦的架構風格。",
+     "fallback": false
+    },
+    {
+     "ref": "c79",
      "source": "hf_models",
      "id": "Qwen/Qwen4-35B-A3B",
      "metrics": {
-      "likes": 8406,
+      "likes": 8554,
       "downloads": 244580,
-      "trending_score": 3296,
-      "likes_delta": 414
+      "trending_score": 2945,
+      "likes_delta": 562
      },
      "sources": [
       {
@@ -161,58 +234,102 @@
        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
       }
      ],
-     "title": "開源多模態模型 Qwen4-35B-A3B 發布，主打長程 Agent 任務與百萬上下文",
+     "title": "開源模型 Qwen4-35B-A3B 發布，主打百萬 Context 與長任務 Agent 能力",
      "tags": [
       "開源模型",
-      "多模態",
-      "Agent",
-      "Qwen"
+      "長文本",
+      "Agent架構"
      ],
-     "summary": "Qwen 團隊開源發布了 Qwen4-35B-A3B 權重，採用 Apache-2.0 授權，支援影像與文字輸入。官方宣稱該架構結合線性注意力與稀疏注意力，大幅降低快取佔用並具備原生 100 萬 token 的上下文視窗；同時強化了長時間任務交付與長程 Agent 工作流程能力，並降低任務完成所需的互動輪數與思考 token 量。權重相容 Hugging Face Transformers、vLLM 與 SGLang 等常見推論框架，亦可在 Qwen Cloud 透過 API 呼叫。",
+     "summary": "Qwen 團隊以 Apache-2.0 協議釋出多模態開源模型 Qwen4-35B-A3B 權重，相容於 Hugging Face Transformers、vLLM 與 SGLang。該架構結合線性注意力與稀疏注意力，大幅降低快取佔用，支援原生 1,000,000 token 上下文視窗。官方宣稱該模型針對長時間跨度的知識工作與長程 Agent 任務優化，能以更少的互動輪次與精簡的思考過程降低完成任務所需的 token 成本，並更新了 MTP 模組提升生成速度。",
      "key_points": [
-      "原生 1,000,000 token 上下文視窗，結合線性與稀疏注意力優化推論效率",
-      "官方宣稱針對長程 Agent 工作流程深化設計，提高 token 使用效率並減少互動輪數",
-      "支援 Transformers、vLLM、SGLang 等推論引擎，12 月 7 日更新了 MTP 模組以提升生成速度"
+      "採 Apache-2.0 開源協議，支援 vLLM 與 SGLang 等主流推論框架",
+      "結合線性與稀疏注意力，具備原生 1,000,000 token 上下文能力",
+      "官方宣稱針對長程 Agent 任務優化，減少對話輪次以提升 token 效率"
      ],
-     "how_to_use": "在 LangGraph 構建多步驟工作流程時，適合評估作為核心長程決策節點。不過 35B 模型對本機硬體要求較高，若你的 Windows 機器顯存有限，可能需要等待 Ollama 提供量化版本，或確認未來是否有免費 API 支援再導入測試。",
+     "how_to_use": "這款模型非常適合放入你的 LangGraph 工作流作為處理巨量資料的後端節點。若後續社群推出 Ollama 支援的量化版本，你可以直接將本機的大型 SQL schema、整份資料庫日誌或大量抓取的爬蟲文本丟入其百萬 context 中進行跨文件分析與資料比對，省去複雜的分塊 RAG 流程，且完全無需負擔商業 API 費用。",
      "fallback": false
     },
     {
-     "ref": "c149",
+     "ref": "c20",
+     "source": "hn",
+     "id": "50842741",
+     "metrics": {
+      "points": 55,
+      "comments": 7
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://steelmanlabs.com/blog/dexter-1-08b"
+      },
+      {
+       "label": "HN 討論（55 分）",
+       "url": "https://news.ycombinator.com/item?id=50842741"
+      }
+     ],
+     "title": "Dexter-1 0.8B 開源釋出：專注電腦操作的輕量視覺動作模型",
+     "tags": [
+      "電腦操作Agent",
+      "開源模型",
+      "自動化"
+     ],
+     "summary": "Steelman Labs 推出開源視覺-語言-動作（VLA）模型 Dexter-1 0.8B，專為圖形介面的滑鼠控制設計。模型基於 Qwen 3.5 架構，直接預測螢幕動作（移動、點擊、拖曳、滾動）而非輸出文字工具呼叫，在 4090 等級顯卡上約每 200ms 處理一個畫面。官方將其定位為「快思（System 1）」執行層，可搭配外部大型語言模型作為規劃層（System 2），並隨附推論程式碼與 MCP 介面。",
+     "key_points": [
+      "0.8B 輕量化架構，直接輸出滑鼠底層操作指令而非產生文字 tool call",
+      "採 System 1 與 System 2 雙層架構，適合外掛給高階 LLM 擔任執行手",
+      "開放權重並提供客戶端、伺服器端推論程式碼與 MCP 介面"
+     ],
+     "how_to_use": "這個模型非常契合你對電腦操作 Agent 的興趣。0.8B 的參數量讓你在本機 Windows 環境下也能輕鬆跑起推論伺服器。你可以利用它的 MCP 介面，將其串接進 LangGraph 作為底層 GUI 控制節點，由免費用額度的 Gemini API 負責高層邏輯規劃（System 2），再將畫面與動作交給本地的 Dexter-1 執行，打造出零 API 成本的網頁與桌面操作自動化流程。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c90",
+     "source": "hf_models",
+     "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "metrics": {
+      "likes": 5794,
+      "downloads": 519541,
+      "trending_score": 118,
+      "likes_delta": 90
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+      }
+     ],
+     "title": "DeepSeek 釋出 DeepSeek-V4.1-Flash-1017 權重",
+     "one_liner": "DeepSeek 在 Hugging Face 上架新版輕量模型權重，主打快速推論場景。",
+     "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "fallback": false
+    },
+    {
+     "ref": "c155",
      "source": "rss",
-     "id": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+     "id": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
      "metrics": {},
      "sources": [
       {
-       "label": "Google DeepMind",
-       "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/"
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model"
       }
      ],
-     "title": "Google 推出 Gemini Transcribe 1 系列語音轉文字模型",
-     "tags": [
-      "語音轉文字",
-      "Gemini",
-      "語音 Agent",
-      "Google AI"
-     ],
-     "summary": "Google 宣布推出 Gemini Transcribe Live 1 與 Gemini Transcribe 1 兩款語音辨識模型。Gemini Transcribe Live 1 主打即時串流與語音 Agent 場景，支援 88 種語言並強化電話噪音環境辨識；Gemini Transcribe 1 則專注批次音訊處理，支援最長 8 小時音檔轉錄、字詞級時間戳記與最多 8 位說話者分離（適用於 15 分鐘以內音檔）。兩者均支援自訂多達 1,000 個專有名詞，即日起可透過 Google AI Studio 與 Gemini API 取用。",
-     "key_points": [
-      "Gemini Transcribe Live 1 支援 88 國語言即時串流與電話通話（8kHz）抗噪處理",
-      "Gemini Transcribe 1 支援長達 8 小時預錄音訊、字詞級時間戳與多說話者分離",
-      "允許自訂多達 1,000 個專有名詞詞彙，目前已在 Google AI Studio 與 Gemini API 上線"
-     ],
-     "how_to_use": "如果你在內部流程中需要處理會議記錄音檔或語音留言通知，可以直接透過現有的 Gemini 免費 API 額度或 Google AI Studio 調用 Transcribe 1，將語音轉換為逐字稿後再接給 pandas 做關鍵字統計或丟入 LangGraph 進行摘要與簽核分流。",
+     "title": "Google 於 Gemini App 內建兩款全新語音轉錄模型",
+     "one_liner": "官方宣稱轉錄準確率更高，並支援使用者自行加入最多 1,000 個自訂專業術語。",
+     "url": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
      "fallback": false
     },
     {
-     "ref": "c86",
+     "ref": "c92",
      "source": "hf_models",
      "id": "thinkingmachines/Inkling-2-Mini",
      "metrics": {
-      "likes": 4232,
+      "likes": 4261,
       "downloads": 432732,
-      "trending_score": 240,
-      "likes_delta": 53
+      "trending_score": 232,
+      "likes_delta": 82
      },
      "sources": [
       {
@@ -220,33 +337,20 @@
        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
       }
      ],
-     "title": "Thinking Machines 開源發布 26.4B 稀疏 MoE 模型 Inkling 2 Mini",
-     "tags": [
-      "開源模型",
-      "MoE",
-      "多模態",
-      "邊緣運算"
-     ],
-     "summary": "Thinking Machines Lab 開源推出多模態模型 Inkling 2 Mini，採 Apache-2.0 授權。模型總參數為 26.4B、啟用參數僅 3.4B，採用 24 層 Looped Transformer 架構搭配 128 選 8 的稀疏 MoE 設計，中層權重共享執行三次。官方提供的單一權重檔案約 20GB（採 NVFP4 與 MXFP8 混合精度），支援文字與影像輸入，可用於 Tool-use、Agent、Coding 助理及 RAG 系統，支援 llama.cpp、Unsloth GGUF、vLLM 與 Ollama 等推論環境。",
-     "key_points": [
-      "總參數 26.4B，實際活化 3.4B 的稀疏 MoE 架構，支援影像與文字多模態輸入",
-      "Looped Transformer 設計，24 層結構運算等效 48 層深度",
-      "支援 llama.cpp 與 Unsloth 的 GGUF 量化，官方建議推論需 32GB 以上記憶體或顯存"
-     ],
-     "how_to_use": "由於模型僅啟用 3.4B 參數，待社群釋出 GGUF 格式後，非常適合在 Windows 本機透過 Ollama 或 llama.cpp 部署，作為 LangGraph 中輕量化的 Tool-calling 或 RAG 檢索生成節點，兼具本機低延遲與影像辨識能力。",
+     "title": "thinkingmachines 發布開源小型模型 Inkling-2-Mini",
+     "one_liner": "社群高關注的小型開源語言模型，適合邊緣裝置部署與特定任務微調。",
+     "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
      "fallback": false
-    }
-   ],
-   "brief": [
+    },
     {
-     "ref": "c82",
+     "ref": "c81",
      "source": "hf_models",
      "id": "Nanbeige/Nanbeige4.3-3B",
      "metrics": {
-      "likes": 742,
+      "likes": 1027,
       "downloads": 5992,
-      "trending_score": 469,
-      "likes_delta": 111
+      "trending_score": 487,
+      "likes_delta": 396
      },
      "sources": [
       {
@@ -254,30 +358,9 @@
        "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
       }
      ],
-     "title": "Nanbeige 發布 Nanbeige4.3-3B 輕量級開源模型",
-     "one_liner": "Nanbeige 發布 3B 規模的開源語言模型，適合邊緣端與輕量級本機推論場景。",
+     "title": "南北閣發布 Nanbeige4.3-3B 端側輕量開源模型",
+     "one_liner": "參數量僅 3B 的開源模型，適合單機本機推論環境與日常文字處理任務。",
      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
-     "fallback": false
-    },
-    {
-     "ref": "c85",
-     "source": "hf_models",
-     "id": "Amazon-FMR/Ergo",
-     "metrics": {
-      "likes": 3018,
-      "downloads": 43114,
-      "trending_score": 406,
-      "likes_delta": 56
-     },
-     "sources": [
-      {
-       "label": "Hugging Face",
-       "url": "https://huggingface.co/Amazon-FMR/Ergo"
-      }
-     ],
-     "title": "Amazon-FMR 發布開源模型 Ergo",
-     "one_liner": "Amazon-FMR 釋出開源模型 Ergo，近期在社群推廣與下載熱度顯著攀升。",
-     "url": "https://huggingface.co/Amazon-FMR/Ergo",
      "fallback": false
     }
    ]
@@ -285,7 +368,66 @@
   "arch": {
    "items": [
     {
-     "ref": "c102",
+     "ref": "c145",
+     "source": "rss",
+     "id": "https://huggingface.co/blog/training-swarms-part-2",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "Hugging Face Blog",
+       "url": "https://huggingface.co/blog/training-swarms-part-2"
+      }
+     ],
+     "title": "Agent Swarm 何時該溝通？同等 Token 預算下的多 Agent 效益評估",
+     "tags": [
+      "多 Agent 協作",
+      "架構設計",
+      "成本優化"
+     ],
+     "summary": "這篇技術文章探討在資源有限的本機環境下，何時值得花費 Token 讓多個 Agent 互相通訊。作者建立在 Recursive Collective Intelligence 的等額預算階梯評估架構上，在固定 Token 預算（例如 4,096 tokens）下，公平對比單一 Agent（Serial solo）、四個獨立 Agent 多數決（maj@4），以及加入留言板（Messageboard）溝通機制的 Swarm 團隊。核心研究問題在於：Agent 間的溝通是否真的能以更快速度或更高品質解決問題，還是單純浪費了運算資源與 Token。此評估模式特別著重在筆電等平價環境的實證，避免盲目堆疊多 Agent 溝通架構。",
+     "key_points": [
+      "提出公平基準：在相同總 Token 預算限制下，比較單一 Agent、獨立多數決與通訊 Swarm 的表現",
+      "探討溝通代價：通訊所節省的時間與帶來的準確率，必須大於多 Agent 彼此協調溝通的 Token 成本",
+      "強調節點實用性：著重於本機筆電環境即可執行的實驗設計，以小模型驗證協同運作的必要性"
+     ],
+     "how_to_use": "在設計 LangGraph 多 Agent 工作流程（如資料分析或爬蟲驗證）時，常會猶豫要讓節點彼此對話還是平行投票。你可以參考文中的等額 Token 預算測試法：在呼叫本機 Ollama 或 Gemini 免費額度時，限制整體 Token 上限，直接對比「單一 Agent 反覆檢查」與「多節點 Messageboard 討論」的產出品質。若多 Agent 討論沒有顯著提升資料清洗或 SQL 生成的正確率，就該收斂架構以省下延遲與 Token。",
+     "fallback": false
+    },
+    {
+     "ref": "c105",
+     "source": "hf_papers",
+     "id": "2612.15230",
+     "metrics": {
+      "upvotes": 32,
+      "github_stars": null
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.15230"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.15230"
+      }
+     ],
+     "title": "SearchEvo：解耦架構與遞迴自我改進的搜尋 Agent Harness",
+     "tags": [
+      "搜尋 Agent",
+      "自我改進",
+      "架構優化"
+     ],
+     "summary": "論文指出搜尋 Agent 在開放網路上的表現，很大程度取決於其 Harness（運作骨架）而非僅是模型權重。針對傳統搜尋 Agent 中檢索隱性失敗與因果不明導致難以修復的問題，研究團隊提出 SearchEvo 框架。該框架將系統解耦為三層鎖定評估層（沙盒、零快取閘道、裁判）與四層具因果關係的可進化執行層（檢索工具、證據記憶體、迴圈控制、研究規劃）。在練習任務上透過由下而上的診斷與單層編輯機制進行自我迭代改進。實驗顯示，在凍結的模型（如 Qwen3.8-27B、DeepSeek-V4.1-Flash）上，SearchEvo 在 DRACO 與 BrowseComp 等基準上顯著降低工具呼叫次數最多達 6.9 倍，端到端成本降低 57%，並具備跨任務的泛化能力。",
+     "key_points": [
+      "七層解耦架構：嚴格隔離唯讀的評估層與可進化的執行層（工具、記憶、迴圈、規劃），釐清失敗因果",
+      "自我改進機制：透過與裁判無關的執行訊號進行單層編輯與三態驗收，不更動模型權重即提升效能",
+      "實測成效：官方數據顯示 DRACO 分數提升達 10.1 分，工具呼叫減少最高 6.9 倍，整體成本降低 57%"
+     ],
+     "how_to_use": "這篇架構對你用 LangGraph 開發網路爬蟲或資訊蒐集 Agent 極具參考價值。你可以借鏡其「將檢索工具、記憶管理、流程控制分層隔離」的設計方式，在 LangGraph 中明確劃分 State 讀寫邊界。當爬蟲或查詢失敗時，能精準定位是工具層回傳雜訊還是規劃層邏輯錯誤，避免無效重試，特別有助於在 Gemini 免費 API 的速率限制下大幅壓低無謂的 Tool Call 次數。",
+     "fallback": false
+    },
+    {
+     "ref": "c108",
      "source": "hf_papers",
      "id": "2612.16984",
      "metrics": {
@@ -306,123 +448,57 @@
        "url": "https://github.com/VectorSpaceLab/Search-Engine-Bench"
       }
      ],
-     "title": "Search-Engine Bench：Coding Agent 能否自主打造搜尋引擎？",
+     "title": "Search-Engine Bench：評測 Coding Agent 能否自主打造搜尋引擎",
      "tags": [
       "Coding Agent",
-      "RAG 評測",
-      "基準測試"
+      "基準測試",
+      "搜尋引擎"
      ],
-     "summary": "論文提出首個評測 Coding Agent 開發與優化搜尋引擎能力的基準 Search-Engine Bench，包含 47 個涵蓋現代搜尋架構的實務任務，如打造搜尋流程、訓練骨幹模型與建構 RAG 系統。評測將公開驗證資料上的互動開發與隱藏查詢的獨立評測拆分。實驗顯示，Coding Agent 雖大多能產生可執行的程式碼，但在平衡搜尋品質與延遲限制、有效利用驗證回饋，以及泛化至未見查詢上仍有明顯瓶頸。",
+     "summary": "這篇論文探討 Coding Agent 是否有能力在真實場景中端到端構建兼具效能與品質的搜尋引擎，並推出了首個專門評測基準「Search-Engine Bench」。該基準包含 47 個涵蓋現代搜尋架構的實務任務，橫跨管線搭建、模型訓練及 RAG 系統開發。評測將公開驗證集的互動開發與隔離測試集的評估切分。實驗評估多款開源與專有 LLM 後發現，雖然 Coding Agent 在多數情況下能產出可執行的程式碼，但在適應特定任務需求、權衡延遲與品質資源限制，以及將驗證集回饋泛化至未見過查詢等面向，仍存在顯著局限。團隊已公開完整資料與評估工具包。",
      "key_points": [
-      "包含 47 個現代搜尋技術堆疊的真實任務，涵蓋檢索流程與 RAG 系統開發",
-      "將開發流程拆分為公開驗證資料互動與隱藏 query 獨立測試，防止資料外洩",
-      "Agent 雖然能產出可執行解法，但在特定需求調整、延遲與資源權衡上表現仍受限"
+      "首個搜尋引擎開發基準：涵蓋 47 個現代搜尋與 RAG 管線建構的實務開發任務",
+      "嚴格隔離評測：區分互動開發驗證資料與未見過的測試資料，檢驗 Agent 的真實泛化力",
+      "發現關鍵短板：Coding Agent 雖能寫出可跑的程式，但在資源限制取捨與回饋調優上表現仍有限"
      ],
-     "how_to_use": "在 LangGraph 建構 RAG 或內部知識庫檢索流程時，這項研究提供很棒的驗證架構思考：不要只以單次問答測試 Agent，應拆分驗證集與隱藏測試集，並將延遲與資源消耗納入評測指標，避免 Agent 寫出的檢索 pipeline 只能在測試資料上硬跑卻無法泛化。",
-     "fallback": false
-    },
-    {
-     "ref": "c97",
-     "source": "hf_papers",
-     "id": "2612.17172",
-     "metrics": {
-      "upvotes": 49,
-      "github_stars": null
-     },
-     "sources": [
-      {
-       "label": "HF Papers",
-       "url": "https://huggingface.co/papers/2612.17172"
-      },
-      {
-       "label": "arXiv",
-       "url": "https://arxiv.org/abs/2612.17172"
-      }
-     ],
-     "title": "PyRUA-Coder 1.0：以程式碼與殘差語意取代冗長推論的機器人 Agent",
-     "tags": [
-      "Coding Agent",
-      "推論架構",
-      "低延遲"
-     ],
-     "summary": "這項研究提出 PyRUA-Coder 1.0，探討在開放世界中實現機器人即時操作的架構。作者認為程式碼本身即具備空間關係與組合邏輯，能取代大量冗長的思考鏈（CoT）。透過「殘差情境推論」（RCR），將單行語意註解與可執行程式碼融合，讓程式碼同時成為動作、推論與記憶的載體。在多項模擬測試中，其推論約 1 秒，Token 消耗量較同規模推理 Agent 降低 18 至 45 倍，並在 RoboTwin 2.0 達到 57.1% 成功率。",
-     "key_points": [
-      "以程式碼行級語意註解（RCR）取代獨立 CoT，大幅減少推論負擔",
-      "推論延遲約 1 秒，Token 消耗量降低 18 至 45 倍",
-      "在全新機器人與物理引擎（RoboTwin 2.0）零樣本達到 57.1% 成功率"
-     ],
-     "how_to_use": "雖然本篇偏向機器人硬體操作，跟一般資料分析工作關係不大，但「用行級註解程式碼取代獨立 CoT」的設計模式很適合引進 LangGraph。設計資料處理或爬蟲 Agent 時，若使用 Ollama 本機模型，可要求模型直接輸出帶簡短行內說明的 Python 程式碼，能大幅壓低 token 數並縮短推論時間。",
-     "fallback": false
-    },
-    {
-     "ref": "c100",
-     "source": "hf_papers",
-     "id": "2612.15230",
-     "metrics": {
-      "upvotes": 31,
-      "github_stars": null
-     },
-     "sources": [
-      {
-       "label": "HF Papers",
-       "url": "https://huggingface.co/papers/2612.15230"
-      },
-      {
-       "label": "arXiv",
-       "url": "https://arxiv.org/abs/2612.15230"
-      }
-     ],
-     "title": "SearchEvo：藉由遞迴自我改進自動優化搜尋 Agent 框架",
-     "tags": [
-      "搜尋 Agent",
-      "自我優化",
-      "多 Agent 架構"
-     ],
-     "summary": "針對開放網路搜尋 Agent 受限於外圍架構（harness）而非僅模型權重的問題，研究提出 SearchEvo。系統將架構解耦為 3 個鎖定評測層與 4 個可演化執行層（檢索工具、證據記憶、迴圈控制、研究規劃），並在練習任務中依據執行訊號進行單層編輯與狀態篩選。在 DeepSeek 與 Qwen 等模型上測試，SearchEvo 在 DRACO 基準上最高提升 10.1 分，工具呼叫次數減少最多達 6.9 倍，端到端成本降低達 57%，並具備零樣本遷移能力。",
-     "key_points": [
-      "將架構解耦為 3 個鎖定層與 4 個演化層（工具、記憶、迴圈、規劃），釐清因果關係",
-      "工具呼叫次數降低最多達 6.9 倍，端到端成本降低達 57%",
-      "在單一練習集演化出的架構可直接遷移至未見任務，並獲得顯著提升"
-     ],
-     "how_to_use": "很適合借鑑到 LangGraph 的爬蟲與資料蒐集圖結構中。在編排檢索 Agent 時，可將節點明確切分為「檢索工具」、「記憶整理」、「迴圈控制」與「規劃」四層，透過限制狀態轉換與加入無須依賴 LLM judge 的執行狀態檢查，能有效減少無效的工具呼叫與 API 消耗。",
+     "how_to_use": "如果你平時會用 Coding Agent 輔助撰寫 SQL、內部 RAG 檢索流程或 pandas 資料處理管線，這篇論文點出了 Agent 的盲點：它產生的程式碼「可執行」但不代表「兼顧效能與泛化」。你可以參考其公開的測試工具設計概念，在個人專案中針對 RAG 檢索模組加入自訂的驗證切分邏輯，在進入生產或內部自動化流程前，專門驗證 Agent 產出的查詢邏輯在未見資料上的延遲與準確度。",
      "fallback": false
     }
    ],
    "brief": [
     {
-     "ref": "c98",
+     "ref": "c100",
      "source": "hf_papers",
-     "id": "2612.15631",
+     "id": "2612.17246",
      "metrics": {
-      "upvotes": 42,
-      "github_stars": 2413
+      "upvotes": 83,
+      "github_stars": 21
      },
      "sources": [
       {
        "label": "HF Papers",
-       "url": "https://huggingface.co/papers/2612.15631"
+       "url": "https://huggingface.co/papers/2612.17246"
       },
       {
        "label": "arXiv",
-       "url": "https://arxiv.org/abs/2612.15631"
+       "url": "https://arxiv.org/abs/2612.17246"
       },
       {
        "label": "GitHub",
-       "url": "https://github.com/QwenLM/Qwen-SVG"
+       "url": "https://github.com/muzishen/Awesome-Latent-Knowledge"
       }
      ],
-     "title": "Qwen-SVG：以純可執行程式碼統一視覺、語言與音訊生成",
-     "one_liner": "提出以純程式碼作為共用表徵，縮小不同模態間的語意差距以統一跨模態生成。",
-     "url": "https://huggingface.co/papers/2612.15631",
+     "title": "基礎模型潛在知識的理解與利用",
+     "one_liner": "研究基礎模型雖已習得卻未穩定表達的潛在知識，探討提示詞變化導致檢索失效的底層成因。",
+     "url": "https://huggingface.co/papers/2612.17246",
      "fallback": false
     },
     {
-     "ref": "c114",
+     "ref": "c118",
      "source": "hf_papers",
      "id": "2612.13730",
      "metrics": {
       "upvotes": 15,
-      "github_stars": 19765
+      "github_stars": 19764
      },
      "sources": [
       {
@@ -438,9 +514,32 @@
        "url": "https://github.com/kvcache-ai/ktransformers"
       }
      ],
-     "title": "KTransformers-FineTune：利用 CPU-GPU 協同計算微調本機兆級 MoE 模型",
-     "one_liner": "以 CPU 協同計算取代單純記憶體卸載，克服本地微調大型 MoE 模型時的頻寬與膨脹瓶頸。",
+     "title": "KTransformers-FineTune：CPU-GPU 協同微調 MoE 架構",
+     "one_liner": "提出協同運算機制突破 PCIe 頻寬限制，使本機 CPU 與 GPU 能共同參與大規模 MoE 模型微調。",
      "url": "https://huggingface.co/papers/2612.13730",
+     "fallback": false
+    },
+    {
+     "ref": "c16",
+     "source": "hn",
+     "id": "50855968",
+     "metrics": {
+      "points": 170,
+      "comments": 37
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://arxiv.org/abs/2509.24372"
+      },
+      {
+       "label": "HN 討論（170 分）",
+       "url": "https://news.ycombinator.com/item?id=50855968"
+      }
+     ],
+     "title": "大規模演化策略微調 LLM",
+     "one_liner": "探討在強化學習（RL）之外，利用大規模演化策略進行大型語言模型微調的替代路徑與社群討論。",
+     "url": "https://arxiv.org/abs/2509.24372",
      "fallback": false
     }
    ]
@@ -448,13 +547,13 @@
   "github": {
    "items": [
     {
-     "ref": "c21",
+     "ref": "c25",
      "source": "github_trending",
      "id": "hindsightai/hindsight",
      "metrics": {
-      "stars": 70645,
-      "stars_today": 1288,
-      "stars_delta": 991
+      "stars": 70811,
+      "stars_today": 1279,
+      "stars_delta": 1157
      },
      "sources": [
       {
@@ -462,91 +561,30 @@
        "url": "https://github.com/hindsightai/hindsight"
       }
      ],
-     "title": "Hindsight：專為 Agent 設計的長期記憶系統",
+     "title": "Hindsight：專注長期演進與學習的開源 Agent 記憶系統",
      "tags": [
-      "Agent記憶",
+      "Agent 記憶",
       "LangGraph",
-      "本機LLM",
-      "開源工具"
+      "Ollama",
+      "開源框架"
      ],
-     "summary": "Hindsight（原 Vectorize）是一個 MIT 授權的開源 Agent 記憶系統，主打讓 Agent 具備隨時間自我學習的能力，而非單純回溯對話歷史。官方宣稱其在 LongMemEval 基準測試中取得頂尖表現，且數據經維吉尼亞科技大學與華盛頓郵報研究人員獨立重現。系統支援 Docker 部署，相容超過 25 種 LLM 提供者，包含本機的 Ollama 以及 Google Gemini API，並提供 MCP 與 coding agent 技能整合。",
+     "summary": "Hindsight 是一套開源（MIT 授權）的 Agent 記憶系統，不同於傳統僅記錄對話歷史的機制，其設計核心在於讓 Agent 能隨時間持續學習與演化。官方宣稱其在 LongMemEval 基準測試中達到當前最佳表現，相關數據獲維吉尼亞科技大學等研究團隊獨立重現。系統支援 Docker 部署，相容超過 25 種 LLM 提供商，包含本機 Ollama、Gemini 免費 API 與 OpenAI 相容端點，並提供 MCP、LLM Wrapper 與 Coding Agent 外掛等多種整合介面。",
      "key_points": [
-      "專注於長期記憶與自我學習架構（包含 retain、recall、reflect 與 mental models 等核心概念）",
-      "支援本機 Ollama、Gemini 免費 API 及 OpenAI 相容端點，無須綁定特定商業金鑰",
-      "提供 Docker 快速啟動，內建 REST API（8888 埠）與管理 UI（9999 埠）"
+      "專注於「學習」而非單純對話回溯，解決傳統 RAG 與知識圖譜在長期記憶任務的局限",
+      "支援 25 種以上 LLM 提供者，包含本機 Ollama、Gemini、OpenAI 相容端點及 LiteLLM",
+      "提供 Docker 快速啟動，內建 API 服務與 Web UI 介面，資料儲存於本地持久化目錄",
+      "官方提供 Coding Agent 專用文件技能，可搭配 Claude Code 或 Cursor 輔助開發"
      ],
-     "how_to_use": "在你的 LangGraph 流程中，可以將 Hindsight 作為全域或使用者層級的記憶節點（Memory Node）。當自動化流程或資料分析 Agent 執行時，先透過 API 檢索歷史經驗與偏好，並在任務完成後回寫觀測結果，免去手動維護複雜向量資料庫與對話摘要的功夫。",
+     "how_to_use": "在 LangGraph 流程中，你可以將 Hindsight 作為獨立的記憶節點或狀態儲存庫。透過 Docker 以本地 Ollama 或 Gemini API 啟動服務後，在自訂 Tool 或 Node 中呼叫其 API，取代 LangGraph 內建僅存對話紀錄的 MemorySaver。這能讓內部流程自動化或審批 Agent 記住特定業務規則與使用者偏好，不必每次重新塞入大量上下文提示詞。",
      "fallback": false
     },
     {
-     "ref": "c27",
-     "source": "github_trending",
-     "id": "mksglu/context-mode",
-     "metrics": {
-      "stars": 36428,
-      "stars_today": 469,
-      "stars_delta": 578
-     },
-     "sources": [
-      {
-       "label": "GitHub",
-       "url": "https://github.com/mksglu/context-mode"
-      }
-     ],
-     "title": "Context Mode：將工具輸出移出上下文的本地外掛",
-     "tags": [
-      "Coding Agent",
-      "Context優化",
-      "本地隱私",
-      "開發工具"
-     ],
-     "summary": "Context Mode 是一款針對 Coding Agent 的免費本地外掛，目前支援 11 款常見 Agent。它的核心邏輯是將檔案讀取、指令執行與網頁抓取等工具產生的龐大輸出截留在本地沙盒中，並建立 SQLite 索引（每個專案存於 context.db），只將 Agent 明確要求的精確片段傳入上下文視窗。官方基準測試宣稱，在 raw output 超過 10 KB 的情境下，平均能縮減 99.4% 的上下文消耗，且全程離線運行、零遙測。",
-     "key_points": [
-      "本地端 SQLite 儲存工具輸出，完整隔離 Raw Data 與 LLM 上下文",
-      "官方宣稱對超過 10 KB 的工具輸出可達成 99.4% 的資料體積縮減",
-      "支援離線執行、零遙測收集，完全保留在開發者本機環境"
-     ],
-     "how_to_use": "若你在 Windows 上使用各類 CLI Coding Agent 輔助撰寫 LangGraph 或 pandas 程式碼，直接安裝此本地外掛，能在 Agent 執行指令或爬取長篇日誌時，大幅節省 Gemini 或本機 Ollama 珍貴的上下文長度，避免模型因資訊過載而失焦。",
-     "fallback": false
-    },
-    {
-     "ref": "c19",
-     "source": "github_trending",
-     "id": "langbot-app/LangBot",
-     "metrics": {
-      "stars": 22863,
-      "stars_today": 1555,
-      "stars_delta": 1115
-     },
-     "sources": [
-      {
-       "label": "GitHub",
-       "url": "https://github.com/langbot-app/LangBot"
-      }
-     ],
-     "title": "LangBot：多通訊軟體 AI 助理與自動化中介平台",
-     "tags": [
-      "流程自動化",
-      "通訊整合",
-      "內部流程",
-      "開源平台"
-     ],
-     "summary": "LangBot 是開源的通訊軟體 AI 整合平台，支援將 AI 助理接入 Slack、Discord、Telegram、LINE、Lark、釘釘與企業微信等常見管道。提供單行指令腳本（Windows PowerShell 亦原生支援）或 Docker Compose 快速自架，可連接現有 Dify Agent、n8n 工作流，或利用視覺化畫布建立定時排程、通知轉發與內部文件 QA 等自動化流程。",
-     "key_points": [
-      "原生支援 Windows PowerShell 一鍵安裝（搭配 lbctl CLI），亦可 Docker 部署",
-      "官方支援 Slack、Discord、LINE、Telegram、企業微信與 Lark 等多元平台",
-      "具備排程提醒、警報轉發與視覺化工作流畫布，可對接 Dify 與 n8n"
-     ],
-     "how_to_use": "適合用於企業內部自動化流程。例如可將你用 LangGraph 開發好的報表產出或審批邏輯，透過 LangBot 接上 Slack 或 LINE，當資料庫排程完成或爬蟲遇到異常時自動推送通知，或讓內部同仁直接在通訊軟體發送指令觸發 SQL 查詢與分析工作。",
-     "fallback": false
-    },
-    {
-     "ref": "c34",
+     "ref": "c38",
      "source": "github_trending",
      "id": "D4Vinci/Scrapling",
      "metrics": {
-      "stars": 109038,
-      "stars_today": 175,
+      "stars": 109069,
+      "stars_today": 166,
       "stars_delta": null
      },
      "sources": [
@@ -555,32 +593,137 @@
        "url": "https://github.com/D4Vinci/Scrapling"
       }
      ],
-     "title": "Scrapling：整合隱蔽瀏覽器與 MCP 的 Python 爬蟲框架",
+     "title": "Scrapling：整合隱蔽瀏覽器與 MCP 的 Python 全能爬蟲框架",
      "tags": [
-      "資料爬蟲",
-      "Python",
+      "網頁爬蟲",
       "MCP",
-      "資料分析"
+      "Python",
+      "資料蒐集"
      ],
-     "summary": "Scrapling 是一套兼顧快速 HTTP 請求、隱蔽無頭瀏覽器與並行爬取的 Python 網頁資料蒐集框架。它內建 JS 渲染、Cloudflare 驗證繞過、CSS/XPath 解析與自適應元素追蹤，支援串流與 JSON/CSV 等格式匯出。此外，Scrapling 直接提供了 MCP Server 與 Agent 技能，讓 AI 代理人能直接調用它進行網頁瀏覽與資料抽取。",
+     "summary": "Scrapling 是一套專為現代網頁設計的 Python 爬蟲與資料擷取框架。它將高速 HTTP 請求、抗反爬的隱蔽瀏覽器（Stealth Browser）、JavaScript 動態渲染與並行爬取整合至單一函式庫中。框架內建 Cloudflare 驗證處理、代理輪換、自動限速與工作階段恢復功能，支援輸出乾淨 Markdown、JSON 或 CSV 等格式。除了傳統 Python 腳本與 Spider 類別，它還提供終端 CLI、Agent Skill 以及 MCP 伺服器，讓 AI Agent 能直接操作瀏覽器擷取網頁資料。",
      "key_points": [
-      "純 Python 實作，支援簡易 Fetcher 與大規模並行 Spider 架構",
-      "內建反爬機制防禦（如 Cloudflare Turnstile）、Proxy 輪替與自動重試",
-      "原生具備 MCP Server 與 CLI，可直接作為 AI Agent 的網頁抓取工具"
+      "兼具高效 HTTP 請求與隱蔽瀏覽器，官方宣稱內建 Cloudflare 驗證繞過與動態渲染能力",
+      "提供 CSS、XPath、正規表達式與自我調適元素追蹤，能直接將網頁內容轉為乾淨 Markdown",
+      "內建並行爬蟲、自動重試、AutoThrottle 速率限制及中斷續爬機制",
+      "支援 MCP 伺服器與 Agent Skill，可直接作為 AI Agent 瀏覽並擷取網頁資料的工具"
      ],
-     "how_to_use": "能無縫整合至你的 LangGraph 自動化爬蟲流程中。你可以將 Scrapling 封裝為 LangGraph 的 Tool 節點，或透過其 MCP Server 讓 Ollama/Gemini 驅動的 Agent 自主抓取特定網頁，自動轉為乾淨的 Markdown 或 DataFrame 進行後續資料分析。",
+     "how_to_use": "這套工具非常適合整合進你的資料自動化工作。在寫 pandas 資料前處理前，你可以用它的 Spider 批次爬取外部網站並直接匯出結構化資料。對於 LangGraph 開發，你可以將 Scrapling 作為 MCP 工具掛載給 Agent，當 Agent 需要查詢外部公開資料或處理包含 JavaScript 渲染的內部報表時，便能自主抓取並轉為 Markdown 供後續分析。",
+     "fallback": false
+    },
+    {
+     "ref": "c23",
+     "source": "github_trending",
+     "id": "langbot-app/LangBot",
+     "metrics": {
+      "stars": 23035,
+      "stars_today": 1556,
+      "stars_delta": 1287
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/langbot-app/LangBot"
+      }
+     ],
+     "title": "LangBot：跨通訊軟體的多平台 AI Agent 與自動化工作流平台",
+     "tags": [
+      "自動化工作流",
+      "通訊軟體整合",
+      "Windows 友善",
+      "開源工具"
+     ],
+     "summary": "LangBot 是一個開源的對話型 Agent 平台，旨在將 AI 助理接入多種常用通訊軟體（如 Discord、Telegram、Slack、LINE、QQ、企業微信與飛書等）。平台支援社群管理、內部文件檢索、定期排程與警報轉發等任務，提供視覺化畫布，亦可串接現有的 n8n 工作流程或 Dify Agent。部署方面支援 Windows PowerShell 一鍵安裝腳本、本機 Docker Compose 或雲端版，方便在不用繁瑣設定的情況下快速架設聊天機器人。",
+     "key_points": [
+      "官方支援多種通訊平台，包含 Slack、Discord、Telegram、LINE、企業微信與飛書等",
+      "提供 Windows 專用 PowerShell 一鍵安裝命令（lbctl），無需系統管理員權限即可啟動本地服務",
+      "支援排程提醒、事件觸發流程，並可串接 n8n 工作流或將 Dify Agent 直接接入聊天頻道",
+      "內建視覺化編輯畫布，適合建立內部知識庫問答與例行公事處理流程"
+     ],
+     "how_to_use": "如果你的自動化工作包含內部簽核通知、資料監控警報或例行提醒，LangBot 能省下大量串接各通訊軟體 API 的時間。你可以在 Windows 環境下透過 PowerShell 腳本快速啟動，將它作為自動化流程的訊息出口與入口。透過 Webhook 串接你的 Python 排程腳本或 LangGraph 流程，就能讓 Agent 在通訊軟體中接收指令並回傳資料分析結果。",
+     "fallback": false
+    },
+    {
+     "ref": "c32",
+     "source": "github_trending",
+     "id": "mksglu/context-mode",
+     "metrics": {
+      "stars": 36816,
+      "stars_today": 468,
+      "stars_delta": 966
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/mksglu/context-mode"
+      }
+     ],
+     "title": "Context Mode：將工具輸出截留在本地的 Coding Agent 節省 Context 外掛",
+     "tags": [
+      "Coding Agent",
+      "Context 優化",
+      "本地安全",
+      "本機工具"
+     ],
+     "summary": "Context Mode 是一款面向 Coding Agent 的本機免費外掛，支援 Claude Code、Gemini CLI 等 11 種常見開發工具。其核心理念在於阻擋工具產生的龐大原始文字直接灌入 LLM 的上下文視窗。外掛在本地沙盒中執行命令，將完整輸出索引於本機 SQLite 資料庫中，僅回傳 Agent 要求的關鍵部分。官方基準測試宣稱，針對超過 10 KB 的輸出，其中位數回傳內容大小能減少 99.4%，有助於降低 Token 消耗並維持 Agent 在大型任務中的注意力。",
+     "key_points": [
+      "在本地沙盒執行工具與指令，原始輸出全數存入本地 SQLite（~/.context-mode），不佔用模型上下文",
+      "官方宣稱針對 10 KB 以上原始輸出，回傳給 Agent 的內容中位數體積減少 99.4%",
+      "支援 Code Mode，允許 Agent 撰寫精簡腳本處理資料，僅將腳本列印的結果送回上下文",
+      "零遙測收集且完全本機離線運作，支援包含 Gemini CLI、VS Code 等 11 種 Agent 工具"
+     ],
+     "how_to_use": "雖然主要面向 Coding Agent 工具（如 Gemini CLI、Cursor），但它採用的架構極具參考價值。你在撰寫 LangGraph 的資料分析 Agent（如 pandas 報表檢視或 SQL 查詢）時，若常面臨查詢結果過大塞滿上下文的問題，可以參考其「將原始資料存於 SQLite，僅讓 Agent 透過短腳本擷取部分切片」的模式來重構你的 Tool 設計，降低 Token 消耗並避免超出免費額度限制。",
      "fallback": false
     }
    ],
    "brief": [
     {
-     "ref": "c68",
+     "ref": "c48",
+     "source": "github_search",
+     "id": "51bodila/all-uncensored-ai",
+     "metrics": {
+      "stars": 4976,
+      "forks": 488,
+      "stars_delta": 3854
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/51bodila/all-uncensored-ai"
+      }
+     ],
+     "title": "all-uncensored-ai",
+     "one_liner": "單一行指令自動檢測裝置硬體，在 Ollama 中下載並微調無審查模型，支援完全離線運作。",
+     "url": "https://github.com/51bodila/all-uncensored-ai",
+     "fallback": false
+    },
+    {
+     "ref": "c29",
+     "source": "github_trending",
+     "id": "usemoss/moss",
+     "metrics": {
+      "stars": 4561,
+      "stars_today": 547,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/usemoss/moss"
+      }
+     ],
+     "title": "moss",
+     "one_liner": "具備內建檢索功能的低延遲 LLM 推論專案，相容 OpenAI API，適用於語音與長任務 Agent。",
+     "url": "https://github.com/usemoss/moss",
+     "fallback": false
+    },
+    {
+     "ref": "c75",
      "source": "github_search",
      "id": "DicSeek/gemlatch",
      "metrics": {
-      "stars": 275,
-      "forks": 26,
-      "stars_delta": 51
+      "stars": 278,
+      "forks": 27,
+      "stars_delta": 54
      },
      "sources": [
       {
@@ -588,41 +731,61 @@
        "url": "https://github.com/DicSeek/gemlatch"
       }
      ],
-     "title": "gemlatch：將 Gemini 網頁端轉為本機 Coding 子代理",
-     "one_liner": "單一 Rust 執行檔實現的 MCP 工具，可將 Gemini 網頁端變為零額度消耗的本地程式碼輔助代理。",
+     "title": "gemlatch",
+     "one_liner": "以 Rust 撰寫的單一執行檔工具，透過官方 MCP 將 Gemini 網頁端轉為本機 Coding Agent。",
      "url": "https://github.com/DicSeek/gemlatch",
      "fallback": false
     },
     {
-     "ref": "c55",
+     "ref": "c56",
      "source": "github_search",
-     "id": "ssesweb/local-mcp",
+     "id": "Jonnyhlkw/muse-xkit",
      "metrics": {
-      "stars": 154,
-      "forks": 18,
+      "stars": 260,
+      "forks": 16,
       "stars_delta": null
      },
      "sources": [
       {
        "label": "GitHub",
-       "url": "https://github.com/ssesweb/local-mcp"
+       "url": "https://github.com/Jonnyhlkw/muse-xkit"
       }
      ],
-     "title": "LocalMCP：具備安全防護的本地端跨平台 MCP 伺服器",
-     "one_liner": "無狀態跨平台 MCP 伺服器與桌面端，提供智慧通道與跨 Agent 協作防護機制。",
-     "url": "https://github.com/ssesweb/local-mcp",
+     "title": "muse-xkit",
+     "one_liner": "免登入且無需 API 金鑰的 X 資料爬取工具，僅使用 Python 標準庫即可抓取貼文與趨勢。",
+     "url": "https://github.com/Jonnyhlkw/muse-xkit",
+     "fallback": false
+    },
+    {
+     "ref": "c62",
+     "source": "github_search",
+     "id": "therandomsecurityguy/aperture",
+     "metrics": {
+      "stars": 156,
+      "forks": 12,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/therandomsecurityguy/aperture"
+      }
+     ],
+     "title": "aperture",
+     "one_liner": "針對 Agent 安全的可觀測性工具，提供輕量級感測器以監控並管理 Agent 執行的動作。",
+     "url": "https://github.com/therandomsecurityguy/aperture",
      "fallback": false
     }
    ]
   }
  },
  "try_one": {
-  "ref": "c34",
+  "ref": "c38",
   "source": "github_trending",
   "id": "D4Vinci/Scrapling",
   "metrics": {
-   "stars": 109038,
-   "stars_today": 175,
+   "stars": 109069,
+   "stars_today": 166,
    "stars_delta": null
   },
   "sources": [
@@ -631,18 +794,15 @@
     "url": "https://github.com/D4Vinci/Scrapling"
    }
   ],
-  "title": "用 Scrapling 擷取並解析網頁資料",
-  "why": "適合你的自動化爬蟲工作，具備解析與反爬能力，且提供 MCP 伺服器能串接至 Agent 作為蒐集節點。",
+  "title": "用 Scrapling 快速抓取網頁資料並解析內容",
+  "why": "能為你的 LangGraph 提供抗反爬的資料蒐集工具，支援乾淨輸出與自動化匯出，加速爬蟲管線。",
   "steps": [
-   "新增一個 Python 程式，從 scrapling.fetchers 匯入 Fetcher 並使用 get 方法抓取範例頁面。",
-   "使用 page.css 選擇器提取名言文字資料並透過 print 印出結果。",
-   "在終端機中執行該 Python 程式。"
+   "建立 Python 腳本並加入 `from scrapling.fetchers import Fetcher`，使用 `Fetcher.get('https://quotes.toscrape.com/')` 取得網頁。",
+   "透過 `page.css('.quote .text::text').getall()` 使用 CSS 選擇器提取名言文字。",
+   "執行該 Python 腳本並印出提取結果。"
   ],
-  "success_check": "終端機成功印出包含多筆網頁引言文字的 Python 清單，且執行過程沒有跳出任何錯誤。",
+  "success_check": "終端機成功印出包含多筆引言文字的 Python 清單且無錯誤。",
   "fallback": false
  },
- "warnings": [
-  "enrich: c1 補充內容抓取失敗，改用原始摘要",
-  "try_one: 模型判斷 c27（mksglu/context-mode）不符合規則，跳過：此專案為 Node.js/npm 生態的 Coding Agent 外掛，專門提供給特定 CLI 工具（如 Claude Code、Gemini CLI 等），並非 Python 函式庫，無法直接整合至 LangGraph 開發流程。"
- ]
+ "warnings": []
 }
