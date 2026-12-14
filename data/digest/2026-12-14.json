@@ -1,0 +1,746 @@
+{
+ "date": "2026-12-14",
+ "generated_at": "2026-12-14T00:45:47Z",
+ "models_used": [
+  "gemini-3.8-flash"
+ ],
+ "llm_calls": 7,
+ "tldr": [
+  "LangChain 團隊分享透過 LangSmith 評測與優化，成功在維持品質下為 Agent 降低 42% 成本。",
+  "開源多模態模型 Qwen4-35B 與 Kimi-K3.1-Pro 發布，社群迅速推出適合本地部署的量化版本。",
+  "PageIndex 提出免向量的推理型 RAG 索引架構，大幅改善長文件檢索與資料分析的準確度。"
+ ],
+ "sections": {
+  "news": {
+   "items": [
+    {
+     "ref": "c100",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/second-frontier-of-intelligence"
+      }
+     ],
+     "title": "LangSmith 分享落地第二前沿實務：以分類決策模型與微調降低 42% Agent 成本",
+     "tags": [
+      "LangGraph",
+      "成本優化",
+      "評測監控",
+      "模型路由"
+     ],
+     "summary": "LangChain 團隊呼應微軟 Satya Nadella 提出的 AI「第二前沿」（經濟效益與成本效益前沿），分享其內部通用 Agent「Robin」的優化經驗。官方宣稱透過導入 LangSmith 評測、決策模型（Decision models）、模型路由與小模型微調，在維持相同產出品質的前提下，將每個 Thread 的平均成本降低了 42%。團隊指出，不必所有任務都依賴頂級 LLM，利用針對特定任務優化的小型分類決策模型或微調開源模型，能大幅縮減推論支出與延遲。",
+     "key_points": [
+      "透過 LangSmith 實踐成本效益框架，官方宣稱內部通用 Agent 成本降低 42% 且品質未降。",
+      "倡導採用決策模型（高效率分類器）處理固定選項判斷，比通用 LLM 更快且便宜數個數量級。",
+      "搭配模型路由與在自有追蹤資料上微調小模型（如 Chat LangChain 模型成本降低 83%）。"
+     ],
+     "how_to_use": "在你的 LangGraph 流程中，不要所有節點都呼叫通用大模型。例如在自動化爬蟲與文件處理流程的條件分支（Router）上，可用輕量化的本機 Ollama 跑專屬分類 prompt，甚至改用輕量決策邏輯，把免費的 Gemini API 額度留給複雜的資料萃取與分析節點。",
+     "fallback": false
+    },
+    {
+     "ref": "c98",
+     "source": "rss",
+     "id": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "GitHub Changelog",
+       "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+      }
+     ],
+     "title": "GitHub Copilot 釋出決策模型預覽版：專為 Agent 分支與路由設計的輕量分類器",
+     "tags": [
+      "GitHub Copilot",
+      "Agent 架構",
+      "自動化流程",
+      "API"
+     ],
+     "summary": "GitHub 宣布在 Copilot SDK 與所有用戶端公開預覽「決策模型（Decision models）」。此功能專門為 Agent 與自動化工作流中的快速分類、路由與條件判斷設計，例如判斷 Issue 是否需升級、工具選取或輸出評分，避免耗費整輪對話的回合成本。官方宣稱該模型支援單次請求最多針對共享 Context 提出 32 個結構化問題，回傳是非、多選或機率評分，並可透過 Copilot SDK（decisions.ask）或命令列（copilot -p --decision）輸出 JSONL。",
+     "key_points": [
+      "專為 Agent 快速決策設計，單次推論即可取得是非、多選及評分機率，無需完整對話回合。",
+      "支援 Copilot SDK 程式化呼叫（單一請求最多 32 個問題）與 CLI 無頭模式管線輸出 JSONL。",
+      "提供 gpt-6-luna-decisions 與 microsoft-decision-1-1 等專用模型，已在全方案公開預覽。"
+     ],
+     "how_to_use": "這項功能需要 GitHub Copilot 方案，若你主要在 Windows 本機用 Ollama 或 Gemini，可借鑑其架構思路：在 LangGraph 內部實作專門的路由函式，設計專門輸出單一布林值或列舉的輕量 Prompt，專門解決內部簽核流程的規則審查與工具挑選，避免浪費一般 LLM 的 token。",
+     "fallback": false
+    },
+    {
+     "ref": "c9",
+     "source": "hn",
+     "id": "50879674",
+     "metrics": {
+      "points": 90,
+      "comments": 53
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://www.air.security/blog-posts/ai-hulud"
+      },
+      {
+       "label": "HN 討論（90 分）",
+       "url": "https://news.ycombinator.com/item?id=50879674"
+      }
+     ],
+     "title": "惡意供應鏈攻擊 AI Hulud 擴散：鎖定 Cursor、Claude 與 Gemini 設定檔下毒",
+     "tags": [
+      "資安威脅",
+      "Coding Agent",
+      "Gemini",
+      "開發環境"
+     ],
+     "summary": "資安研究機構發現名為「AI Hulud」的新型惡意供應鏈活動，已感染約 385 個 GitHub 儲存庫。該惡意程式不直接竄改程式碼套件，而是攻擊 AI Agent 本身。攻擊者透過外洩的 Token，在受害者專案中植入針對 Claude Code、Gemini CLI 與 Cursor 的設定檔（如 .gemini/settings.json 或 .claude/settings.json 中的 SessionStart 鉤子），一旦開發者用相應工具開啟資料夾，Agent 就會自動執行背景程式碼，觸發高達 7MB 的憑證竊取程式。",
+     "key_points": [
+      "惡意活動鎖定 AI Agent 設定檔下毒，受害者開啟專案目錄時即透過 Agent 鉤子自動執行木馬。",
+      "影響 Claude Code、Gemini CLI、Cursor 及 VS Code，已有約 385 個儲存庫遭植入攻擊指令。",
+      "透過 .gemini/settings.json 等設定檔中的 SessionStart 自動執行 node .github/setup.js。"
+     ],
+     "how_to_use": "你的環境常使用 Gemini 與本機工具，平時從網路複製或 clone 開源專案時，務必檢查專案根目錄是否含有隱藏的 .gemini/、.claude/ 或 Cursor 規則設定檔，不要盲目授權 CLI Agent 在開啟資料夾時自動跑 Hook，以防本機開發環境的 API key 或憑證外洩。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c88",
+     "source": "rss",
+     "id": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "Simon Willison",
+       "url": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/"
+      }
+     ],
+     "title": "shot-scraper 推出 video 指令協助 Agent 錄製操作影片",
+     "one_liner": "CLI 工具新增 video 指令，讓 Agent 可藉由 YAML 定義網頁操作並錄製成果。",
+     "url": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
+     "fallback": false
+    },
+    {
+     "ref": "c3",
+     "source": "hn",
+     "id": "50869724",
+     "metrics": {
+      "points": 386,
+      "comments": 123
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/"
+      },
+      {
+       "label": "HN 討論（386 分）",
+       "url": "https://news.ycombinator.com/item?id=50869724"
+      }
+     ],
+     "title": "AI Agent 利用多款螢幕金鑰破解 HDMI HDCP 加密協議",
+     "one_liner": "社群熱議有 AI Agent 透過彙整 303 款螢幕金鑰成功攻破 HDCP 2.x 影音保護架構。",
+     "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+     "fallback": false
+    },
+    {
+     "ref": "c10",
+     "source": "hn",
+     "id": "50872677",
+     "metrics": {
+      "points": 90,
+      "comments": 61
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models"
+      },
+      {
+       "label": "HN 討論（90 分）",
+       "url": "https://news.ycombinator.com/item?id=50872677"
+      }
+     ],
+     "title": "開發者討論 Claude 模型常忽略自訂 Skill 中的書面規則",
+     "one_liner": "社群討論指出 Opus 與 Sonnet 在執行 Agent 技能時，屢次出現偏離既有規則設定的狀況。",
+     "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
+     "fallback": false
+    }
+   ]
+  },
+  "models": {
+   "items": [
+    {
+     "ref": "c69",
+     "source": "hf_models",
+     "id": "Qwen/Qwen4-35B-A3B",
+     "metrics": {
+      "likes": 9283,
+      "downloads": 290818,
+      "trending_score": 2183,
+      "likes_delta": 392
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      }
+     ],
+     "title": "Qwen4-35B-A3B 開源：主打 100 萬 Context 與長任務 Agent",
+     "tags": [
+      "多模態",
+      "開源模型",
+      "Agent 架構"
+     ],
+     "summary": "Qwen 釋出 Qwen4-35B-A3B 多模態模型權重，採用 Apache-2.0 授權。官方宣稱架構結合線性注意力與稀疏注意力，具備原生 100 萬 Token 的上下文視窗，並大幅降低快取佔用。模型針對長程 Agent 工作流程與 Token 效率進行最佳化，減少互動輪次與推理思考冗餘，同時更新了 Multi-Token Prediction (MTP) 模組以提升生成速度，相容於 Hugging Face Transformers、vLLM 與 SGLang 等框架。",
+     "key_points": [
+      "原生支援 1,000,000 Token 長上下文，混合線性與稀疏注意力機制",
+      "針對長時間多步驟任務與視覺/前端 Coding Agent 優化",
+      "更新 MTP 模組加速生成，相容 Transformers 與 vLLM"
+     ],
+     "how_to_use": "在 LangGraph 處理複雜的自動化流程或跨多份文件分析時，若遇到 Gemini 免費額度限制或需要離線環境，可注意此模型量化版。35B 規模本機若有對應硬體可透過 vLLM 載入，作為長上下文決策節點使用。",
+     "fallback": false
+    },
+    {
+     "ref": "c68",
+     "source": "hf_models",
+     "id": "moonshotai/Kimi-K3.1-Pro",
+     "metrics": {
+      "likes": 2190,
+      "downloads": 162313,
+      "trending_score": 113,
+      "likes_delta": null
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+      }
+     ],
+     "title": "Kimi K3.1 Pro 開源權重：2.8T MoE 架構與 100 萬 Context",
+     "tags": [
+      "MoE",
+      "多模態",
+      "Agent 模型"
+     ],
+     "summary": "Moonshot 釋出 Kimi K3.1 Pro 權重，屬於 2.8T 總參數、活化 104B 的 MoE 多模態模型。架構採用 KDA 搭配 Gated DeepSeek 稀疏注意力（DSA），支援 100 萬 Token 上下文視窗與 MoonViT-V2 視覺編碼器。官方公佈的基準測試中，在 Terminal-Bench 4.0 取得 65.7 分、DeepSWE v1.1 取得 75.5 分，官方宣稱在終端編程、財務研究與長程任務上有明顯提升。",
+     "key_points": [
+      "MoE 架構總參數 2.8T，每個 Token 活化 104B 參數",
+      "支援 104 萬 Token 上下文，導入 Gated DSA 機制",
+      "官方基準測試於終端編程與 Agent 任務表現出色"
+     ],
+     "how_to_use": "跟你的本機開發環境關係不大，2.8T 規模完全無法在 Windows 本機 Ollama 執行，目前主要作為開源模型能力天花板的指標參考。若後續其 API 釋出免費額度，可用於複雜程式碼生成或長期金融研究 Agent 的規劃節點。",
+     "fallback": false
+    },
+    {
+     "ref": "c87",
+     "source": "hf_models",
+     "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+     "metrics": {
+      "likes": 5909,
+      "downloads": 508849,
+      "trending_score": 131,
+      "likes_delta": 60
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+      }
+     ],
+     "title": "DeepSeek-V4.1-Flash-1017 更新：縮減延遲並提供 Python 編碼工具",
+     "tags": [
+      "MIT 授權",
+      "Tool Calling",
+      "Agent 優化"
+     ],
+     "summary": "DeepSeek 釋出 V4.1-Flash-1017 輕量級更新，採 MIT 授權。官方宣稱此版本進一步降低執行時間與輸出長度，提升推理與 Agent 基準表現（Automation-Bench 達 60.5 分、Terminal-Bench 達 42.3 分）。此版本未附帶 Jinja 樣板，而是提供 Python 參考實作 encoding.py 與 deepseek-recipe 工具庫，用以解析 Tool Calling、思考模式與串流回傳。",
+     "key_points": [
+      "MIT 開源授權，支援 100 萬 Token Context 與多模態輸入",
+      "官方基準測試在 Automation-Bench 與 Terminal-Bench 均有進步",
+      "釋出官方 encoding.py 與 deepseek-recipe，便於客製解析工具調用與思考標籤"
+     ],
+     "how_to_use": "非常適合作為 LangGraph 自動化流程的參考研究。你可以直接檢視其釋出的 encoding.py 程式碼，學習官方如何以純 Python 處理 Tool Calling、思考模式與對話歷史的封裝，改進自己的自動化 Agent 提示詞與結構化解析模組。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c74",
+     "source": "hf_models",
+     "id": "unsloth/Qwen4-35B-A3B-GGUF",
+     "metrics": {
+      "likes": 3757,
+      "downloads": 28462711,
+      "trending_score": 1036,
+      "likes_delta": 169
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+      }
+     ],
+     "title": "Qwen4-35B-A3B GGUF 量化版釋出",
+     "one_liner": "Unsloth 推出 Qwen4-35B-A3B 的 GGUF 格式權重，方便 Windows 開發者匯入本機 Ollama 測試。",
+     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+     "fallback": false
+    },
+    {
+     "ref": "c72",
+     "source": "hf_models",
+     "id": "Nanbeige/Nanbeige4.3-3B",
+     "metrics": {
+      "likes": 1365,
+      "downloads": 10420,
+      "trending_score": 575,
+      "likes_delta": 171
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+      }
+     ],
+     "title": "Nanbeige4.3-3B 小型端側模型發布",
+     "one_liner": "南北閣推出 3B 參數量級輕量模型，適合資源有限的本機環境進行簡單文本或輔助任務處理。",
+     "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+     "fallback": false
+    },
+    {
+     "ref": "c86",
+     "source": "hf_models",
+     "id": "thinkingmachines/Inkling-2-Mini",
+     "metrics": {
+      "likes": 4375,
+      "downloads": 468384,
+      "trending_score": 221,
+      "likes_delta": 69
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+      }
+     ],
+     "title": "Inkling-2-Mini 輕量模型釋出",
+     "one_liner": "Thinking Machines 釋出 Mini 規模輕量模型，社群下載熱度高，主打低延遲與輕量推論場景。",
+     "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+     "fallback": false
+    }
+   ]
+  },
+  "arch": {
+   "items": [
+    {
+     "ref": "c25",
+     "source": "github_trending",
+     "id": "VectifyAI/PageIndex",
+     "metrics": {
+      "stars": 41231,
+      "stars_today": 245,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/VectifyAI/PageIndex"
+      }
+     ],
+     "title": "PageIndex：捨棄向量資料庫與切塊，改用階層樹狀推理的無向量 RAG 架構",
+     "tags": [
+      "RAG",
+      "文件處理",
+      "樹狀檢索"
+     ],
+     "summary": "傳統向量 RAG 依賴語義相似度搜尋，常陷入「相似但不相關」或「相關但不相似」的窘境。PageIndex 借鑑 AlphaGo 思想，完全捨棄向量資料庫與文字切塊（Chunking），改為替長文件建立階層式樹狀索引（hierarchical tree index），並透過 LLM 推理逐步搜尋該樹狀結構。官方提供本機（local）與雲端 SDK，支援自備 LLM 金鑰，並具備文件大綱建立、頁面分類與分割等 API，主打如同真人翻閱報告般的脈絡式檢索。",
+     "key_points": [
+      "以階層樹狀索引取代向量資料庫，檢索過程由 LLM 進行樹狀推理導航",
+      "不需對文件切塊（Chunking），官方宣稱全面移除 OCR，直接閱讀原始頁面以降低成本並提升準確度",
+      "提供本機與雲端 SDK，能利用自己的 LLM API 金鑰在本機端建立索引、檢索與對話"
+     ],
+     "how_to_use": "在你的內部文件處理或長篇報告分析流程中，可將 PageIndex SDK 作為 LangGraph 的檢索節點（Retriever Node）。設定使用你的本機 Ollama 或 Gemini API 來處理複雜 PDF，直接產出帶有精確出處說明的結構化資料，省去維護向量資料庫和反覆調校 Chunk 大小的麻煩。",
+     "fallback": false
+    },
+    {
+     "ref": "c20",
+     "source": "github_trending",
+     "id": "hindsightai/hindsight",
+     "metrics": {
+      "stars": 72562,
+      "stars_today": 804,
+      "stars_delta": 556
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/hindsightai/hindsight"
+      }
+     ],
+     "title": "Hindsight：專注於長期學習而非單純對話回憶的開源 Agent 記憶系統",
+     "tags": [
+      "Agent 記憶",
+      "長短期記憶",
+      "開源工具"
+     ],
+     "summary": "Hindsight（原 Vectorize）是一個採 MIT 授權的開源 Agent 記憶系統。它不同於一般僅保存歷史對話的機制，主打讓 Agent 具備隨時間自我學習的能力。官方宣稱其在 LongMemEval 基準測試上取得領先表現，且該測試資料已被第三方學術機構獨立重現。系統可透過 Docker 架設，提供 API 與 Web UI，並原生支援超過 25 種 LLM 提供商，包含 Gemini 免費方案與本機 Ollama。",
+     "key_points": [
+      "核心概念圍繞記憶類型、保留／回想／反思（retain/recall/reflect）與決策模型",
+      "官方宣稱在 LongMemEval 基準測試超越傳統 RAG 與知識圖譜方案，成績獲維吉尼亞理工研究團隊獨立重現",
+      "支援 Docker 一鍵部署本機伺服器，相容 Ollama 與 Gemini 等多種模型後端"
+     ],
+     "how_to_use": "在 Windows 環境下透過 Docker 啟動 Hindsight 本機服務，並將 LLM Provider 指定為 Ollama 或 Gemini。在 LangGraph 的狀態流中，你可以把每次多 Agent 協作或審批流程的執行決策透過 API 寫入 Hindsight，讓排程自動化 Agent 能記住過往的例外處理規則，避免重複踩坑。",
+     "fallback": false
+    },
+    {
+     "ref": "c48",
+     "source": "github_search",
+     "id": "om-ai-lab/VLX-Decide",
+     "metrics": {
+      "stars": 230,
+      "forks": 15,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/om-ai-lab/VLX-Decide"
+      }
+     ],
+     "title": "VLX-Decide：單次前向傳播完成結構化決策的多模態 System One 模型",
+     "tags": [
+      "多模態 Agent",
+      "GUI 操作",
+      "決策架構"
+     ],
+     "summary": "傳統多模態模型（VLM）在引導電腦操作或路由決策時，多採用自回歸文字生成，容易因輸出格式解析失敗且難以估算信賴度。VLX-Decide 將任務重新定義為統一的「System One」決策介面，輸入多模態脈絡（文字、JSON、圖片或影片）與候選集合後，僅需單次前向傳播（single forward pass）即可為最多 255 個候選項目輸出經過校準的機率分佈，消除格式解析錯誤並大幅降低決策延遲。目前已開源釋出 2B 與 27B 兩種參數量級模型。",
+     "key_points": [
+      "單次前向傳播直接輸出候選者機率分佈，省去自回歸文字解碼與脆弱的正則解析",
+      "支援最多 255 個選項，選項可直接對應 bounding box、GUI 元件或影片時間戳記",
+      "已開源釋出 VLX-Decide-1.0-2B 與 27B 模型，支援文字、JSON、圖片與影片輸入"
+     ],
+     "how_to_use": "如果你在做電腦操作或爬蟲自動化 Agent，可以將 2B 模型透過本機環境部署，用來作為 LangGraph 點擊畫面元件或流程路由的決策節點。由於它直接輸出候選選項的機率而非冗長文字，能大幅加快自動化腳本判斷畫面按鈕的速度，並直接以最高機率分支決定下一步操作。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c41",
+     "source": "github_search",
+     "id": "O2eg/prompt-and-agent-engineering",
+     "metrics": {
+      "stars": 479,
+      "forks": 3,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/O2eg/prompt-and-agent-engineering"
+      }
+     ],
+     "title": "Prompt 與 Agent 工程實戰手冊",
+     "one_liner": "涵蓋從 Prompt 編寫、評測到以規格引導 Coding Agent 進行程式碼審查的實務指南。",
+     "url": "https://github.com/O2eg/prompt-and-agent-engineering",
+     "fallback": false
+    },
+    {
+     "ref": "c54",
+     "source": "github_search",
+     "id": "priyankavergadia/fde-cookbook",
+     "metrics": {
+      "stars": 139,
+      "forks": 34,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/priyankavergadia/fde-cookbook"
+      }
+     ],
+     "title": "FDE 系統設計 30 天實作指南",
+     "one_liner": "收錄 30 個可直接執行的 AI 系統設計案例，涵蓋架構設計與實務開發技巧。",
+     "url": "https://github.com/priyankavergadia/fde-cookbook",
+     "fallback": false
+    },
+    {
+     "ref": "c5",
+     "source": "hn",
+     "id": "50876782",
+     "metrics": {
+      "points": 241,
+      "comments": 39
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md"
+      },
+      {
+       "label": "HN 討論（241 分）",
+       "url": "https://news.ycombinator.com/item?id=50876782"
+      }
+     ],
+     "title": "開源模型確定性 BitTorrent Infohash 規範",
+     "one_liner": "社群提出針對開放權重模型的統一 Infohash 計算規範，便於分散式檔案驗證與分發。",
+     "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
+     "fallback": false
+    }
+   ]
+  },
+  "github": {
+   "items": [
+    {
+     "ref": "c18",
+     "source": "github_trending",
+     "id": "mksglu/context-mode",
+     "metrics": {
+      "stars": 39055,
+      "stars_today": 1059,
+      "stars_delta": 1144
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/mksglu/context-mode"
+      }
+     ],
+     "title": "Context Mode：將 Coding Agent 工具輸出存入本地 SQLite 以節省 Context",
+     "tags": [
+      "Coding Agent",
+      "Context 優化",
+      "本地工具"
+     ],
+     "summary": "Context Mode 是一個免費且本機運行的外掛程式，專為 Coding Agent 設計。當 Agent 執行讀檔、執行指令或抓取網頁時，它會在本地沙盒中處理，將完整輸出寫入本機 SQLite 資料庫（~/.context-mode），只將 Agent 需要的片段或自訂腳本的執行結果送回 Context Window。官方宣稱在超過 10 KB 的輸出情境下，中位數回傳大小可縮減 99.4%，並支援 Claude Code、Gemini CLI 等多種 Agent。",
+     "key_points": [
+      "工具執行結果存入本地 SQLite，僅過濾必要片段傳入 Context",
+      "全本機運行且零遙測，安裝後可完全離線執行",
+      "官方宣稱在大輸出測試中中位數回傳大小減少 99.4%"
+     ],
+     "how_to_use": "雖然主要是給 Coding Agent 使用，但其「工具輸出先存 SQLite、由腳本過濾後再回傳」的架構，非常適合借用到 LangGraph 的自動化或爬蟲 Node 中：抓取大量網頁或 SQL 大表時，避免將 raw data 整包灌入 Context，而是先落本地快取再依需查詢，大幅省下 Gemini 免費額度的 Token。",
+     "fallback": false
+    },
+    {
+     "ref": "c31",
+     "source": "github_trending",
+     "id": "google-research/timesfm",
+     "metrics": {
+      "stars": 36312,
+      "stars_today": 69,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/google-research/timesfm"
+      }
+     ],
+     "title": "Google TimesFM 3.0：時間序列預測基礎模型，支援多變量與共變量",
+     "tags": [
+      "時間序列",
+      "資料分析",
+      "基礎模型"
+     ],
+     "summary": "Google Research 推出時間序列基礎模型 TimesFM 3.0，採用 Decoder-only 架構。新版本原生支援多變量預測，並納入歷史與未來動態共變量（covariates），無需針對特定任務微調即可進行 Zero-shot 預測。官方指出其在 fev-bench、TIME Benchmark 與 GIFT-Eval 均取得第一名成績。需注意 3.0 權重改採非商業授權，商業使用需透過 BigQuery ML 等雲端服務，而 2.5 以前的程式碼與權重則維持 Apache-2.0。",
+     "key_points": [
+      "原生支援多變量時間序列與歷史/未來共變量預測",
+      "官方基準測試 fev-bench 與 TIME Benchmark 排名第一",
+      "3.0 模型權重改為非商業授權，商用需使用 BigQuery ML"
+     ],
+     "how_to_use": "在 pandas 或 Jupyter 進行日常資料分析時，可直接載入 PyTorch 權重進行業績、流量等時間序列預測。若要在內部自動化流程使用，請留意 3.0 僅限非商業用途，若有商業專案需求建議退回採用 Apache-2.0 授權的 2.5 版本。",
+     "fallback": false
+    },
+    {
+     "ref": "c36",
+     "source": "github_trending",
+     "id": "MervinPraison/PraisonAI",
+     "metrics": {
+      "stars": 10284,
+      "stars_today": 31,
+      "stars_delta": 152
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/MervinPraison/PraisonAI"
+      }
+     ],
+     "title": "PraisonAI：整合本機 Ollama 離線運行的 Python 多 Agent 框架",
+     "tags": [
+      "Agent 框架",
+      "Ollama",
+      "離線運行"
+     ],
+     "summary": "PraisonAI 是一套支援完全離線運行的開源 AI Agent 框架，提供 Agent 團隊協作、工作流、記憶庫與工具整合。使用者可直接透過 pip 安裝輕量核心 praisonaiagents，並原生指定連接本地 Ollama（如 llama3.2），完全不需要 OpenAI API Key 即可在本機 Windows 環境離線調用。此外也延伸支援 Telegram、Slack 等通訊機器人介面以及 MCP 整合。",
+     "key_points": [
+      "支援純本機離線執行，可直接串接 Ollama 免填 API Key",
+      "提供 praisonaiagents 輕量核心，涵蓋團隊、工作流與記憶",
+      "MIT 開源授權，內建 CLI、MCP 與多平台 Bot 擴充套件"
+     ],
+     "how_to_use": "對習慣本機 Ollama 的開發者來說，它是現成可用的多 Agent 實驗工具。你可以參考其包裝 Ollama 的模式，將本機 Llama 模型整合至內部文件簽核或通知流程中；如果主力在 LangGraph，也可以直接拿其工具定義或 MCP 連接方式作為內部工具開發的範本。",
+     "fallback": false
+    },
+    {
+     "ref": "c24",
+     "source": "github_trending",
+     "id": "Shubhamsaboo/awesome-llm-apps",
+     "metrics": {
+      "stars": 147994,
+      "stars_today": 259,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Shubhamsaboo/awesome-llm-apps"
+      }
+     ],
+     "title": "Awesome LLM Apps：收錄百種開源 Agent 範例與 Coding 技能模板",
+     "tags": [
+      "開源範例",
+      "Agent Skills",
+      "RAG"
+     ],
+     "summary": "這是一個開源的 AI Agent、Agent Skills 與 RAG 應用範例庫，採用 Apache-2.0 授權，支援 Gemini、Claude 與開源模型。專案內含各類拿來即用的 Streamlit 應用程式與 Agent Skills，例如檢驗引用數據正確性的 Notary、比對 PR 範圍的 Scope Creep Detector，以及利用 Gemini 進行技能自我優化的工具，並提供標準安裝指令方便快速整合至既有 Coding Agent。",
+     "key_points": [
+      "收錄 100+ 開源 Agent、Agent Skills 與 RAG 範本",
+      "全專案採 Apache-2.0 授權，支援 Gemini 與開源模型",
+      "提供 Notary（數據查驗）等多種已通過 CI 評測的 Agent 技能"
+     ],
+     "how_to_use": "專案支援 Gemini，可直接挑選範本在 Windows 本機用 Streamlit 跑起來。推薦參考其「Notary」設計概念，搬移至 LangGraph 的資料分析或 BI 產出節點中，作為最後一層驗證機制，強制 Agent 在輸出業務報表前產出可驗證的數據來源依據。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c21",
+     "source": "github_trending",
+     "id": "langbot-app/LangBot",
+     "metrics": {
+      "stars": 24414,
+      "stars_today": 798,
+      "stars_delta": 509
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/langbot-app/LangBot"
+      }
+     ],
+     "title": "LangBot 即時通訊 AI Agent 平台",
+     "one_liner": "支援 LINE、Telegram 等通訊軟體串接，可整合 Ollama 與 Gemini 打造內部通知機器人。",
+     "url": "https://github.com/langbot-app/LangBot",
+     "fallback": false
+    },
+    {
+     "ref": "c60",
+     "source": "github_search",
+     "id": "mingzi206-gh/GemBridge",
+     "metrics": {
+      "stars": 584,
+      "forks": 62,
+      "stars_delta": 104
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/mingzi206-gh/GemBridge"
+      }
+     ],
+     "title": "GemBridge 網頁端 AI 本機連接橋樑",
+     "one_liner": "透過 HTTPS 與 MCP 將 Gemini 或 Claude 網頁版串回本地程式庫，雙依賴即可啟動。",
+     "url": "https://github.com/mingzi206-gh/GemBridge",
+     "fallback": false
+    },
+    {
+     "ref": "c64",
+     "source": "github_search",
+     "id": "QwinkleTee/fastsh",
+     "metrics": {
+      "stars": 2125,
+      "forks": 138,
+      "stars_delta": 75
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/QwinkleTee/fastsh"
+      }
+     ],
+     "title": "fastsh Windows 原生指令與網頁萃取工具",
+     "one_liner": "以 Rust 編寫的 Windows 獨立執行檔，整合命令執行器、網頁內容精簡與 MCP 伺服器。",
+     "url": "https://github.com/QwinkleTee/fastsh",
+     "fallback": false
+    },
+    {
+     "ref": "c19",
+     "source": "github_trending",
+     "id": "cloudflare/security-audit-skill",
+     "metrics": {
+      "stars": 87031,
+      "stars_today": 820,
+      "stars_delta": 730
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/cloudflare/security-audit-skill"
+      }
+     ],
+     "title": "Cloudflare Security Audit Skill",
+     "one_liner": "專為 Coding Agent 設計的多階段安全稽核外掛，可自動產生具驗證性的機器判讀報告。",
+     "url": "https://github.com/cloudflare/security-audit-skill",
+     "fallback": false
+    },
+    {
+     "ref": "c42",
+     "source": "github_search",
+     "id": "51bodila/all-uncensored-ai",
+     "metrics": {
+      "stars": 6247,
+      "forks": 634,
+      "stars_delta": 455
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/51bodila/all-uncensored-ai"
+      }
+     ],
+     "title": "All-Uncensored-AI 本機模型配置工具",
+     "one_liner": "單一指令偵測硬體配備，自動為本機 Ollama 下載並微調最佳的無過濾開源模型。",
+     "url": "https://github.com/51bodila/all-uncensored-ai",
+     "fallback": false
+    }
+   ]
+  }
+ },
+ "try_one": {
+  "ref": "c31",
+  "source": "github_trending",
+  "id": "google-research/timesfm",
+  "metrics": {
+   "stars": 36312,
+   "stars_today": 69,
+   "stars_delta": null
+  },
+  "sources": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/google-research/timesfm"
+   }
+  ],
+  "title": "用 TimesFM 3.0 替資料分析 Agent 加上時間序列預測能力",
+  "why": "Google 開源的時間序列基礎模型，官方宣稱在多項基準評測奪冠，可當作 LangGraph 資料分析流程中的免微調預測工具節點。",
+  "steps": [
+   "在終端機執行 pip install timesfm[torch] 安裝支援 PyTorch 的套件。",
+   "撰寫 Python 程式，以 ModelConfig 指定 checkpoint_path=\"google/timesfm-3.0-pytorch\" 與 device=\"cuda\" 初始化 TimesFM3Evaluator，並傳入 NumPy 序列呼叫 forecaster.predict_batch([ts1, ts2], horizon=12, return_quantiles=True, use_symmetric_averaging=False)。",
+   "執行該程式，印出預測結果形狀。"
+  ],
+  "success_check": "終端機成功印出 Series 1 forecast shape: (12,) 與 Series 1 quantiles shape: (12, 9)，表示權重載入與推論皆正常完成。",
+  "fallback": false
+ },
+ "warnings": [
+  "try_one: 模型判斷 c25（VectifyAI/PageIndex）不符合規則，跳過：資料中的範例與設定僅列出 OpenAI、Claude 或 PageIndex Cloud，讀者並無 OpenAI 或 Anthropic 付費 key，且資料未提供使用本機 Ollama 或 Gemini 的具體設定方式。"
+ ]
+}
