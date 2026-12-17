@@ -1,0 +1,611 @@
+{
+ "date": "2026-12-17",
+ "generated_at": "2026-12-17T00:45:58Z",
+ "models_used": [
+  "gemini-3.5-flash",
+  "gemini-3.8-flash"
+ ],
+ "llm_calls": 10,
+ "tldr": [
+  "Google DeepMind 發布 Gemini Live 1 全雙工語音模型與首款網路安全模型 Gemini Titanium。",
+  "DeepSeek 開源 DeepSeek-V4.1-Flash 輕量視覺語言模型，Coding Agent 指標顯著提升。",
+  "LangChain 推出專為百萬級 Agent 軌跡設計的低成本評估模型 raven-1。"
+ ],
+ "sections": {
+  "news": {
+   "items": [
+    {
+     "ref": "c120",
+     "source": "rss",
+     "id": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "Google DeepMind",
+       "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
+      }
+     ],
+     "title": "Google 推出即時多模態對話模型 Gemini Live 1 與全雙工 Duplex 1",
+     "tags": [
+      "多模態",
+      "語音互動",
+      "Gemini API"
+     ],
+     "summary": "Google 發布即時影音對話模型 Gemini Live 1 與 Gemini Live Duplex 1。Gemini Live Duplex 1 具備全雙工能力，官方宣稱能在鏡頭開啟下同時看、聽、說，支援中斷與即時插話；Gemini Live 1 則主打生產級規模化，支援 70 種以上語言、2000 多種聲音，並改善了思考中與多步驟工具呼叫時的語音表達。兩款模型即日起可在 Google AI Studio 體驗，並開放透過 Live Interactions API 進行串接。",
+     "key_points": [
+      "Gemini Live Duplex 1 為全雙工模型，可同時處理視覺輸入、聽取語音與回話，無須等待輪流交替。",
+      "Gemini Live 1 支援 70 種以上語言與 2000 多種聲音，強化多步驟工具呼叫的銜接流暢度。",
+      "開發者即日起可在 Google AI Studio 測試，或透過 Live Interactions API 整合至應用。"
+     ],
+     "how_to_use": "你可以直接在 Google AI Studio 用手邊的 Gemini 免費方案測試 Live Interactions API。雖然你目前的工作以資料分析與排程自動化為主，即時語音對話的直接關聯較小，但若未來需要替本機自動化流程加入語音操作或邊看螢幕邊提問的助理功能，這是一個不需依賴付費 API 的多模態即時互動選擇。",
+     "fallback": false
+    },
+    {
+     "ref": "c4",
+     "source": "hn",
+     "id": "50921547",
+     "metrics": {
+      "points": 629,
+      "comments": 300
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+      },
+      {
+       "label": "HN 討論（629 分）",
+       "url": "https://news.ycombinator.com/item?id=50921547"
+      }
+     ],
+     "title": "Google 發布資安防禦專用模型 Gemini Titanium，主打弱點挖掘與自動修補",
+     "tags": [
+      "資安防禦",
+      "程式碼修補",
+      "Gemini"
+     ],
+     "summary": "Google 發表前沿資安防禦模型 Gemini Titanium，提供給 Fairwind Beacon 計畫的核准合作夥伴使用。官方宣稱 Chrome 資安團隊搭配自動化工具 CodeMender 在 Chromium 的 C++ 程式庫測試，Titanium 抓出的驗證漏洞量是同級競品的 5 倍，且發現了 140 個過去未知的漏洞，修補程式品質在 97% 以上的測試案例中優於其他模型。此外，資安公司 Wiz 亦評測其在 15 分鐘內完成了代理白名單繞過的滲透路徑比對。",
+     "key_points": [
+      "專為網路安全防禦打造，需透過嚴格審核的 Fairwind Beacon 計畫取得存取權。",
+      "官方宣稱在 Chromium 程式庫中發現 140 個過去未知的漏洞，修補品質表現優良。",
+      "Wiz 測試顯示其具備自動串接多步驟弱點路徑進行端到端滲透測試的能力。"
+     ],
+     "how_to_use": "這款模型目前僅開放給核准的企業夥伴，跟你的日常工作關係不大，個人開發者暫時無法在 Google AI Studio 或透過一般 API 呼叫。但從中值得關注的是官方如何將專用模型結合 CodeMender 這類 Agent 工具進行大專案的深度程式碼審查與根因分析，其架構思路可供你未來設計本機程式碼分析 Agent 時參考。",
+     "fallback": false
+    },
+    {
+     "ref": "c144",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/langsmith-managed-agents",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/langsmith-managed-agents"
+      }
+     ],
+     "title": "LangChain 推出 LangSmith Managed Agents，簡化常駐長任務 Agent 的部署",
+     "tags": [
+      "LangGraph",
+      "LangSmith",
+      "長任務 Agent",
+      "工作流程自動化"
+     ],
+     "summary": "LangChain 發表 LangSmith Managed Agents，主打降低建置與部署「常駐型 Agent（Persistent Agents）」的門檻。該服務整合了針對長任務設計的 Deep Agents 套件與 LangSmith 基礎設施，支援以 Python 或 TypeScript 開發，並能對接 Slack、Gmail 等工作管道，模型相容各大供應商。系統具備確定性防護機制與自我改進機制，並支援雲端、私有雲或自架。官方表示即日起至 12 月 31 日前，新訂閱用戶可免費試用 LangSmith Plus。",
+     "key_points": [
+      "鎖定目標導向、長期常駐、能自我學習且可跨通訊管道協同作業的背景 Agent。",
+      "支援 Python 與 TypeScript，可透過確定性護欄控制敏感操作，相容各家 LLM。",
+      "支援 LangSmith Cloud、私有雲與自架部署，年底前新用戶提供免費試用額度。"
+     ],
+     "how_to_use": "這個服務與你的 LangGraph 技術棧高度契合。如果你平常寫的簽核、爬蟲或資料更新 Agent 常常需要長時間掛在背景執行、等待人工審批或跨系統通知，過去自建運行環境非常耗時；現在可以用 Python 撰寫邏輯，搭配你現有的 Gemini 或本機 Ollama 當模型後端，趁著年底前的免費試用測試常駐流程的維護效果。",
+     "fallback": false
+    },
+    {
+     "ref": "c130",
+     "source": "rss",
+     "id": "https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview"
+      }
+     ],
+     "title": "OpenAI 規劃 2027 年 Agent 發展方向：以簡化介面與生活無縫整合為核心",
+     "tags": [
+      "OpenAI",
+      "產業動態",
+      "Agent 趨勢"
+     ],
+     "summary": "The Verge 專訪 OpenAI 核心產品主管 Thibault Sottiaux，指出 OpenAI 將 2027 年 AI Agent 的發展策略定調為「精簡化（Simplicity）」。OpenAI 計劃將零散功能持續整合進單一介面，降低終端用戶的操作摩擦，讓 Agent 真正落實在處理電子郵件、預訂行程、訂餐與購物等日常任務。報導指出，這也呼應了 OpenAI 在 2026 年淡化非核心實驗項目、將精力重新聚焦在企業端與 Coding 等主要營收來源的策略轉變。",
+     "key_points": [
+      "OpenAI 將簡化視為 2027 年推廣 Agent 的核心策略，目標是讓用戶無痛整合日常工具。",
+      "嘗試將多種獨立功能整併進單一 ChatGPT 介面，減少零碎產品與複雜設定。",
+      "研發重心轉向企業應用與程式編寫（Coding）等能直接帶來商業價值的落地領域。"
+     ],
+     "how_to_use": "這篇偏向產業動態，但對你在規劃內部自動化流程時有參考價值。在設計 LangGraph 狀態機或串接 SQL、報表工具時，不必過度設計龐大複雜的多 Agent 巢狀架構，盡量將介面與觸發方式做得簡單直接，例如單一指令完成報表匯出並通知，更能確保自動化流程的穩定性與實用性。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c1",
+     "source": "hn",
+     "id": "50913048",
+     "metrics": {
+      "points": 1166,
+      "comments": 393
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://openintelligence.foundation/protect-open-models/"
+      },
+      {
+       "label": "HN 討論（1166 分）",
+       "url": "https://news.ycombinator.com/item?id=50913048"
+      }
+     ],
+     "title": "多方發起倡議呼籲美國國會立法保護開源與開放權重 AI",
+     "one_liner": "社群發起連署要求立法保障開源與開放權重模型發展，引發開發者廣泛討論。",
+     "url": "https://openintelligence.foundation/protect-open-models/",
+     "fallback": false
+    },
+    {
+     "ref": "c10",
+     "source": "hn",
+     "id": "50921788",
+     "metrics": {
+      "points": 413,
+      "comments": 314
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://www.allstate.com/serviceupdate"
+      },
+      {
+       "label": "HN 討論（413 分）",
+       "url": "https://news.ycombinator.com/item?id=50921788"
+      }
+     ],
+     "title": "美國保險巨頭 Allstate 表示持續面臨自動化 AI 工具發起的網路攻擊",
+     "one_liner": "金融保險業指出已遭受大量 AI 工具自動化攻擊，突顯防禦自動化的迫切性。",
+     "url": "https://www.allstate.com/serviceupdate",
+     "fallback": false
+    }
+   ]
+  },
+  "models": {
+   "items": [
+    {
+     "ref": "c77",
+     "source": "hf_models",
+     "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+     "metrics": {
+      "likes": 3267,
+      "downloads": 44508,
+      "trending_score": 2760,
+      "likes_delta": 421
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      }
+     ],
+     "title": "DeepSeek-V4.1-Flash-1214：強化平行工具呼叫與終端操作表現",
+     "tags": [
+      "DeepSeek",
+      "Coding Agent",
+      "工具呼叫",
+      "開源模型"
+     ],
+     "summary": "DeepSeek 發布開源模型 DeepSeek-V4.1-Flash-1214，採 MIT 授權的多模態架構。官方評測顯示其在 Terminal-Bench 4.1 達到 61.1 分、OSWorld V2.1 離線測試達 83.3 分，並在 SWE-sweep 獲得 13.1 分。相較於前代 1017 版本，新版特別導入平行工具呼叫（parallel tool calling），能大幅減少多輪工具調用的等待時間與往返次數，改善長程任務的端到端耗時。官方同時提供了 Python 參考實作 encoding.py 與 Rust 工具庫 deepseek-recipe，便於開發者解析思考模式與工具調用格式。",
+     "key_points": [
+      "OSWorld 離線子集得分達 83.3，Terminal-Bench 達 61.1，在電腦與終端操作表現顯著提升。",
+      "支援平行工具呼叫，官方宣稱能在維持輸出品質的同時顯著降低端到端執行延遲。",
+      "釋出包含 encoding.py 的 Python 參考實作與 deepseek-recipe 工具庫，便於實作訊息編解碼。"
+     ],
+     "how_to_use": "若你在 LangGraph 中設計了需要連續執行多個 Python 腳本或 SQL 查詢的自動化節點，這類平行工具呼叫機制能大幅縮減流程等待時間。你可以參考官方開源的 encoding.py，將其思考模式與多工具解析邏輯移植到自定義的 LangGraph 狀態解析環節；若日後 Ollama 釋出 GGUF 量化版本，也可嘗試部署為本機電腦操作或爬蟲 Agent 的底層模型。",
+     "fallback": false
+    },
+    {
+     "ref": "c79",
+     "source": "hf_models",
+     "id": "Qwen/Qwen4-35B-A3B",
+     "metrics": {
+      "likes": 10170,
+      "downloads": 355962,
+      "trending_score": 1589,
+      "likes_delta": 239
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      }
+     ],
+     "title": "Qwen4-35B-A3B：混合注意力架構，支援百萬 Token 長程 Agent",
+     "tags": [
+      "Qwen",
+      "長文本",
+      "開源模型",
+      "Agent 架構"
+     ],
+     "summary": "Qwen 開源釋出 Qwen4-35B-A3B 權重（採 Apache-2.0 授權），相容 Hugging Face Transformers、vLLM 與 SGLang 等推理框架。該模型採用線性注意力與稀疏注意力的混合架構，具備原生 1,000,000 token 的超長上下文能力，並藉由更新 Multi-Token Prediction (MTP) 模組進一步提升生成速度。官方宣稱此架構強化了真實工作流程中的長程任務（long-horizon agentic）能力，並改善了 token 使用效率，讓模型在每輪互動中能以更簡潔的思考完成任務。",
+     "key_points": [
+      "採用線性與稀疏混合注意力機制，原生支援高達 100 萬 Token 的上下文長度。",
+      "更新 Multi-Token Prediction (MTP) 模組，在不影響輸出品質下提升推理速度。",
+      "相容 Transformers、vLLM 與 SGLang，官方宣稱特別針對長程 Agent 任務最佳化。"
+     ],
+     "how_to_use": "1M 的超長上下文非常適合大型資料分析場景，例如一次性塞入數十個資料表 Schema 或是數百頁的企業內部規範文件供 LangGraph 節點檢索。由於模型體積為 35B，在 Windows 單機運行需等待 Ollama 社群提供 4-bit 量化版本；現階段可先關注其長文本上下文對複雜 SQL 查詢生成與多步驟內部簽核流程的穩定度。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c91",
+     "source": "hf_models",
+     "id": "Nanbeige/Nanbeige4.3-3B",
+     "metrics": {
+      "likes": 1655,
+      "downloads": 16770,
+      "trending_score": 374,
+      "likes_delta": 70
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+      }
+     ],
+     "title": "Nanbeige4.3-3B 輕量級開源模型釋出",
+     "one_liner": "Nanbeige 推出 3B 級別小參數量模型，適合邊緣裝置或本機資源受限環境嘗試。",
+     "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+     "fallback": false
+    },
+    {
+     "ref": "c94",
+     "source": "hf_models",
+     "id": "Amazon-FMR/Ergo",
+     "metrics": {
+      "likes": 3316,
+      "downloads": 63730,
+      "trending_score": 168,
+      "likes_delta": 68
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Amazon-FMR/Ergo"
+      }
+     ],
+     "title": "Amazon-FMR 釋出 Ergo 模型",
+     "one_liner": "Amazon-FMR 團隊開源發布 Ergo 模型權重，進一步擴充 Hugging Face 開源模型庫。",
+     "url": "https://huggingface.co/Amazon-FMR/Ergo",
+     "fallback": false
+    }
+   ]
+  },
+  "arch": {
+   "items": [
+    {
+     "ref": "c123",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories"
+      }
+     ],
+     "title": "LangChain 推出 raven-1：專為 Agent 軌跡評測設計的輕量模型",
+     "tags": [
+      "Agent 評測",
+      "LangGraph",
+      "LangChain"
+     ],
+     "summary": "LangChain Labs 推出專門評測 Agent 執行軌跡（trajectory）的專用模型 raven-1。官方宣稱其準確度可達 Opus 5.5 的 90%，但成本低了 450 倍，計價為每次請求 0.00075 美元加上每百萬輸入 token 0.0025 美元。長文本軌跡常因成本過高或一般模型上下文截斷而難以全量檢查，raven-1 支援分析數百萬 token，並能輸出證據區間（evidence spans），直接標出推論依據的對話訊息或工具調用記錄。目前該模型在 LangSmith Online Evaluators 與 OpenRouter 提供免費試用。",
+     "key_points": [
+      "官方宣稱具備接近旗艦模型的評測準確率，且大幅降低 token 成本",
+      "支援返回可解釋的證據區間，直接指出引發問題的 tool calls",
+      "可檢測 Agent 是否陷入迴圈、使用者是否感到挫折，以及工具出錯後的恢復狀況"
+     ],
+     "how_to_use": "這跟你使用的 LangGraph 生態系高度整合。當你在 LangGraph 建立資料爬蟲或內部簽核 Agent 時，可以在除錯或離線評測節點中呼叫 raven-1，自動檢驗圖（graph）在多輪循環中是否卡死、工具回傳例外時 Agent 有沒有順利重試，不必手動翻看大量日誌。",
+     "fallback": false
+    },
+    {
+     "ref": "c98",
+     "source": "hf_papers",
+     "id": "2612.22951",
+     "metrics": {
+      "upvotes": 64,
+      "github_stars": 69
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.22951"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.22951"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/TencentARC/JiT-World"
+      }
+     ],
+     "title": "JiT-World：結合 Coding Agent 與影片模型的即時動態世界架構",
+     "tags": [
+      "Coding Agent",
+      "世界模型",
+      "論文速遞"
+     ],
+     "summary": "JiT-World 提出一種隨使用者探索即時擴展的世界模型架構，解決影片模型缺乏實體狀態、以及 Coding Agent 無法即時算圖的雙重瓶頸。該系統讓 Coding Agent 依照使用者視角即時建立 3D 邊界框與 NPC 程式，世界引擎執行後將其投影至 2D 空間，串流影片模型再根據 2D 框與視角檢索歷史片段來渲染畫面。實驗顯示此架構能在無需昂貴 3D 標註的情況下，維持長期的環境互動與物體狀態一致性。",
+     "key_points": [
+      "以 2D 框作為 Coding Agent 與影片生成模型之間的輕量中介介面",
+      "Coding Agent 負責空間狀態邏輯與 NPC 行為程式，影片模型專注於視覺渲染",
+      "支援視線外的動態演變與即時產生地圖區域"
+     ],
+     "how_to_use": "這篇論文跟日常資料分析與內部自動化流程關係不大。但它展示了多 Agent 協作的新模式：將「狀態邏輯生成（由 Agent 寫程式）」與「視覺表現（由 Diffusion / 影片模型）」明確拆分，若未來你想做電腦操作 Agent 的畫面模擬與合成測試資料生成，這套介面解法很具參考價值。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c101",
+     "source": "hf_papers",
+     "id": "2612.24800",
+     "metrics": {
+      "upvotes": 35,
+      "github_stars": 37
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.24800"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.24800"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/InternLM/Sage-Evolve"
+      }
+     ],
+     "title": "Sage Evolve 自我演化框架",
+     "one_liner": "採用雙迴圈架構與動態能力觀察，解決靜態評測基準容易過擬合與飽和的開源框架。",
+     "url": "https://huggingface.co/papers/2612.24800",
+     "fallback": false
+    },
+    {
+     "ref": "c107",
+     "source": "hf_papers",
+     "id": "2612.20844",
+     "metrics": {
+      "upvotes": 11,
+      "github_stars": 4
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.20844"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.20844"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/pgg3/delta-softmax"
+      }
+     ],
+     "title": "Delta-Softmax 注意力機制",
+     "one_liner": "引入門檻餘弦核實作鍵值選擇性抹除，在保留關鍵事實的同時清空無效狀態，降低記憶體開銷。",
+     "url": "https://huggingface.co/papers/2612.20844",
+     "fallback": false
+    }
+   ]
+  },
+  "github": {
+   "items": [
+    {
+     "ref": "c37",
+     "source": "github_trending",
+     "id": "jamwithai/production-agentic-rag-course",
+     "metrics": {
+      "stars": 10892,
+      "stars_today": 173,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/jamwithai/production-agentic-rag-course"
+      }
+     ],
+     "title": "production-agentic-rag-course：以 LangGraph 打造生產級 Agentic RAG 實戰專案",
+     "tags": [
+      "LangGraph",
+      "RAG",
+      "Agentic RAG",
+      "知識庫"
+     ],
+     "summary": "這是一個專注於生產級 RAG 系統建置的開源課程專案，強調企業實務上應先打好關鍵字搜尋基礎，再結合向量檢索。系統架構逐步涵蓋 Docker、FastAPI、PostgreSQL、OpenSearch、Airflow 與 Redis 快取。其中第七週核心展示如何運用 LangGraph 建立具備決策節點、文件評分（Document Grading）、查詢改寫（Query Rewriting）與防護欄的 Agentic RAG 工作流，並串接 Telegram Bot 與本機 LLM，提供完整的推理解釋與追蹤能力。",
+     "key_points": [
+      "從 BM25 關鍵字檢索到混合檢索，遵循先搜尋後 AI 的工程實務。",
+      "第七週完整實作 LangGraph 工作流，具備自適應檢索與文件相關性評估節點。",
+      "支援本機 LLM 串流回應與 Langfuse 追蹤監控，利於內部除錯。"
+     ],
+     "how_to_use": "你可以直接參考其第七週的 LangGraph 狀態圖架構，將 Document Grading 與 Query Rewriting 節點搬移到你的知識庫專案中；搭配你現有的本機 Ollama 跑小型評估模型，讓檢索流程在查詢失敗時能自動改寫問題重新檢索，大幅改善內部文件問答的準確度。",
+     "fallback": false
+    },
+    {
+     "ref": "c38",
+     "source": "github_trending",
+     "id": "beenuar/AiSOC",
+     "metrics": {
+      "stars": 9040,
+      "stars_today": 54,
+      "stars_delta": 35
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/beenuar/AiSOC"
+      }
+     ],
+     "title": "AiSOC：可自架的開源 AI 資安維運中心與可稽核 Agent 架構",
+     "tags": [
+      "資安營運",
+      "自動化流程",
+      "Agent架構",
+      "稽核機制"
+     ],
+     "summary": "AiSOC 是一套開源且可完全自架的 AI 資安營運中心（SOC）。系統能接收安全遙測資料，執行內建的 3,368 條規則進行威脅關聯，並交由 AI Agent 展開調查。所有 Agent 的 Prompt 與工具呼叫皆完整留存記錄供稽核，並在執行處置前由人工審核確認。專案支援 Windows 部署，也提供免 Docker 的輕量沙盒指令，能在 30 秒內走完單一告警的離線分析流程。",
+     "key_points": [
+      "內建本地小模型進行自動化分流與威脅研判，並附帶信心度與推導理由。",
+      "強調完整可稽核性，記錄每次工具調用與 Prompt，支援 Human-in-the-loop 人工確認。",
+      "支援 Windows 環境，並提供 pip 安裝的 aisoc-sandbox 可直接離線體驗完整流程。"
+     ],
+     "how_to_use": "雖然這套系統專注於資安領域，跟一般的資料分析關係不大，但其「工具呼叫完整記錄」與「動作前人工審核」的機制，非常適合作為你在 LangGraph 開發內部簽核或高風險自動化流程時的架構參考。你也可以在 Windows 終端機執行 pip install aisoc-sandbox 體驗其 Agent 推理流程。",
+     "fallback": false
+    },
+    {
+     "ref": "c76",
+     "source": "github_search",
+     "id": "O2eg/prompt-and-agent-engineering",
+     "metrics": {
+      "stars": 866,
+      "forks": 8,
+      "stars_delta": 95
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/O2eg/prompt-and-agent-engineering"
+      }
+     ],
+     "title": "prompt-and-agent-engineering：程式碼開發 Agent 的技能庫與工程規範指南",
+     "tags": [
+      "Coding Agent",
+      "提示詞工程",
+      "測試評測",
+      "開發規範"
+     ],
+     "summary": "該專案彙整了一套給程式碼開發 Agent（如 Codex CLI、Claude Code 等）使用的技能庫與工程指南，探討團隊如何藉由 Agent 加速功能交付並減少返工。專案收錄 16 項具體技能，包含專案上手引導（project-onboarding）、測試審計（test-audit）與穩定度審查等，並探討專案規範檔（AGENTS.md）的邊界劃分、任務分段以及不同 Agent 間的上下文交接標準。",
+     "key_points": [
+      "提供 16 種模組化技能，可直接以 Markdown 或資料夾形式導入 Coding CLI 工具。",
+      "設計 test-audit 等審查邏輯，防止 Agent 寫出看似通過卻漏測邊界條件的無效測試。",
+      "定義單頁任務劃分標準與交接通訊協定，讓後續 Agent 能在無需全量歷史下接續任務。"
+     ],
+     "how_to_use": "在開發 Python 爬蟲或資料清洗腳本時，你可以借鑑其 test-audit 與 AGENTS.md 的結構，為你的編程輔助工具建立專案約束檔；明確規定 Agent 在產出 pandas 轉換邏輯時必須通過的獨立邊界測試，避免模型寫出看似合理但包含隱性瑕疵的資料處理程式碼。",
+     "fallback": false
+    },
+    {
+     "ref": "c72",
+     "source": "github_search",
+     "id": "EschatiaLabs/localdive",
+     "metrics": {
+      "stars": 315,
+      "forks": 48,
+      "stars_delta": 128
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/EschatiaLabs/localdive"
+      }
+     ],
+     "title": "localdive：純本機運行的開源語音電腦操作 Agent",
+     "tags": [
+      "電腦操作Agent",
+      "本機LLM",
+      "Ollama",
+      "Windows工具"
+     ],
+     "summary": "官方宣稱為 OpenAI Skydive 的純本機、開源替代品。localdive 讓使用者能透過語音與電腦對話，在自己的設備上調用本機模型聆聽、回答並執行各項電腦操作任務。專案原生支援 Windows、macOS 與 Linux，核心依賴 Ollama（需 0.12.11 或更新版本）執行預設模型，並可常駐於系統背景運作。",
+     "key_points": [
+      "全本機運作，語音辨識與操作決策不依賴雲端付費 API。",
+      "預設整合 Ollama，利用決策模型的首個 Token 機率進行操作控制。",
+      "Windows 環境可透過 Scoop 或 Node.js（npx/npm）快速安裝並常駐系統列。"
+     ],
+     "how_to_use": "符合你現有的 Windows 與本機 Ollama 環境。在啟動本地 Ollama 服務後，只需透過 PowerShell 執行安裝指令並跑 localdive setup 批准模型，即可測試語音控制電腦執行日常自動化操作，適合評估本機模型在電腦操作（Computer-Use）上的執行精準度。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c26",
+     "source": "github_trending",
+     "id": "BitterSecurity/Decepticon",
+     "metrics": {
+      "stars": 17938,
+      "stars_today": 2614,
+      "stars_delta": 1891
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/BitterSecurity/Decepticon"
+      }
+     ],
+     "title": "Decepticon 自動化紅隊滲透 Agent",
+     "one_liner": "專為紅隊設計的自主資安滲透測試 Agent，能自動化執行威脅探索與攻擊評估。",
+     "url": "https://github.com/BitterSecurity/Decepticon",
+     "fallback": false
+    },
+    {
+     "ref": "c35",
+     "source": "github_trending",
+     "id": "wshobson/agents",
+     "metrics": {
+      "stars": 43846,
+      "stars_today": 221,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/wshobson/agents"
+      }
+     ],
+     "title": "wshobson/agents 跨平台 Agent 技能標準庫",
+     "one_liner": "以 Markdown 統一定義並自動轉譯生成適用於 Claude Code、Cursor 等多工具的技能與外掛庫。",
+     "url": "https://github.com/wshobson/agents",
+     "fallback": false
+    },
+    {
+     "ref": "c68",
+     "source": "github_search",
+     "id": "51bodila/all-uncensored-ai",
+     "metrics": {
+      "stars": 7165,
+      "forks": 742,
+      "stars_delta": 158
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/51bodila/all-uncensored-ai"
+      }
+     ],
+     "title": "all-uncensored-ai 本機未審查模型配置器",
+     "one_liner": "透過單一指令自動評估設備規格，並在 Ollama 中下載與調優合適的開源無審查模型。",
+     "url": "https://github.com/51bodila/all-uncensored-ai",
+     "fallback": false
+    }
+   ]
+  }
+ },
+ "try_one": null,
+ "warnings": [
+  "try_one: 模型判斷 c68（51bodila/all-uncensored-ai）不符合規則，跳過：此專案為本機模型選型與 Ollama 安裝配置工具，初次執行需下載數 GB 的模型權重，難在 15～30 分鐘內完成驗證，且與資料分析或自動化工作關聯較低。",
+  "try_one: 模型判斷 c37（jamwithai/production-agentic-rag-course）不符合規則，跳過：此專案為多週架構課程，需依賴 Docker Compose 同時啟動 OpenSearch、Airflow、PostgreSQL 等多個重量級服務，硬碟需求達 20GB 以上且建置耗時，無法在 15～30 分鐘內快速安裝驗證。",
+  "try_one: 模型判斷 c76（O2eg/prompt-and-agent-engineering）不符合規則，跳過：此專案為 Prompt 與 Agent 開發教學教材，內附技能檔主要針對 Claude Code 或 Codex CLI 等工具設計，缺乏可直接 pip install 整合至 LangGraph 的 Python 庫，且讀者無相關付費 CLI 權限。"
+ ]
+}
