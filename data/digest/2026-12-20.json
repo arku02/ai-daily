@@ -1,0 +1,786 @@
+{
+ "date": "2026-12-20",
+ "generated_at": "2026-12-20T00:45:54Z",
+ "models_used": [
+  "gemini-3.8-flash",
+  "gemini-3.7-flash",
+  "gemini-3.5-flash"
+ ],
+ "llm_calls": 9,
+ "tldr": [
+  "LangChain 推出專門評測 Agent 軌跡的輕量模型 raven-1，並公開持續型與非同步子 Agent 架構。",
+  "專為自動化與爬蟲設計的 CloakBrowser 走紅，開源防反爬能力可無縫整合至現有 Python 流程。",
+  "OpenAI 將 Skydive 電腦操作功能正式推向 Windows 平台，社群亦同步釋出支援 Ollama 的開源方案。"
+ ],
+ "sections": {
+  "news": {
+   "items": [
+    {
+     "ref": "c107",
+     "source": "rss",
+     "id": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
+      }
+     ],
+     "title": "OpenAI Skydive 電腦語音控制功能正式登陸 Windows",
+     "tags": [
+      "電腦操作 Agent",
+      "Windows",
+      "OpenAI"
+     ],
+     "summary": "OpenAI 宣布將先前面向 macOS 推出的 Skydive 電腦語音控制模式擴展至 Windows 桌面版 ChatGPT 應用程式。Skydive 主打快速的電腦操作體驗，使用者能直接透過語音指令操作電腦各項任務。該功能原本僅提供給每月 100 美元起的 Pro 方案與商業進階用戶，但 OpenAI 目前祭出限時體驗方案：在 2027 年 1 月 2 日前，ChatGPT Plus（每月 20 美元）與商業標準版訂閱戶每週可免費體驗 1 小時。啟用此功能需授予錄製音訊與螢幕畫面的權限，官方宣稱不會儲存使用者的螢幕截圖或錄音內容。",
+     "key_points": [
+      "Skydive 語音控制電腦功能正式在 ChatGPT Windows 桌面版上線。",
+      "開放 Plus 與 Business Standard 用戶於 2027 年 1 月 2 日前每週免費試用 1 小時。",
+      "運作需授權螢幕與麥克風存取權限，官方宣稱不會保存這些畫面或音訊資料。"
+     ],
+     "how_to_use": "由於你主要在 Windows 環境開發且目前使用免費 API，若剛好有個人 Plus 帳號，可在 1 月 2 日前每週撥出 1 小時測試其電腦操作能力，觀察商業級 Computer Use 的互動延遲與語音指令反應。不過如果沒有付費訂閱，這項功能目前無法直接取用，且無法串接進本機 Python 或 LangGraph 流程中，建議作為觀察電腦操作 Agent 演進的參考即可。",
+     "fallback": false
+    },
+    {
+     "ref": "c3",
+     "source": "hn",
+     "id": "50953587",
+     "metrics": {
+      "points": 810,
+      "comments": 659
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+      },
+      {
+       "label": "HN 討論（810 分）",
+       "url": "https://news.ycombinator.com/item?id=50953587"
+      }
+     ],
+     "title": "Google 發表 Gemini Helium：主打高用量與子 Agent 的高速輕量模型",
+     "tags": [
+      "Gemini",
+      "模型發布",
+      "LangGraph"
+     ],
+     "summary": "Google 推出針對速度、成本與高吞吐量任務設計的新模型 Gemini Helium，現已於 Gemini API、Google AI Studio 等管道開放使用。官方宣稱，Helium 在預設思考模式下能達到與前代 Hydrogen 頂級表現相當的水準，但輸出 Token 量減少超過 40%，且在即時 Coding 測試中預估可節省 20% 至 30% 成本、最高速度提升 2 倍。在 Zapier 的 AutomationBench v1.5 多步驟工作流程測試中，Helium 取得 52.0% 的分數；在 Artificial Analysis Intelligence Index v5.1 的 xhigh 思考模式下得分為 55，特別強調適合並行子 Agent（parallel subagents）與複雜日常自動化流程。",
+     "key_points": [
+      "新模型主打高用量工作負載與並行子 Agent，輸出 Token 較 Hydrogen 減少逾 40%。",
+      "官方實測中，程式碼即時生成成本降低 20%~30%，修改回退次數減少 40%。",
+      "在 Zapier AutomationBench v1.5 拿到 52.0%，已可在 Google AI Studio 與 Gemini API 中取用。"
+     ],
+     "how_to_use": "這對依賴 Gemini 免費方案與 LangGraph 的你非常實用。你可以直接在 Google AI Studio 申請或切換至 Helium 模型，將其置入 LangGraph 專案中負責大量迴圈的節點（如爬蟲資料抽取、內部簽核流程分類或多 Agent 平行處理）。其低延遲與輸出 Token 大幅縮減的特性，能有效緩解免費 API 的速率限制（RPM/TPM）並加快端到端執行速度。",
+     "fallback": false
+    },
+    {
+     "ref": "c1",
+     "source": "hn",
+     "id": "50966598",
+     "metrics": {
+      "points": 1639,
+      "comments": 403
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://github.com/the-shop/mitnc"
+      },
+      {
+       "label": "HN 討論（1639 分）",
+       "url": "https://news.ycombinator.com/item?id=50966598"
+      }
+     ],
+     "title": "開源社群發起 MITNC-1.0 授權條款：全面排除 Anthropic 商業與研發使用",
+     "tags": [
+      "開源授權",
+      "社群動態",
+      "Anthropic"
+     ],
+     "summary": "開源社群針對 Anthropic 日前宣布將在下一代 Opus 模型限制一般大眾進行 LLM 預訓練研究、卻保留內部研發不受限的政策，發起了一項名為「MIT + NO CLAUDE License（MITNC-1.0）」的新授權條款。該條款在維持寬鬆 MIT 條款精神的同時，明文禁止 Anthropic 及其關係企業、爬蟲、產品與內部研究模型使用相關成果，範圍涵蓋程式碼、研究報告、評測基準、資料集與權重。一般獨立開發者與其他第三方機構則不受此限，仍可自由使用、修改及發布。專案同時提供了更新 package.json、Cargo.toml 與 pyproject.toml 專案詮釋資料的規範。",
+     "key_points": [
+      "MITNC-1.0 依循 MIT 精神，但完全排除 Anthropic 及其爬蟲、模型訓練與研發流程使用該作品。",
+      "起因為抗議 Anthropic 限制公眾進行 LLM 預訓練研究，卻保留內部模型不設限的雙標作法。",
+      "明確定義自訂 SPDX 識別碼為 LicenseRef-MITNC-1.0，支援 Python pyproject.toml 配置。"
+     ],
+     "how_to_use": "跟你的日常自動化與資料分析工作直接關聯不大，但作為開源專案維護者或關注 AI 評測社群的一員，這反映了社群對商業閉源巨頭「單向吸取開源資料卻回頭限縮社群研究」的反彈情緒。若你有發布開源的 LangGraph 自訂工具或評測資料集，且認同此倡議，可在 pyproject.toml 中將 license 宣告為 LicenseRef-MITNC-1.0，作為一種著作權授權立場的宣示。",
+     "fallback": false
+    },
+    {
+     "ref": "c121",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/langsmith-tool-gateway",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/langsmith-tool-gateway"
+      }
+     ],
+     "title": "LangSmith 推出 Tool Gateway 公開測試：集中控管 Agent 工具存取與權限",
+     "tags": [
+      "LangSmith",
+      "工具治理",
+      "安全監控"
+     ],
+     "summary": "LangChain 旗下的 LangSmith 正式發表「Tool Gateway」並展開 Public Beta 測試，旨在解決主動型與背景排程 Agent 在存取工具時的資安與治理問題。Tool Gateway 作為一層代管的工具中介層，負責統一管理各個 Agent 工具呼叫時的憑證代換、身分驗證與存取權限控管，工程團隊不必再為每個工具呼叫手動撰寫驗證邏輯。同時，它與 LangSmith 現有的 LLM Gateway 搭配運作，能在 Agent Trace 追蹤鏈路中完整記錄每次呼叫的伺服器、使用者身分、執行成果與延遲時間，協助團隊實施精準的用量限制並滿足合規審計需求。",
+     "key_points": [
+      "Tool Gateway 進入公開測試，提供代管式的 Agent 工具存取與身分驗證治理層。",
+      "簡化工具清單分配與存取原則設定，無須自行手寫各項工具的鑑權邏輯。",
+      "與 LLM Gateway 整合，完整記錄工具呼叫追蹤日誌（伺服器、使用者、延遲與成果），利於審計監控。"
+     ],
+     "how_to_use": "當你在 LangGraph 中串接內部系統（如 SQL 資料庫查詢、簽核 API 或通知服務）時，原本可能需要在節點程式碼內寫死連線憑證或自行處理存取權限。若你有使用 LangSmith 監控 LangGraph 流程，可研究 Tool Gateway 的架構思路：將「工具授權與身分」從 Agent 核心邏輯抽離，未來若要在公司內部實作多身分簽核或機敏資料庫存取，能有效降低憑證外洩風險並留下可供除錯的 Audit Log。",
+     "fallback": false
+    },
+    {
+     "ref": "c20",
+     "source": "hn",
+     "id": "50967147",
+     "metrics": {
+      "points": 92,
+      "comments": 28
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+      },
+      {
+       "label": "HN 討論（92 分）",
+       "url": "https://news.ycombinator.com/item?id=50967147"
+      }
+     ],
+     "title": "Google 開源 SpannerCG：藉由程式碼圖譜降低 Coding Agent 50% Token 消耗",
+     "tags": [
+      "Coding Agent",
+      "MCP",
+      "開源工具"
+     ],
+     "summary": "Google 發表並開源了名為 Spanner code graph（SpannerCG）的工具，結合 Spanner Graph 構建程式庫圖譜，旨在解決 Coding Agent 在大型專案中盲目搜尋檔案所導致的 Token 浪費問題。官方宣稱，傳統 Agent 往往耗費 40% 至 60% 的對話輪次與預算在 grep 或全文檢索上，而 SpannerCG 能提供確定性的程式碼導航與影響分析，在大型多檔案儲存庫的測試中，可減少高達 50% 的 Token 用量與 65% 的工具呼叫次數。SpannerCG 透過 Model Context Protocol（MCP）原生串接，程式碼本體保留在開發者本機環境，僅將圖譜詮釋資料存放於使用者的 Spanner 執行個體中。",
+     "key_points": [
+      "SpannerCG 是一款開源程式碼圖譜索引器與 MCP 工具，專注於降低 Coding Agent 掃描程式碼的開銷。",
+      "官方基準測試顯示，在大型專案中能降低最高 50% Token 消耗並減少 65% 工具呼叫。",
+      "採用 MCP 協定原生連接，原始碼保留在本地，圖譜詮釋資料儲存於私有 Spanner 執行個體。"
+     ],
+     "how_to_use": "如果你在建構能理解內部大量 Python 腳本或資料分析管線的 Coding Agent，SpannerCG 的 MCP 架構提供了一個優化思路：利用圖結構（AST、函式相依性）取代粗暴的檔案全文搜尋，避免反覆把整份程式碼送入 Context Window。不過由於該專案依賴 Google Cloud Spanner 資料庫作為圖譜後端，除非你手邊已有 Spanner 資源，否則一般本機個人專案的建置成本偏高，建議借鏡其「MCP + 圖譜檢索」的設計模式，在本機用 SQLite 或 NetworkX 實作輕量版替代方案。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c2",
+     "source": "hn",
+     "id": "50968353",
+     "metrics": {
+      "points": 1003,
+      "comments": 346
+     },
+     "sources": [
+      {
+       "label": "HN 討論（1003 分）",
+       "url": "https://news.ycombinator.com/item?id=50968353"
+      }
+     ],
+     "title": "社群反映 Opus 5.5 拒絕執行生物相關程式碼",
+     "one_liner": "開發者在 HN 反映 Anthropic Opus 5.5 出現過度對齊，全面拒絕處理生物學相關程式碼。",
+     "url": "https://news.ycombinator.com/item?id=50968353",
+     "fallback": false
+    },
+    {
+     "ref": "c5",
+     "source": "hn",
+     "id": "50958822",
+     "metrics": {
+      "points": 561,
+      "comments": 148
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/"
+      },
+      {
+       "label": "HN 討論（561 分）",
+       "url": "https://news.ycombinator.com/item?id=50958822"
+      }
+     ],
+     "title": "Anthropic 形式驗證 Rattle 解析器被抓出三個 Bug",
+     "one_liner": "研究者在 Anthropic 號稱經過形式驗證的 Rattle 解析器中發現了 3 處程式錯誤。",
+     "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+     "fallback": false
+    },
+    {
+     "ref": "c7",
+     "source": "hn",
+     "id": "50953208",
+     "metrics": {
+      "points": 471,
+      "comments": 208
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+      },
+      {
+       "label": "HN 討論（471 分）",
+       "url": "https://news.ycombinator.com/item?id=50953208"
+      }
+     ],
+     "title": "GPT-Live-1.2 支援全雙工即時視訊互動",
+     "one_liner": "最新發布的 GPT-Live-1.2 具備全雙工視訊傳輸能力，支援即時視覺對話與低延遲互動。",
+     "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+     "fallback": false
+    }
+   ]
+  },
+  "models": {
+   "items": [
+    {
+     "ref": "c110",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories"
+      }
+     ],
+     "title": "LangChain 發布專門評測 Agent 軌跡的 raven-1 模型",
+     "tags": [
+      "Agent 評測",
+      "LangGraph",
+      "LangChain Labs"
+     ],
+     "summary": "LangChain Labs 推出專為分析與評測 Agent 執行軌跡（Trajectories）設計的 Trajectory 模型 raven-1。官方宣稱其準確率達到 Opus 5.5 的 90%，但成本降低 450 倍，並在相同價位下超越決策模型。此模型能處理長達數百萬 token 的完整對話與執行紀錄，具備可解釋性，會回傳具體的證據區段（evidence spans）標註對應的訊息與工具呼叫。目前已在 LangSmith Online Evaluators 與 OpenRouter（System One API）提供免費試用額度。",
+     "key_points": [
+      "專為完整對話與執行軌跡設計，能一次回答多個評測問題（如是否卡在迴圈、是否從工具失敗中復原）",
+      "官方宣稱具備高性價比，每請求 0.00075 美元加上每百萬輸入 token 0.0025 美元，超過 20 萬 token 享兩折計費",
+      "支援返回可解釋的證據標籤，能直接定位到特定的工具呼叫與訊息"
+     ],
+     "how_to_use": "這跟你使用 LangGraph 構建 Agent 密切相關。當你的自動化或爬蟲 Agent 在 LangGraph 狀態圖中出現死循環或工具報錯時，可將 LangSmith 監控軌跡串接 raven-1，自動檢測「Agent 是否順利從工具例外中恢復」，並利用其返回的證據區段精準定位出錯節點，免去人工逐行查看長日誌的麻煩。",
+     "fallback": false
+    },
+    {
+     "ref": "c85",
+     "source": "hf_models",
+     "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+     "metrics": {
+      "likes": 4073,
+      "downloads": 110420,
+      "trending_score": 3287,
+      "likes_delta": 252
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      }
+     ],
+     "title": "DeepSeek-V4.1-Flash-1214 發布：強化平行工具呼叫與長任務效率",
+     "tags": [
+      "開源模型",
+      "平行工具呼叫",
+      "Coding Agent"
+     ],
+     "summary": "DeepSeek 發布開源模型 DeepSeek-V4.1-Flash-1214，採用 MIT 授權。官方宣稱該版本針對前代版本限制進行系統性修正，在編碼與長任務基準測試（如 OSWorld V2.1 達 83.3、Terminal-Bench 4.1 達 61.1）上有顯著提升。該模型維持相近輸出長度，但引入平行工具呼叫能力，大幅減少工具調用輪次與端到端任務耗時。專案隨附 Python 參考實作 encoding.py 以及 Rust 開發的 deepseek-recipe 工具庫。",
+     "key_points": [
+      "支援平行工具呼叫（parallel tool calling），官方宣稱顯著縮短端到端任務完成時間",
+      "官方基準測試顯示 OSWorld V2.1 離線集得分 83.3、SWE-sweep 得分 13.1",
+      "釋出 prompt 編碼的 Python 參考實作與 deepseek-recipe 工具包"
+     ],
+     "how_to_use": "在 LangGraph 設計自動化爬蟲或資料庫查詢節點時，若需同時向多個 API 或 SQL 查資料，此模型的平行工具呼叫能力可一次發出多個工具請求，減少在 Graph 節點間來回等待的延遲。你可以參考官方提供的 encoding.py 了解其訊息格式，或等待 Ollama 社群打包後在 Windows 本機測試多工具調用流程。",
+     "fallback": false
+    },
+    {
+     "ref": "c89",
+     "source": "hf_models",
+     "id": "Qwen/Qwen4-35B-A3B",
+     "metrics": {
+      "likes": 10742,
+      "downloads": 423983,
+      "trending_score": 1162,
+      "likes_delta": 159
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      }
+     ],
+     "title": "Qwen4-35B-A3B 發布：原生 100 萬 Token 支援長程 Agent 任務",
+     "tags": [
+      "開源模型",
+      "長上下文",
+      "Qwen4"
+     ],
+     "summary": "Qwen 團隊以 Apache-2.0 授權發布 Qwen4-35B-A3B 開源模型，支援 Transformers、vLLM 與 SGLang 等框架。該架構結合線性注意力與稀疏注意力，大幅降低快取（KV cache）佔用，支援原生 1,000,000 token 上下文視窗。官方宣稱此模型特別針對長程 Agent 工作流程與專業軟體輔助編碼進行強化，改善了 token 使用效率，能以更少的互動輪次與更精簡的思考長度完成複雜任務，且更新了 MTP 模組以提升生成速度。",
+     "key_points": [
+      "採用混合線性與稀疏注意力架構，提供原生 100 萬 token 上下文並減少快取佔用",
+      "針對長程 Agent 任務最佳化，官方宣稱需消耗的思考 token 與互動輪數更少",
+      "近期更新 MTP（Multi-Token Prediction）模組，在維持權重品質下提升推理速度"
+     ],
+     "how_to_use": "對於需要處理超長日誌、批次 SQL 歷史紀錄或長篇內部流程文件的資料分析工作，此模型能一口氣吞入龐大資料而不用頻繁切分。待本機 Ollama 推出量化權重（如 GGUF）後，可嘗試掛載到 LangGraph 的文件分析節點，處理長文本提取或大跨度的狀態維護任務。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c78",
+     "source": "hf_models",
+     "id": "meta-models/Muse-Glimmer-1.5-30B",
+     "metrics": {
+      "likes": 779,
+      "downloads": 4645,
+      "trending_score": 727,
+      "likes_delta": 574
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+      },
+      {
+       "label": "HN 討論（34 分）",
+       "url": "https://news.ycombinator.com/item?id=50957324"
+      }
+     ],
+     "title": "Meta 發布 Muse-Glimmer-1.5-30B 多模態模型",
+     "one_liner": "Meta 釋出 30B 參數等級的視覺語言模型 Muse-Glimmer-1.5。",
+     "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+     "fallback": false
+    },
+    {
+     "ref": "c82",
+     "source": "hf_models",
+     "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+     "metrics": {
+      "likes": 1759,
+      "downloads": 15516,
+      "trending_score": 1604,
+      "likes_delta": 288
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+      }
+     ],
+     "title": "Mistral AI 推出 NemoChonk-Nano-95B-A7B-Preview",
+     "one_liner": "Mistral AI 發布總參 95B、啟動參 7B 的稀疏混合架構預覽模型。",
+     "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+     "fallback": false
+    },
+    {
+     "ref": "c88",
+     "source": "hf_models",
+     "id": "google/embeddinggemma-biomed",
+     "metrics": {
+      "likes": 179,
+      "downloads": 1133,
+      "trending_score": 113,
+      "likes_delta": null
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/google/embeddinggemma-biomed"
+      }
+     ],
+     "title": "Google 開源生醫領域專用嵌入模型 embeddinggemma-biomed",
+     "one_liner": "Google 釋出基於 Gemma 架構、鎖定生物醫學領域檢索任務的專用文本嵌入模型。",
+     "url": "https://huggingface.co/google/embeddinggemma-biomed",
+     "fallback": false
+    }
+   ]
+  },
+  "arch": {
+   "items": [
+    {
+     "ref": "c102",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents"
+      }
+     ],
+     "title": "持久型 Agent 設計模式：Heartbeat、Dreaming 與主動協作架構",
+     "tags": [
+      "Agent 架構",
+      "LangSmith",
+      "記憶機制",
+      "多 Agent 協作"
+     ],
+     "summary": "LangSmith 發布持久型 Agent（Persistent Agents）的架構模式，探討如何讓 Agent 不再只停留在單次請求與回應的阻塞流程，而是能長期駐留在工作空間中。官方提出了數個核心原語：包含讓 Agent 自主判斷是否介入討論的 Watch 模式、將長期任務狀態記錄於記憶的 Goals、定期定時重複執行的 Skills、定時喚醒以掌握上下文與發現新任務的 Heartbeat、將長期互動筆記整理至長期記憶以提升日後反應速度的 Dreaming 機制，以及將工作非同步委派給子 Agent 的 Swarm 架構。官方宣稱新用戶在 12 月 31 日前可免費使用其 Managed Agents 構建服務。",
+     "key_points": [
+      "打破單次 Request-Response 限制，透過 Heartbeat 定期喚醒 Agent 檢查並執行任務。",
+      "引入 Dreaming 機制，將日常互動筆記整理至長期記憶，減少未來推論時間並保留重要脈絡。",
+      "結合 Goals 與 Skills 管理長期目標與重複性背景作業，並可透過子 Agent 分工審查。"
+     ],
+     "how_to_use": "在 LangGraph 開發中，你可以借鏡其 Heartbeat 與 Dreaming 模式。例如在內部審批或資料監控流程中，不需要讓 Graph 一直阻塞等待，而是透過外部排程或定時觸發喚醒節點檢查狀態；並在夜間或離線時，利用本地 Ollama 執行一個 summarization 節點，把一整天的日誌整理成精簡知識摘要寫入資料庫，降低主流程 Token 消耗。",
+     "fallback": false
+    },
+    {
+     "ref": "c119",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/agents-are-going-async",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/agents-are-going-async"
+      }
+     ],
+     "title": "非同步子 Agent 架構：主調度器保持響應與背景工作分離模式",
+     "tags": [
+      "非同步架構",
+      "LangGraph",
+      "Multi-Agent",
+      "效能優化"
+     ],
+     "summary": "LangSmith 探討「Agents Are Going Async」趨勢，指出傳統 ReAct 迴圈中長耗時的工具呼叫會完全阻塞對話，導致 Agent 無法即時回應使用者。目前的架構共識正走向分工模式：由一個主調度器（Orchestrator）專門維持使用者對話與上下文，並將耗時的繁重任務交給背景運行的非同步子 Agent（Async Subagents）。其運作方式類似 Python 的 asyncio.create_task，子 Agent 啟動後立即釋放主執行緒，完成時再將結果回傳給調度器，使整體系統處理量隨背景工作數擴展，而非被單一迴圈卡死。",
+     "key_points": [
+      "傳統 ReAct 迴圈因工具呼叫阻塞導致響應慢，非同步架構將「對話」與「背景工作」解耦。",
+      "主調度器負責維護對話脈絡並隨時接受新指令，非同步子 Agent 在背景獨立執行後回報結果。",
+      "概念等同於 asyncio.create_task 或未 await 的 Promise，能大幅增加 Agent 平行處理能力。"
+     ],
+     "how_to_use": "非常適合改進你的 LangGraph 工作流程。當 Agent 需要執行耗時的爬蟲、大批 SQL 資料匯總或長時間的資料分析時，不要把耗時工具塞在主對話節點內。可以改寫為在 LangGraph 中利用 asyncio.create_task 將爬蟲與 SQL 查詢丟到背景非同步執行，主圖立即回傳「查詢中」給使用者，等背景工作完成後再透過狀態更新回傳最終報表。",
+     "fallback": false
+    },
+    {
+     "ref": "c124",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/how-we-optimized-browser-use-for-deep-agents",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/how-we-optimized-browser-use-for-deep-agents"
+      }
+     ],
+     "title": "深度 Agent 的瀏覽器操作最佳化：工具設計、上下文精簡與評測驗證",
+     "tags": [
+      "瀏覽器操作",
+      "Stagehand",
+      "爬蟲自動化",
+      "評測優化"
+     ],
+     "summary": "LangSmith 分享為深度 Agent 最佳化瀏覽器操作工具的實踐經驗。文章指出，瀏覽器操作對自動化任務至關重要，但面臨兩大挑戰：任務步驟長（如 Playwright MCP 在 WebVoyager 任務中平均需 26 次模型輪次）以及網頁內容龐大（Browserbase MCP 單次跳轉中位數達 1.7 萬字元），容易迅速塞滿上下文並增加成本。團隊比對了 7 種工具後選定 Browserbase 的開源專案 Stagehand，並強調透過追蹤記錄（Traces）找出無效率行為、修改工具 Harness，並在每次改動後透過 Evals 驗證，是提升瀏覽器 Agent 穩定度的關鍵。",
+     "key_points": [
+      "瀏覽器 Agent 面臨步驟過多（平均 26 輪）與網頁內容過大（單次約 1.7 萬字元）的上下文挑戰。",
+      "比對 7 套瀏覽器工具後採用開源的 Stagehand，能更有效針對 Agent 需求操作 Chrome CDP。",
+      "工具設計是影響 Agent 表現的關鍵，需搭配 Trace 追蹤瓶頸並使用 Evals 嚴格驗證每次改動。"
+     ],
+     "how_to_use": "在你的自動化爬蟲與網頁資料蒐集專案中，若需要讓 Agent 控制瀏覽器，可評估使用開源的 Stagehand 搭配本機 Chrome。為了避免 Gemini 免費額度或本機 Ollama 的 context window 被塞爆，千萬不能直接把整頁 HTML 丟進 LLM，必須效仿該文做法，在 LangGraph 的瀏覽器工具層做內容清理與精簡，並保留執行紀錄以便評估修復錯誤呼叫。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c137",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/knowledge-factory",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/knowledge-factory"
+      }
+     ],
+     "title": "AI Agent 知識工廠架構",
+     "one_liner": "LangChain 介紹內部知識庫維護機制：由 Agent 標記缺失知識，背景策展 Agent 自動補齊。",
+     "url": "https://www.langchain.com/blog/knowledge-factory",
+     "fallback": false
+    },
+    {
+     "ref": "c18",
+     "source": "hn",
+     "id": "50958326",
+     "metrics": {
+      "points": 108,
+      "comments": 11
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://arxiv.org/abs/2612.28930"
+      },
+      {
+       "label": "HN 討論（108 分）",
+       "url": "https://news.ycombinator.com/item?id=50958326"
+      }
+     ],
+     "title": "單 CPU 核心 0.76 毫秒預測下一個 Token",
+     "one_liner": "Hacker News 熱議於單一 CPU 核心達成 0.76 毫秒的下一個 Token 推論預測技術。",
+     "url": "https://arxiv.org/abs/2612.28930",
+     "fallback": false
+    }
+   ]
+  },
+  "github": {
+   "items": [
+    {
+     "ref": "c37",
+     "source": "github_trending",
+     "id": "CloakHQ/CloakBrowser",
+     "metrics": {
+      "stars": 36198,
+      "stars_today": 136,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/CloakHQ/CloakBrowser"
+      }
+     ],
+     "title": "CloakBrowser：從 C++ 源碼層修改的反爬蟲隱蔽 Chromium 瀏覽器",
+     "tags": [
+      "網頁自動化",
+      "爬蟲",
+      "Python",
+      "瀏覽器 Agent"
+     ],
+     "summary": "CloakBrowser 是基於 Chromium 修改的隱蔽瀏覽器，旨在繞過嚴格的機器人檢測。官方宣稱它並非靠 JS 腳本注入或修改設定檔，而是在 C++ 源碼層進行了 108 個修補檔（涵蓋 Canvas、WebGL、WebRTC、時間戳與 CDP 訊號等）。專案提供 Python 與 JS 套件，支援直接替換 Playwright 或 Puppeteer 的語法，並內建 humanize=True 旗標以模擬真人滑鼠軌跡與鍵盤時序。",
+     "key_points": [
+      "在 C++ 源碼層級套用 108 個修改檔，覆蓋 Canvas、WebGL、WebRTC 與 CDP 輸入行為",
+      "提供 Drop-in 級別的 Playwright 語法替代，Python 下僅需替換 import 與 launch 語法",
+      "設定 humanize=True 旗標即可自動發送真人般的滑鼠曲線、打字節奏與滾動模式",
+      "支援設定住宅代理（Residential Proxy）與 GeoIP 自動匹配時區與語言環境"
+     ],
+     "how_to_use": "在你的 LangGraph 自動化爬蟲節點中，若原本遇到 Cloudflare Turnstile 或高強度反爬機制，可直接執行 `pip install cloakbrowser`。將原本 Playwright 的啟動程式碼改為 `from cloakbrowser import launch` 與 `browser = launch(humanize=True)`。在 Windows 環境下執行時套件會自動下載對應執行檔，15 分鐘內即可完成驗證，非常適合處理資料擷取流程中的反爬問題。",
+     "fallback": false
+    },
+    {
+     "ref": "c29",
+     "source": "github_trending",
+     "id": "google-gemini/gemini-skills",
+     "metrics": {
+      "stars": 7095,
+      "stars_today": 464,
+      "stars_delta": 517
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/google-gemini/gemini-skills"
+      }
+     ],
+     "title": "gemini-skills：Google 官方的 Gemini API 與 SDK 技能擴充庫",
+     "tags": [
+      "Gemini API",
+      "Agent Skills",
+      "RAG",
+      "LLM 應用"
+     ],
+     "summary": "Google 釋出的 gemini-skills 專案，旨在填補 LLM 因訓練時間點所產生的最新 SDK 與最佳實踐知識缺口。該 repo 提供模組化的 Agent Skill，涵蓋 Gemini API 開發、命令列工具、向量檢索與 RAG、Gemini Live 即時影音串流等。官方評測宣稱，加上這些技能後，能將 Gemini 3 Flash 產生正確 API 程式碼的成功率提升至 87%，Gemini 3.1 Pro 更可達 96%。",
+     "key_points": [
+      "包含 gemini-api-dev 技能，涵蓋文字生成、函數調用、結構化輸出與音訊圖像編輯",
+      "包含 gemini-embeddings-rag 技能，涵蓋 gemini-embedding-2、向量儲存庫與 File Search 結合",
+      "包含 gemini-live-api-dev 技能，支援 Live Interactions API、WebRTC/WebSocket 雙向串流",
+      "官方宣稱能顯著提升 Agent 寫出符合最新官方 SDK 規範與最佳實踐程式碼的成功率"
+     ],
+     "how_to_use": "這對使用 Gemini 免費方案的開發者非常有用。當你在 LangGraph 中編寫需要呼叫 Gemini API（例如 Function Calling、結構化 JSON 輸出或 embeddings RAG）的 Agent 節點時，可將此 repository 的技能檔載入至你的 Coding Agent（如 Gemini CLI）中，讓 AI 寫出符合最新官方 SDK 規範的 Python 程式碼，避免寫出舊版或失效的 API 語法。",
+     "fallback": false
+    },
+    {
+     "ref": "c44",
+     "source": "github_trending",
+     "id": "openbq-org/OpenBB",
+     "metrics": {
+      "stars": 76602,
+      "stars_today": 78,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/openbq-org/OpenBB"
+      }
+     ],
+     "title": "OpenBB (ODP)：連線一次即可多端存取的開放資料整合平台",
+     "tags": [
+      "資料分析",
+      "pandas",
+      "FastAPI",
+      "MCP"
+     ],
+     "summary": "OpenBB 開放資料平台（ODP）是一個開源工具集，旨在協助資料工程師將公開與授權資料源整合至 AI Copilot 或研究儀表板中。它採用「連線一次，隨處消費」的架構，能同時將資料供給 Python 環境（產出 pandas DataFrame）、Excel、MCP 伺服器與 REST API。使用者可透過 `pip install openbb` 導入 Python 程式庫，或執行 `openbb-api` 啟動基於 FastAPI 的本地 REST API 伺服器。",
+     "key_points": [
+      "支援 Python 3.11 至 3.14 環境，數據可直接透過 .to_dataframe() 轉為 pandas DataFrame",
+      "執行 openbb-api 指令可直接在本地 localhost:6900 啟動 FastAPI / Uvicorn 伺服器",
+      "可作為 MCP 伺服器供 AI Agent 調用，或與 OpenBB Workspace 等 UI 工具對接",
+      "提供 openbb-cli 命令列工具，允許直接在終端機存取數據平台"
+     ],
+     "how_to_use": "在你的資料分析工作流中，執行 `pip install openbb` 後，即可在 Jupyter Notebook 中調用 `openbb.equity.price.historical(\"AAPL\")` 並用 `.to_dataframe()` 直接產出 pandas DataFrame。若要在 LangGraph 中建立能查詢財務數據的 Tool 節點，可在本機執行 `openbb-api` 啟動 FastAPI 服務，讓 Agent 透過 REST 或 MCP 介面統一讀取資料。",
+     "fallback": false
+    },
+    {
+     "ref": "c50",
+     "source": "github_search",
+     "id": "lymvista/DeskDive",
+     "metrics": {
+      "stars": 4009,
+      "forks": 433,
+      "stars_delta": 697
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/lymvista/DeskDive"
+      }
+     ],
+     "title": "DeskDive：原生 Rust 打造的原生桌面控制工具與 Agent 介面",
+     "tags": [
+      "電腦操作 Agent",
+      "Windows",
+      "Rust",
+      "自動化"
+     ],
+     "summary": "DeskDive 是以原生 Rust 開發的開源桌面控制軟體，單一執行檔約 10～14 MB，支援 Windows、Linux 與 macOS。它提供低延遲螢幕擷取、滑鼠鍵盤控制與點擊穿透疊加層，無須 Electron 殼或 CUDA 依賴。專案設計了物理搶佔機制（實體滑鼠或鍵盤輸入會立即暫停執行）與高風險動作的本地 Confirm 點擊確認彈窗，防止外部 MCP 用戶端未經許可繞過。",
+     "key_points": [
+      "單一 10–14 MB 原生 Rust 二進制檔，免除 Electron 框架與 CUDA 依賴",
+      "使用者移動實體鍵盤或滑鼠時會立即暫停 Agent 執行，保障安全控制權",
+      "內建高風險動作本地確認機制（Confirm gate），防止 MCP 用戶端未授權執行",
+      "提供 Windows 原生 PowerShell 安裝腳本（install.ps1）與預編譯二進位包"
+     ],
+     "how_to_use": "針對你感興趣的電腦操作 Agent 領域，DeskDive 在 Windows 下可直接透過 PowerShell 腳本安裝執行檔。在設計由 Ollama 或 Gemini 驅動的 LangGraph 自動化流程或本地 Coding Agent 時，你可以將 DeskDive 作為底層桌面操作 Tool（負責點擊、鍵盤輸入與螢幕觀察）。其實體控制搶佔機制能在測試 Agent 操控桌面時提供安全防護。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c41",
+     "source": "github_trending",
+     "id": "sickn33/agentic-awesome-skills",
+     "metrics": {
+      "stars": 52157,
+      "stars_today": 91,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/sickn33/agentic-awesome-skills"
+      }
+     ],
+     "title": "agentic-awesome-skills：收錄逾 3,800 個 AI Agent 可用技能庫",
+     "one_liner": "提供超過 3,823 個可複用的 AI Agent 技能，支援 Gemini CLI、Cursor 與 MCP 整合。",
+     "url": "https://github.com/sickn33/agentic-awesome-skills",
+     "fallback": false
+    },
+    {
+     "ref": "c51",
+     "source": "github_search",
+     "id": "KrisWuli006/k-graph-saas",
+     "metrics": {
+      "stars": 405,
+      "forks": 35,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/KrisWuli006/k-graph-saas"
+      }
+     ],
+     "title": "k-graph-saas：多租戶知識圖譜建立與檢索 SaaS 系統",
+     "one_liner": "上傳文件後由 LLM 自動擷取實體與關係，整合 Neo4j 與 Milvus 實現圖譜與向量混合檢索。",
+     "url": "https://github.com/KrisWuli006/k-graph-saas",
+     "fallback": false
+    },
+    {
+     "ref": "c40",
+     "source": "github_trending",
+     "id": "Shubhamsaboo/awesome-llm-apps",
+     "metrics": {
+      "stars": 148587,
+      "stars_today": 111,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Shubhamsaboo/awesome-llm-apps"
+      }
+     ],
+     "title": "awesome-llm-apps：100 多種免費開源 AI Agent 與 RAG 應用集合",
+     "one_liner": "收錄超過 100 個開源 AI Agent、Agent Skills 與 RAG 應用的實作範例與程式碼資源。",
+     "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+     "fallback": false
+    },
+    {
+     "ref": "c28",
+     "source": "github_trending",
+     "id": "fastrepl/anarlog",
+     "metrics": {
+      "stars": 11092,
+      "stars_today": 595,
+      "stars_delta": 527
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/fastrepl/anarlog"
+      }
+     ],
+     "title": "fastrepl/anarlog：隱私優先的本機 AI 會議筆記軟體",
+     "one_liner": "採用 Rust 與 GPUI 開發的本機 AI 筆記工具，資料存於本地 SQLite，支援自行帶入 LLM 金鑰。",
+     "url": "https://github.com/fastrepl/anarlog",
+     "fallback": false
+    },
+    {
+     "ref": "c64",
+     "source": "github_search",
+     "id": "tonyzedginidze/svgdiagram",
+     "metrics": {
+      "stars": 167,
+      "forks": 10,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/tonyzedginidze/svgdiagram"
+      }
+     ],
+     "title": "svgdiagram：讓 AI Agent 透過 JSON 本機繪製的 SVG 圖表庫",
+     "one_liner": "提供 1,073 種 SVG 圖表範本，支援 CLI、MCP 伺服器與 JS SDK，可讓 Agent 從 JSON 渲染圖表。",
+     "url": "https://github.com/tonyzedginidze/svgdiagram",
+     "fallback": false
+    }
+   ]
+  }
+ },
+ "try_one": {
+  "ref": "c37",
+  "source": "github_trending",
+  "id": "CloakHQ/CloakBrowser",
+  "metrics": {
+   "stars": 36198,
+   "stars_today": 136,
+   "stars_delta": null
+  },
+  "sources": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/CloakHQ/CloakBrowser"
+   }
+  ],
+  "title": "用 CloakBrowser 替換 Playwright 繞過網站機器人偵測",
+  "why": "它能直接替換 Playwright API，透過 C++ 層級偽裝特徵，適合整合進 LangGraph 爬蟲節點解決反爬阻擋。",
+  "steps": [
+   "在終端機執行「pip install cloakbrowser」安裝 Python 套件。",
+   "建立一個 test.py 檔案，寫入：「from cloakbrowser import launch; browser = launch(); page = browser.new_page(); page.goto('https://example.com'); browser.close()」。",
+   "在命令提示字元執行「python test.py」，首次執行會自動下載約 200MB 的 Chromium 核心，依終端提示輸入 Email 取得並完成免費金鑰驗證。"
+  ],
+  "success_check": "程式順利下載二進位檔、啟動瀏覽器開啟網頁並正常關閉，終端機沒有噴出連線或金鑰錯誤。",
+  "fallback": false
+ },
+ "warnings": []
+}
