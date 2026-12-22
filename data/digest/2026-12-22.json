@@ -1,0 +1,687 @@
+{
+ "date": "2026-12-22",
+ "generated_at": "2026-12-22T00:46:10Z",
+ "models_used": [
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-3.7-flash",
+  "gemini-3.8-flash"
+ ],
+ "llm_calls": 26,
+ "tldr": [
+  "Anthropic 推出全新 Claude Opus 5.6 與 Sonnet 5.6，在程式碼編寫與各項基準測試中表現亮眼。",
+  "LangChain 發表多篇實用文章，深入探討永續代理設計模式、非同步子代理與知識工廠架構。",
+  "GitHub 上熱門的自動化與資料分析專案持續湧現，提供開發者豐富的本地部署與整合工具。"
+ ],
+ "sections": {
+  "news": {
+   "items": [
+    {
+     "ref": "c1",
+     "source": "hn",
+     "id": "50995718",
+     "metrics": {
+      "points": 929,
+      "comments": 1101
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      },
+      {
+       "label": "HN 討論（929 分）",
+       "url": "https://news.ycombinator.com/item?id=50995718"
+      }
+     ],
+     "title": "Anthropic 推出 Claude Opus 5.6 與 Sonnet 5.6 模型",
+     "tags": [
+      "模型發布",
+      "Claude",
+      "多模態"
+     ],
+     "summary": "Anthropic 官方宣稱推出全新 Claude Opus 5.6 與 Sonnet 5.6 兩款智慧水準大幅提升的模型，維持原有定價並提供免費方案預設使用。Opus 5.6 強化了視覺與空間感知能力，支援 3D 模型與圖表分析，並增加更嚴格的生物、資安等高風險領域防護；Sonnet 5.6 則在日常對話與高流量工作表現更穩定。",
+     "key_points": [
+      "Opus 5.6 與 Sonnet 5.6 效能顯著提升但價格維持不變",
+      "Opus 5.6 強化視覺、空間感知與 3D 模擬能力",
+      "官方針對生物與資安等高風險領域加入保守的安全防護機制",
+      "Sonnet 5.6 成為 Claude 網頁版免費方案的新預設模型"
+     ],
+     "how_to_use": "雖然你目前無法使用 Anthropic 的付費 API Key，但 Sonnet 5.6 已成為網頁版免費方案的預設模型。你可以透過 claude.ai 測試其在程式碼生成與複雜文件解讀上的表現，評估未來若有機會透過 API 呼叫時，是否適合納入你的 LangGraph 工作流程中。",
+     "fallback": false
+    },
+    {
+     "ref": "c118",
+     "source": "rss",
+     "id": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "GitHub Changelog",
+       "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+      }
+     ],
+     "title": "Claude Opus 5.6 與 Sonnet 5.6 支援 GitHub Copilot",
+     "tags": [
+      "GitHub Copilot",
+      "Coding Agent",
+      "整合工具"
+     ],
+     "summary": "GitHub 宣布 Claude Opus 5.6 與 Claude Sonnet 5.6 現已在 GitHub Copilot 中全面推出。官方宣稱 Opus 5.6 適合代理式編碼與長任務，在終端機與多步驟任務中比前一代更節省步驟與 Token；Sonnet 5.6 則針對日常編碼與知識工作設計，支援 Visual Studio Code、Copilot CLI 及雲端 Agent 等多種介面。",
+     "key_points": [
+      "兩款新模型已正式整合至 GitHub Copilot 服務中",
+      "Opus 5.6 在終端機與多步驟編碼任務中展現更高效率",
+      "支援多種開發環境包含 VS Code、JetBrains 與 Copilot CLI 等",
+      "企業帳號需注意預設的資料保留政策與安全分類器運作方式"
+     ],
+     "how_to_use": "如果你在 Windows 開發環境中使用 VS Code 進行 Python 專案開發，且剛好有訂閱 GitHub Copilot，你可以在模型選單中直接切換這兩款新模型來輔助 LangGraph 程式碼編寫與自動化腳本開發，提升多步驟任務的解題效率。",
+     "fallback": false
+    },
+    {
+     "ref": "c153",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/langsmith-tool-gateway",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/langsmith-tool-gateway"
+      }
+     ],
+     "title": "LangSmith Tool Gateway 公開測試版上線",
+     "tags": [
+      "LangSmith",
+      "Agent 工具",
+      "資安治理"
+     ],
+     "summary": "LangChain 推出 LangSmith Tool Gateway 公開測試版，作為受管理的工具層，用來集中處理 Agent 工具呼叫時的憑證、身分與存取權限。官方宣稱此功能旨在解決生產環境中 Agent 存取多種工具時的授權與稽核問題，讓工程團隊能安全控制工具清單，並在 Agent 追蹤記錄中檢視詳細的工具呼叫結果。",
+     "key_points": [
+      "Tool Gateway 提供受管理的工具層來處理 Agent 憑證與身分",
+      "協助團隊安全控制每個 Agent 可以呼叫的工具",
+      "與 LangSmith 的 LLM Gateway 整合，提供完整的動作與花費追蹤",
+      "在公開測試期間提供開發者使用與測試"
+     ],
+     "how_to_use": "跟你的工作關係不大，因為這主要針對多人協作的大規模生產環境。不過，若你未來在 LangGraph 專案中需要管理複雜的外部 API 權限或進行 Agent 稽核，這類工具閘道的架構概念很值得在設計內部自動化流程時參考。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c2",
+     "source": "hn",
+     "id": "50980867",
+     "metrics": {
+      "points": 845,
+      "comments": 238
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
+      },
+      {
+       "label": "HN 討論（845 分）",
+       "url": "https://news.ycombinator.com/item?id=50980867"
+      }
+     ],
+     "title": "Gemini 聊天標題流出事件討論",
+     "one_liner": "Hacker News 討論區出現關於 Gemini 聊天標題短暫外洩的資安與隱私討論。",
+     "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+     "fallback": false
+    },
+    {
+     "ref": "c115",
+     "source": "rss",
+     "id": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "Simon Willison",
+       "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+      }
+     ],
+     "title": "社群對 Claude 5.6 新模型與使用限制的反應",
+     "one_liner": "社群討論 Anthropic 發布新模型的同時，也關注其伴隨的嚴格使用限制與假期額度加倍方案。",
+     "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+     "fallback": false
+    }
+   ]
+  },
+  "models": {
+   "items": [
+    {
+     "ref": "c81",
+     "source": "hf_models",
+     "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+     "metrics": {
+      "likes": 729,
+      "downloads": 7907,
+      "trending_score": 597,
+      "likes_delta": 284
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+      }
+     ],
+     "title": "NVIDIA Nemotron-Labs Cascade-3-30B-A3B 開源模型",
+     "tags": [
+      "Nemotron",
+      "MoE",
+      "Coding Agent",
+      "開源模型"
+     ],
+     "summary": "NVIDIA 推出全新 30B 混合專家模型（MoE）Cascade-3，具備 3B 啟用參數，官方宣稱其針對軟體工程、終端操作與多領域代理程式編碼能力進行了大規模環境與資料優化，支援 mini-swe-agent、Claude Code 與 OpenHands 等主流 Agent 框架。",
+     "key_points": [
+      "採用 30B MoE 架構，僅有 3B 參數被啟動",
+      "官方宣稱在 SWE-bench 及 Terminal Bench 等 Coding Agent 評測上有亮眼表現",
+      "適用於多種開源代理程式編碼與工具調用框架"
+     ],
+     "how_to_use": "由於你的本機開發環境是 Windows 且沒有付費 LLM Key，這類大型 MoE 模型若要在本機用 Ollama 執行可能會受到硬體限制（30B 參數）。不過，因為它支援多種開源 Coding Agent 框架，若未來有提供量化版本或透過雲端 API 介接，可以嘗試將其整合進 LangGraph 作為自動化程式碼生成或終端操作的推理核心。現階段對你的 Windows 本機環境而言，參考價值大於即裝即用性。",
+     "fallback": false
+    },
+    {
+     "ref": "c86",
+     "source": "hf_models",
+     "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+     "metrics": {
+      "likes": 4539,
+      "downloads": 134345,
+      "trending_score": 1780,
+      "likes_delta": 231
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      }
+     ],
+     "title": "DeepSeek-V4.1-Flash-1214 多模態更新與工具調用優化",
+     "tags": [
+      "DeepSeek",
+      "影像文字",
+      "工具調用",
+      "程式碼代理"
+     ],
+     "summary": "DeepSeek 發布升級版 DeepSeek-V4.1-Flash-1214，針對前代版本的限制進行系統性修正，並改善平行工具調用（Parallel Tool Calling）效率，大幅減少工具調用的來回次數與等待時間，有效縮短長序列與長任務的整體完成時間。",
+     "key_points": [
+      "修正早期版本限制，提升整體與同級開源模型的對比表現",
+      "支援平行工具調用，顯著降低工具互動的延遲與來回等待時間",
+      "提供包含 Python 實作與 Rust 函式庫的 Prompt 編碼工具包"
+     ],
+     "how_to_use": "你的工作包含自動化爬蟲、資料蒐集與內部流程自動化，非常依賴有效率的工具調用。若此模型未來支援透過 API 或本地部署介接，你可以將其串接到 LangGraph 的 Agent 節點中，利用其平行工具調用的特性，加速處理多步驟的資料查詢、API 請求或檔案處理，減少整體自動化流程的等待時間。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c88",
+     "source": "hf_models",
+     "id": "Qwen/Qwen4-35B-A3B",
+     "metrics": {
+      "likes": 11106,
+      "downloads": 455790,
+      "trending_score": 918,
+      "likes_delta": 186
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      }
+     ],
+     "title": "Qwen4-35B-A3B",
+     "one_liner": "阿里團隊推出 Qwen4 系列 35B 混合專家模型，社群熱度持續攀升。",
+     "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+     "fallback": false
+    },
+    {
+     "ref": "c95",
+     "source": "hf_models",
+     "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+     "metrics": {
+      "likes": 7822,
+      "downloads": 539026,
+      "trending_score": 104,
+      "likes_delta": 83
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct"
+      }
+     ],
+     "title": "Meta-Llama-3-8B-Instruct",
+     "one_liner": "經典的 Llama-3 8B 指令微調模型，依然是開發者的輕量基礎選擇。",
+     "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+     "fallback": false
+    }
+   ]
+  },
+  "arch": {
+   "items": [
+    {
+     "ref": "c129",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents"
+      }
+     ],
+     "title": "Persistent Agent 的六大設計模式與 LangSmith 實作",
+     "tags": [
+      "Agent架構",
+      "Persistent Agent",
+      "LangSmith",
+      "多Agent協作"
+     ],
+     "summary": "LangChain 團隊提出了構建 Persistent Agent（持續運行 Agent）的核心設計模式。不同於傳統「一問一答」型 Agent，Persistent Agent 能在背景長期運作。文中拆解了六項關鍵機制：主動監聽 Slack 的 Watch mode、記錄長程任務狀態的 Goals、定時重複執行的 Skills、定期喚醒 Agent 的 Heartbeat、整合長期記憶的 Dreaming，以及將任務委派給非同步子 Agent 的 Agent swarms。",
+     "key_points": [
+      "Watch mode 與 Heartbeat：讓 Agent 能主動監聽通訊管道或按固定時間間隔自我喚醒，主動尋求可執行的任務。",
+      "Goals 與 Dreaming：在使用者記憶中維護長程任務狀態，並透過背景 Dreaming 機制將互動筆記整合為長期記憶。",
+      "Agent swarms：將複雜或耗時任務非同步分派給子 Agent 處理，主協調器則保持與使用者的即時對話。"
+     ],
+     "how_to_use": "這些架構模式非常適合借鏡到你的 LangGraph 專案中。例如在處理定時爬蟲或自動化流程時，你可以參考 Heartbeat 的設計，在 LangGraph 中實現定期喚醒節點檢查 state；或者模仿 Dreaming 概念，在 LangGraph 的 Checkpointer 之外另外設計一個背景整合節點，定期用本機 Ollama 或 Gemini 免費 API 將歷史執行紀錄摘要成結構化記憶。",
+     "fallback": false
+    },
+    {
+     "ref": "c152",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/knowledge-factory",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/knowledge-factory"
+      }
+     ],
+     "title": "打造 AI Agent 知識工廠：從散落文件到可複用知識",
+     "tags": [
+      "知識庫",
+      "RAG",
+      "Agent架構",
+      "自動化"
+     ],
+     "summary": "LangChain 創辦人 Harrison Chase 提出「知識工廠（Knowledge Factory）」概念，認為目前限制 Agent 發展的關鍵不在於模型能力或上下文長度，而是缺乏高品質、可複用的企業營運知識。文中區分了「上下文（Context）」與「知識（Knowledge）」的差異：Context 是單次任務輸入，而 Knowledge 是系統化整理後的運作規則。企業應從「軟體工廠」轉型為「知識工廠」，打造持續收集與管理隱性知識的自動化機制。",
+     "key_points": [
+      "區分 Context 與 Knowledge：Context 是單次執行任務時提供的資訊，Knowledge 是經萃取、可跨任務複用的運作經驗。",
+      "轉型知識工廠：優秀員工頭腦中的隱性經驗才是 Agent 運行的關鍵，應建構系統將散落文件自動整理為 Agent 知識。",
+      "官方宣稱實作案例：官方宣稱 LangChain 內部已在 GTM 行銷團隊與 LangSmith Engine（分析 Trace 並建議修復）中採用知識工廠機制。"
+     ],
+     "how_to_use": "對於你做 SQL 資料庫查詢與 BI 自動化的流程，這個概念可以直接套用在 Schema 與業務邏輯的管理上。你可以使用 LangGraph 設計一個專門處理「知識萃取」的 Graph：每當使用者訂正 SQL 查詢結果或修復 pandas 資料清理邏輯時，自動將正確的指標定義或 SQL 範例記錄下來，經由 Gemini 摘要後存入向量庫或 JSON 檔案中，作為未來資料分析 Agent 的可複用 Knowledge。",
+     "fallback": false
+    },
+    {
+     "ref": "c155",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/agents-are-going-async",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/agents-are-going-async"
+      }
+     ],
+     "title": "Async Subagents 模式：讓 Agent 在背景處理長途任務",
+     "tags": [
+      "非同步Agent",
+      "LangGraph",
+      "Agent架構",
+      "多Agent協作"
+     ],
+     "summary": "LangChain 團隊探討了 Agent 邁向非同步（Async）運行的必要性。傳統 ReAct 迴圈在呼叫耗時工具時會阻斷整個對話，導致使用者無法即時互動。Async Subagents 模式將系統拆分為負責與使用者對話的主協調器（Orchestrator）以及背景執行的子 Agent。官方指出包括 Claude Code、OpenAI dots 與 DeepSeek Harness 等系統都已採用類似的非同步背景工作架構。",
+     "key_points": [
+      "解決 ReAct 阻斷問題：傳統 ReAct 迴圈中長時工具呼叫會卡住整個流程，非同步設計能確保對話框隨時保持響應。",
+      "主協調器與背景 Agent 拆分：Orchestrator 負責與使用者維護對話內容，Async Subagents 像 Python asyncio.create_task 一樣在背景非同步執行。",
+      "業界範例：官方提及 Claude Code、OpenAI dots 和 DeepSeek Harness 皆已收斂至「主對話 + 背景平行處理」架構。"
+     ],
+     "how_to_use": "這非常適合應用在你的 LangGraph 爬蟲與長時資料自動化專案中。在 LangGraph 中，你可以利用非同步節點（async/await）或背景子圖，讓主 Agent 接收到「爬取多個網站資料並生成分析報告」指令後，立即回覆使用者並將任務拋給背景工作節點。使用者可在對話介面繼續詢問 SQL 或其他問題，背景爬蟲完成後再透過 State 更新通知主 Agent 匯報結果。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c103",
+     "source": "hf_papers",
+     "id": "2612.10994",
+     "metrics": {
+      "upvotes": 61,
+      "github_stars": 0
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.10994"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.10994"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Recursive-Task-Evolution/recursive-task-evolution.github.io"
+      }
+     ],
+     "title": "RTE：透過 Terminal Agent 執行紀錄自動演化訓練任務",
+     "one_liner": "提出 RTE 架構，利用 Terminal Agent 在現有任務的失敗紀錄與中間狀態，自動生成補強技能的訓練任務。",
+     "url": "https://huggingface.co/papers/2612.10994",
+     "fallback": false
+    },
+    {
+     "ref": "c106",
+     "source": "hf_papers",
+     "id": "2612.29491",
+     "metrics": {
+      "upvotes": 35,
+      "github_stars": null
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.29491"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.29491"
+      }
+     ],
+     "title": "Web2LongTraj：從真實網頁語料開採長程 Agent 軌跡",
+     "one_liner": "篩選 3.17 億筆網頁紀錄，免去手動搭建模擬環境，自動開採並編譯出具真實資料依據的長程 Agent 軌跡。",
+     "url": "https://huggingface.co/papers/2612.29491",
+     "fallback": false
+    },
+    {
+     "ref": "c111",
+     "source": "hf_papers",
+     "id": "2612.20556",
+     "metrics": {
+      "upvotes": 13,
+      "github_stars": 146
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.20556"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.20556"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/vharness/veriDSH"
+      }
+     ],
+     "title": "vHarness：以微核心架構正式驗證 Agent Harness 的非同步安全性",
+     "one_liner": "提出微核心架構並定義非同步安全性，防止 Agent 因 Harness 漏洞導致工具結果錯配或取消後仍修改檔案。",
+     "url": "https://huggingface.co/papers/2612.20556",
+     "fallback": false
+    }
+   ]
+  },
+  "github": {
+   "items": [
+    {
+     "ref": "c45",
+     "source": "github_trending",
+     "id": "ZhuLinsen/daily_stock_analysis",
+     "metrics": {
+      "stars": 78136,
+      "stars_today": 137,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/ZhuLinsen/daily_stock_analysis"
+      }
+     ],
+     "title": "開源股票智慧分析與自動化推播系統",
+     "tags": [
+      "資料分析",
+      "自動化工作流",
+      "Gemini",
+      "Ollama"
+     ],
+     "summary": "這是一套支援台股、美股等多市場的開源股票智慧分析系統。系統能聚合 K 線、技術指標、新聞與基本面數據，並產出包含買賣點位與風險警報的 AI 決策報告。架構支援 GitHub Actions、Docker、本機排程與 FastAPI 服務，能自動推播結果至 Discord、Telegram 或 Slack。模型端支援 Google Gemini、本機 Ollama 與各類相容協定，行情端則預設整合 AkShare、Baostock 與 YFinance 等免費數據源。",
+     "key_points": [
+      "支援台股、美股、港股等多市場與 ETF 行情數據聚合",
+      "原生支援 Google Gemini 免費方案與本機 Ollama 模型接入",
+      "內建預設免費行情來源，可零配置啟動定時分析任務",
+      "提供 Web/桌面工作台、FastAPI 服務與多種通訊軟體推播通道"
+     ],
+     "how_to_use": "你可以參考其數據抓取與報告生成的流程，將其融入 LangGraph 的定時分析節點。由於專案原生支援 Gemini API 與本機 Ollama，你無需付費金鑰就能在 Windows 上透過 Python 執行數據聚合腳本，並串接現有的通知自動化流程。",
+     "fallback": false
+    },
+    {
+     "ref": "c46",
+     "source": "github_trending",
+     "id": "microsoft/agent-governance-toolkit",
+     "metrics": {
+      "stars": 6823,
+      "stars_today": 123,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/microsoft/agent-governance-toolkit"
+      }
+     ],
+     "title": "微軟開源 Agent 治理與行為攔截工具包",
+     "tags": [
+      "Agent評測監控",
+      "安全性",
+      "LangGraph",
+      "Python"
+     ],
+     "summary": "微軟推出針對自主 AI Agent 的治理工具包，旨在解決多 Agent 系統中的權限控制、身分追蹤與操作審計。該專案強調 Prompt 層級的防禦在對抗性攻擊下無法完全杜絕越權，因此改由確定性的應用程式碼在工具調用、委派或訊息傳送前進行底層攔截，使未經授權的操作在結構上不可能發生。支援 Python 3.11+，可透過 pip 快速安裝至任何既有框架中。",
+     "key_points": [
+      "在模型請求落地前進行程式碼級攔截，非依賴 Prompt 限制行為",
+      "提供多 Agent 身分識別與稽核追蹤機制，明確記錄決策軌跡",
+      "適用於工具調用、資料庫操作與跨 Agent 委派等關鍵行為管控",
+      "支援 Python 3.11+，提供 pip 模組化安裝與整合"
+     ],
+     "how_to_use": "在你的 LangGraph 專案中，當 Agent 需要調用具破壞性的 SQL 資料庫指令或內部通知工具時，可以在執行 ToolNode 前掛上此工具包，用確定性程式碼實施硬性權限過濾，避免 Agent 在自動化流程中脫軌。",
+     "fallback": false
+    },
+    {
+     "ref": "c54",
+     "source": "github_search",
+     "id": "lymvista/DeskDive",
+     "metrics": {
+      "stars": 4977,
+      "forks": 549,
+      "stars_delta": 463
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/lymvista/DeskDive"
+      }
+     ],
+     "title": "跨平台輕量原生桌面操作 Agent 核心",
+     "tags": [
+      "電腦操作Agent",
+      "Windows",
+      "Rust",
+      "自動化"
+     ],
+     "summary": "DeskDive 是一套以 Rust 原生開發的跨平台桌面控制工具，支援 Windows、Linux 與 macOS。編譯後僅為約 10 至 14 MB 的單一二進位檔，無須 Electron 或 CUDA 環境。它為各類 AI 模型提供低延遲螢幕觀察、滑鼠鍵盤控制與抬頭顯示（HUD）覆蓋層。為確保安全性，實體滑鼠或鍵盤動作可立即暫停 Agent 操作，遇到高風險指令亦提供本機確認機制，防止外部客戶端直接略過。",
+     "key_points": [
+      "單一 10 至 14 MB 二進位檔，無 Electron 肥大依賴與 CUDA 限制",
+      "支援 Windows x64，可透過 PowerShell 指令直接下載安裝",
+      "實體操作具備即時暫停機制，高風險行為提供本機人工確認閘門",
+      "可作為 Coding Agent 技能直接掛載至現有程式碼工作區"
+     ],
+     "how_to_use": "若你想在 Windows 開發環境打造電腦操作 Agent，可直接利用官方提供的 PowerShell 腳本安裝。透過命令列執行 `deskdive connect` 即可讓本地模型取得精準的桌面控制能力，協助進行重複性的內部視窗操作或自動化資料蒐集。",
+     "fallback": false
+    },
+    {
+     "ref": "c74",
+     "source": "github_search",
+     "id": "corpdock-ai/corpdock",
+     "metrics": {
+      "stars": 474,
+      "forks": 61,
+      "stars_delta": 119
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/corpdock-ai/corpdock"
+      }
+     ],
+     "title": "輕量私有化企業級 AI Agent 工作台",
+     "tags": [
+      "內部流程自動化",
+      "RAG",
+      "Ollama",
+      "權限管理"
+     ],
+     "summary": "CorpDock 是一套主打輕量與資料私有的開源企業級 Agent 工作台。系統支援單機 Docker Compose 部署，具備三級 RBAC 權限管理、斷網沙箱執行與複雜 PDF 解析問答能力。底層相容 Ollama 與全 OpenAI 協議模型，官方評測集顯示其跨多項問答基準總通過率為 86.5%。此外還內建通用人工確認卡與五段權限模式，防止 Agent 在執行內部業務時擅自修改重要文件。",
+     "key_points": [
+      "Docker Compose 單機即可運行，內置 AES-256 密鑰與斷網沙箱",
+      "全 OpenAI 協定直連，可無縫對接本地 Ollama 模型",
+      "內建 RBAC 與五段操作權限模式，具備人工確認與循環攔截機制",
+      "官方六套公開評測集平均通過率達 86.2%，涵蓋文件多跳推理與財報問答"
+     ],
+     "how_to_use": "專案支援本地 Ollama 接入，若你需要替團隊搭建一套文件處理與內部簽核通知的 Agent 入口，可直接使用 Docker 啟動，利用其現成的權限審批機制與 PDF 檢索問答架構，省去自行從頭兜前端與沙箱的功夫。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c33",
+     "source": "github_trending",
+     "id": "fastrepl/anarlog",
+     "metrics": {
+      "stars": 12537,
+      "stars_today": 793,
+      "stars_delta": 761
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/fastrepl/anarlog"
+      }
+     ],
+     "title": "本地優先開源 AI 會議筆記工具",
+     "one_liner": "採 Rust 開發與本機 SQLite 儲存，無機器人介入且支援自備金鑰的隱私筆記軟體。",
+     "url": "https://github.com/fastrepl/anarlog",
+     "fallback": false
+    },
+    {
+     "ref": "c37",
+     "source": "github_trending",
+     "id": "HiveForensics-AI/knolo-core",
+     "metrics": {
+      "stars": 1196,
+      "stars_today": 471,
+      "stars_delta": 385
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/HiveForensics-AI/knolo-core"
+      }
+     ],
+     "title": "去中心化 Agent 知識共享框架",
+     "one_liner": "無需向量資料庫，可將知識打包成映像檔並透過 MCP 掛載驗證的本地優先工具。",
+     "url": "https://github.com/HiveForensics-AI/knolo-core",
+     "fallback": false
+    },
+    {
+     "ref": "c40",
+     "source": "github_trending",
+     "id": "RinDig/icm-architect",
+     "metrics": {
+      "stars": 14520,
+      "stars_today": 385,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/RinDig/icm-architect"
+      }
+     ],
+     "title": "資料夾結構導向的 Agent 架構設計技能",
+     "one_liner": "將業務流程、構想或現有資料夾重新組織為結構化 ICM 工作區的 Agent 技能。",
+     "url": "https://github.com/RinDig/icm-architect",
+     "fallback": false
+    },
+    {
+     "ref": "c63",
+     "source": "github_search",
+     "id": "Audrey-cn/agent-dispatch",
+     "metrics": {
+      "stars": 225,
+      "forks": 2,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Audrey-cn/agent-dispatch"
+      }
+     ],
+     "title": "本機多模型調度與工具排程桌面端",
+     "one_liner": "支援 Gemini 協議與本機工具調度的排程工具，提供中斷接續與結果檢核機制。",
+     "url": "https://github.com/Audrey-cn/agent-dispatch",
+     "fallback": false
+    },
+    {
+     "ref": "c79",
+     "source": "github_search",
+     "id": "O2eg/prompt-and-agent-engineering",
+     "metrics": {
+      "stars": 1273,
+      "forks": 14,
+      "stars_delta": 76
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/O2eg/prompt-and-agent-engineering"
+      }
+     ],
+     "title": "Prompt 與 Agent 軟體工程實務指南",
+     "one_liner": "涵蓋提示詞評測、規格引導與 Coding Agent 程式碼審查的實務指南開源專案。",
+     "url": "https://github.com/O2eg/prompt-and-agent-engineering",
+     "fallback": false
+    }
+   ]
+  }
+ },
+ "try_one": {
+  "ref": "c45",
+  "source": "github_trending",
+  "id": "ZhuLinsen/daily_stock_analysis",
+  "metrics": {
+   "stars": 78136,
+   "stars_today": 137,
+   "stars_delta": null
+  },
+  "sources": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/ZhuLinsen/daily_stock_analysis"
+   }
+  ],
+  "title": "用 Gemini 或本機 Ollama 跑自選股自動化分析與決策報告",
+  "why": "支援 Gemini 與 Ollama 且預設免費行情源，適合作為 LangGraph 自動化資料分析管線的外部工具參考。",
+  "steps": [
+   "執行 git clone https://github.com/ZhuLinsen/daily_stock_analysis.git && cd daily_stock_analysis 下載專案",
+   "執行 pip install -r requirements.txt 安裝相依套件",
+   "執行 cp .env.example .env 設定 GEMINI_API_KEY，接著執行 python main.py --stocks 2330.TW"
+  ],
+  "success_check": "終端機成功讀取免費行情資料，並輸出包含核心結論與評分的台積電 AI 分析報告。",
+  "fallback": false
+ },
+ "warnings": []
+}
