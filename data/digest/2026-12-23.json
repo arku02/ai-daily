@@ -1,0 +1,814 @@
+{
+ "date": "2026-12-23",
+ "generated_at": "2026-12-23T00:45:55Z",
+ "models_used": [
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-3.8-flash"
+ ],
+ "llm_calls": 19,
+ "tldr": [
+  "Anthropic 正式推出 Claude 5.6 Sonnet 與 Opus 模型，帶來更強的程式碼編寫與專業工作能力。",
+  "GitHub 趨勢榜出現多款結合 LangGraph 與自動化代理的開源工具，提供開發者更多實作選擇。",
+  "本期特別推薦適合本機 Windows 與 Gemini 環境執行的自動化代理專案，助您快速上手 AI Agent。"
+ ],
+ "sections": {
+  "news": {
+   "items": [
+    {
+     "ref": "c3",
+     "source": "hn",
+     "id": "50995718",
+     "metrics": {
+      "points": 1284,
+      "comments": 1380
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      },
+      {
+       "label": "HN 討論（1284 分）",
+       "url": "https://news.ycombinator.com/item?id=50995718"
+      }
+     ],
+     "title": "Anthropic 發布 Claude Opus 5.6 與 Sonnet 5.6：升級視覺與程式能力並強化安全限制",
+     "tags": [
+      "Claude",
+      "模型發布",
+      "AI Agent"
+     ],
+     "summary": "Anthropic 於 2026 年 12 月 21 日正式推出 Claude Opus 5.6 與 Sonnet 5.6。官方宣稱兩款新模型在程式碼撰寫、資料分析與設計能力上均有顯著提升，且維持原訂價。其中 Sonnet 5.6 已成為 claude.ai 免費方案的預設模型。新版大幅改善了視覺與空間感知能力，能更精準閱讀複雜圖表與文件、製作 3D 模型與視覺化內容。此外，Anthropic 在生物、網路安全、LLM 預訓練與密碼學等高風險領域加入了嚴格的安全防護機制。",
+     "key_points": [
+      "Sonnet 5.6 為 claude.ai 免費方案預設模型，Opus 5.6 與 Sonnet 5.6 API 價格維持不變",
+      "官方宣稱大幅提升視覺與空間感知，能更好閱讀密集的圖表與文件，協助前端與 3D 模型建立",
+      "新增高風險安全防護，在生物學、網路安全、LLM 預訓練與密碼學等領域會將部分請求轉向早期模型"
+     ],
+     "how_to_use": "由於你目前沒有 Anthropic 付費 API key，無法直接在 LangGraph 中透過 API 調用，但可以直接利用 claude.ai 免費方案體驗 Sonnet 5.6。在進行資料分析時，可將複雜的 Jupyter 密集的數據圖表或 BI 截圖上傳給免費版 Sonnet 5.6 協助分析；若要在 LangGraph 中建構 Agent 流程，建議仍以 Gemini API 或本機 Ollama 為主要 LLM 驅動。",
+     "fallback": false
+    },
+    {
+     "ref": "c6",
+     "source": "hn",
+     "id": "50999634",
+     "metrics": {
+      "points": 701,
+      "comments": 111
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+      },
+      {
+       "label": "HN 討論（701 分）",
+       "url": "https://news.ycombinator.com/item?id=50999634"
+      }
+     ],
+     "title": "Claude 5.6 限制 LLM 預訓練研究引發開源社群反彈與 MITNC 條款反制",
+     "tags": [
+      "社群動態",
+      "模型限制",
+      "開源授權"
+     ],
+     "summary": "Simon Willison 針對 Anthropic 發布 Claude 5.6 進行分析，指出 Anthropic 共同創辦人 Sam McCandlish 宣布將禁止外部研究者使用新 Opus 模型進行 LLM 預訓練研究，理由是避免遞迴自我改進（RSI）帶來的安全風險。此舉引發社群極大反彈，認為 Anthropic 在『過河拆橋』阻止外部追趕。社群迅速推出了名為 MITNC-1.0 (MIT + NO CLAUDE) 的授權條款，禁止 Anthropic 使用其軟體，據報導已有超過 11,000 個專案庫採用。",
+     "key_points": [
+      "Anthropic 宣布限制新 Opus 模型用於 LLM 預訓練研究，聲稱為防止無控的 AI 智力爆炸與安全風險",
+      "社群批評該政策為壟斷優勢，並迅速發起 MITNC-1.0 授權條款進行抵制",
+      "已有約 11,000 個 GitHub 儲存庫採用 MITNC-1.0 條款限制 Anthropic 使用其開源程式碼"
+     ],
+     "how_to_use": "這項政策雖然與你日常的資料分析和 LangGraph 自動化流程無直接影響，但提醒我們依賴封閉式商業 LLM 隨時可能面臨 API 政策變更或功能受限的風險。在你開發個人專案或 LangGraph 工具時，保持架構的多模型彈性（如優先相容本機 Ollama 或 Gemini），能避免未來因單一廠商條款變更而影響自動化腳本運作。",
+     "fallback": false
+    },
+    {
+     "ref": "c18",
+     "source": "hn",
+     "id": "50995436",
+     "metrics": {
+      "points": 177,
+      "comments": 1
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+      },
+      {
+       "label": "HN 討論（177 分）",
+       "url": "https://news.ycombinator.com/item?id=50995436"
+      }
+     ],
+     "title": "Anthropic 發布 Claude 5.6 系統名片：揭露模型對齊評測與對齊憲章更新",
+     "tags": [
+      "模型評測",
+      "AI 安全",
+      "System Card"
+     ],
+     "summary": "Anthropic 為 Claude Opus 5.6 與 Sonnet 5.6 發布了官方系統名片（System Card）技術文件。文件中記錄了模型發布前的安全與對齊測試數據，顯示 Opus 5.6 與 Sonnet 5.6 在大多數錯誤行為指標上維持或優於近期模型。同時，Anthropic 也更新了 Claude 憲章（Constitution），明確規定了模型行為準則以及在高風險領域自動將部分請求重新定向至舊版模型的對齊機制。",
+     "key_points": [
+      "官方發布 System Card 文件，提供 Opus 5.6 與 Sonnet 5.6 的安全評測與行為審計結果",
+      "評測顯示新模型在預防不對齊行為上表現比前代更佳或持平",
+      "更新 Claude 憲章文件，作為導引模型行為規範與安全轉接機制的依據"
+     ],
+     "how_to_use": "跟你的日常工作關係不大，因為這是 Anthropic 針對自身模型的安全對齊報告。不過，如果你對 Agent 評測與監控感興趣，System Card 中採用的自動化行為審計（Automated behavioral audit）思路與測試維度，可作為你設計本機 Ollama 或 LangGraph Agent 評測框架時的參考指標。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c4",
+     "source": "hn",
+     "id": "51002896",
+     "metrics": {
+      "points": 1262,
+      "comments": 520
+     },
+     "sources": [
+      {
+       "label": "HN 討論（1262 分）",
+       "url": "https://news.ycombinator.com/item?id=51002896"
+      }
+     ],
+     "title": "開發者討論從 Claude Code 轉移的替代工具首選",
+     "one_liner": "Hacker News 社群發起討論，詢問開發者在 Claude 政策與限制調整後轉用哪些替代 Coding Agent 工具。",
+     "url": "https://news.ycombinator.com/item?id=51002896",
+     "fallback": false
+    },
+    {
+     "ref": "c8",
+     "source": "hn",
+     "id": "51009951",
+     "metrics": {
+      "points": 618,
+      "comments": 265
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+      },
+      {
+       "label": "HN 討論（618 分）",
+       "url": "https://news.ycombinator.com/item?id=51009951"
+      }
+     ],
+     "title": "Claude Opus 5.6 預設開啟資料保留條款引發隱私疑慮",
+     "one_liner": "社群關注 Claude Opus 5.6 預設開啟資料保留（Data Retention）設定，對隱私保護提出質疑。",
+     "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+     "fallback": false
+    },
+    {
+     "ref": "c15",
+     "source": "hn",
+     "id": "51010557",
+     "metrics": {
+      "points": 274,
+      "comments": 152
+     },
+     "sources": [
+      {
+       "label": "HN 討論（274 分）",
+       "url": "https://news.ycombinator.com/item?id=51010557"
+      }
+     ],
+     "title": "Anthropic 限制政策遭質疑正迅速消耗社群信任",
+     "one_liner": "針對 Anthropic 連續推出的使用限制與安全政策，社群討論其商業決策對用戶信任度造成的衝擊。",
+     "url": "https://news.ycombinator.com/item?id=51010557",
+     "fallback": false
+    }
+   ]
+  },
+  "models": {
+   "items": [
+    {
+     "ref": "c82",
+     "source": "hf_models",
+     "id": "Qwen/Qwen4-35B-A3B",
+     "metrics": {
+      "likes": 11296,
+      "downloads": 475674,
+      "trending_score": 863,
+      "likes_delta": 190
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      }
+     ],
+     "title": "Qwen4-35B-A3B 開源：原生百萬上下文與長程 Agent 優化",
+     "tags": [
+      "開源模型",
+      "長文本",
+      "多模態"
+     ],
+     "summary": "阿里巴巴開源發布 Qwen4-35B-A3B 多模態模型，採用 Apache-2.0 授權，相容 Transformers 與 vLLM 等推論引擎。模型架構結合線性注意力與稀疏注意力，搭配 n-gram 嵌入技術，提供原生 1,000,000 token 的超長上下文視窗，且官方宣稱能顯著降低快取記憶體佔用。官方強調該模型特別針對長程 Agent 任務與視覺相關程式開發進行強化，並透過提升 token 效率減少互動輪次與單輪思考長度。",
+     "key_points": [
+      "原生 100 萬 token 上下文視窗，採線性與稀疏混合注意力以降低快取佔用",
+      "採用 Apache-2.0 開源授權，相容 vLLM、SGLang 與 Transformers",
+      "官方宣稱大幅強化長程工作流與前端、視覺等 Coding Agent 表現"
+     ],
+     "how_to_use": "你可以關注後續轉換為 Ollama 可用的 GGUF 版本。在你的 LangGraph 專案中，百萬級別的上下文視窗非常適合用在內部文件處理或資料分析節點，例如直接把完整的龐大 SQL Schema、資料字典與爬蟲抓回的多份完整網頁直接丟入模型比對，省去切塊做 RAG 可能漏掉關鍵脈絡的困擾。",
+     "fallback": false
+    },
+    {
+     "ref": "c85",
+     "source": "hf_models",
+     "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+     "metrics": {
+      "likes": 4711,
+      "downloads": 152991,
+      "trending_score": 1190,
+      "likes_delta": 172
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      }
+     ],
+     "title": "DeepSeek-V4.1-Flash-1214 發布：平行工具呼叫與完整 Python 編碼實作",
+     "tags": [
+      "工具呼叫",
+      "開源模型",
+      "Python"
+     ],
+     "summary": "DeepSeek 釋出採 MIT 授權的 V4.1-Flash-1214 多模態模型。官方宣稱此版本導入平行工具呼叫（parallel tool calling），能大幅減少多輪工具執行的往返等待時間。程式碼存放庫內附帶自包含的 Python 參考實作（encoding.py），支援多輪對話、思考模式、交錯圖像及工具呼叫格式轉換，並提供具 Python bindings 的 deepseek-recipe 工具庫便於串接不同 API 協議。",
+     "key_points": [
+      "支援平行工具呼叫，官方宣稱顯著縮短整體任務端到端執行時間",
+      "開源自包含的 encoding.py 實作，完整處理思考模式與工具呼叫編碼",
+      "在 Terminal-Bench 與 OSWorld 等終端及系統操作評測表現突出"
+     ],
+     "how_to_use": "其開源的 encoding.py 參考實作能讓你在 Windows 上直接了解底層提示詞結構。當你在 LangGraph 建構自動化資料蒐集工作流時，這類支援平行工具呼叫的模型，能讓 Agent 在單一節點中同時觸發多個爬蟲查詢或 SQL 資料提取，大幅降低逐一呼叫的整體等待時間。",
+     "fallback": false
+    },
+    {
+     "ref": "c86",
+     "source": "hf_models",
+     "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+     "metrics": {
+      "likes": 843,
+      "downloads": 11344,
+      "trending_score": 669,
+      "likes_delta": 114
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+      }
+     ],
+     "title": "NVIDIA Nemotron-Labs-Cascade-3-30B-A3B：聚焦終端與程式碼 Agent 的 MoE 模型",
+     "tags": [
+      "Coding Agent",
+      "MoE",
+      "開源模型"
+     ],
+     "summary": "NVIDIA 釋出 Nemotron-Labs-Cascade-3-30B-A3B，採 OpenMDW 1.1 授權。該模型為 30B 總參數、激活僅 3B 的混合專家（MoE）架構。官方表示透過將近百萬個涵蓋軟體工程、終端指令操作、前端及資安的環境任務進行強化學習訓練，在 SWE Verified 評測取得 75.7、SWE Pro V2 達 95.3，並支援 mini-swe-agent、OpenHands 等 Agent 執行框架。",
+     "key_points": [
+      "30B 總參數、3B 激活參數的 MoE 架構，對本機推論負載相對友善",
+      "專注於 Coding Agent、終端機使用與瀏覽器操作等任務訓練",
+      "官方支援 Claude Code、mini-swe-agent 與 OpenHands 等 Agent 框架"
+     ],
+     "how_to_use": "這款模型專注於終端操作與自動寫程式，雖然跟純 BI 報表製作關係不大，但因為其激活參數量僅 3B，未來若有量化版本進入 Ollama，非常適合本地開發環境。你可以將它接入 LangGraph 當作本機執行的「Python 腳本生成與除錯」節點，協助自動產生 pandas 清洗資料的程式碼。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c83",
+     "source": "hf_models",
+     "id": "meta-models/Muse-Glimmer-1.5-30B",
+     "metrics": {
+      "likes": 1500,
+      "downloads": 36579,
+      "trending_score": 1291,
+      "likes_delta": 184
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+      }
+     ],
+     "title": "Meta 釋出 Muse-Glimmer-1.5-30B 模型",
+     "one_liner": "Meta 開源 30B 級別新模型，社群熱度快速攀升。",
+     "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+     "fallback": false
+    },
+    {
+     "ref": "c84",
+     "source": "hf_models",
+     "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+     "metrics": {
+      "likes": 2397,
+      "downloads": 29753,
+      "trending_score": 2089,
+      "likes_delta": 173
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+      }
+     ],
+     "title": "Mistral 發布 NemoChonk-Nano-95B-A7B 預覽版",
+     "one_liner": "Mistral 推出 95B 總參數、7B 激活的稀疏架構預覽版模型。",
+     "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+     "fallback": false
+    },
+    {
+     "ref": "c89",
+     "source": "hf_models",
+     "id": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+     "metrics": {
+      "likes": 734,
+      "downloads": 2018639,
+      "trending_score": 566,
+      "likes_delta": 102
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF"
+      }
+     ],
+     "title": "Unsloth 提供 Muse-Glimmer-1.5-30B GGUF 權重",
+     "one_liner": "Unsloth 上架該模型的 GGUF 量化版本，方便本地推論使用。",
+     "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
+     "fallback": false
+    },
+    {
+     "ref": "c93",
+     "source": "hf_models",
+     "id": "unsloth/Qwen4-35B-A3B-GGUF",
+     "metrics": {
+      "likes": 4625,
+      "downloads": 41164875,
+      "trending_score": 345,
+      "likes_delta": 77
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+      }
+     ],
+     "title": "Unsloth 發布 Qwen4-35B-A3B GGUF 量化權重",
+     "one_liner": "Unsloth 推出 Qwen4-35B 量化版，適合匯入 Ollama 本地體驗。",
+     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+     "fallback": false
+    }
+   ]
+  },
+  "arch": {
+   "items": [
+    {
+     "ref": "c101",
+     "source": "hf_papers",
+     "id": "2612.34628",
+     "metrics": {
+      "upvotes": 176,
+      "github_stars": null
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.34628"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.34628"
+      }
+     ],
+     "title": "自治 Agent 團隊 SMAT：去中心化組織，動態增減成員與更新上下文",
+     "tags": [
+      "多 Agent 協作",
+      "架構設計",
+      "長流程任務"
+     ],
+     "summary": "傳統多 Agent 系統多依賴單一協調者（Orchestrator）或預先固定的角色分工，在長流程任務中難以應對動態變化。論文提出 SMAT（Self-Managing Agent Teams）架構，將組織權力下放給全體 Agent。每個成員皆具備對等權限，可自主決定團隊成員的加入、暫停、恢復與退出，並共同維護更新共享上下文。實驗顯示，SMAT 在 ProgramBench 評測中以低 43% 的成本超越 32 代理人團隊 8.9 分，並曾在 3 小時內動態調度多達 147 個 Agent，從零打造出超越 SMT-COMP 2026 所有五項賽道冠軍的解題器。",
+     "key_points": [
+      "每個 Agent 皆具備調整團隊結構（增減或暫停成員）與更新共享上下文的對等權限",
+      "在 ProgramBench 上較 32-agent 團隊分數提升 8.9 分，且推論成本降低 43%",
+      "實證可隨任務規模動態擴展至 147 個活躍 Agent 協同完成高度複雜任務"
+     ],
+     "how_to_use": "在 LangGraph 中，常見模式是由單一 Supervisor 節點負責所有分派，容易成為決策瓶頸。你可以借鑑 SMAT 的思路，在 LangGraph 的 State 中開放「團隊名冊」與「共享筆記」欄位，讓特定 worker 節點在發現任務變複雜時，能自主寫入狀態來啟動額外的子圖（subgraph）節點或暫停閒置節點，適合用在需要多步驟探勘的複雜爬蟲與大型資料處理流程。",
+     "fallback": false
+    },
+    {
+     "ref": "c102",
+     "source": "hf_papers",
+     "id": "2612.18102",
+     "metrics": {
+      "upvotes": 166,
+      "github_stars": 53
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.18102"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.18102"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/cyberplayground-bench/cyberplayground"
+      }
+     ],
+     "title": "CyberPlayground：跨檔案專案級 Agent 漏洞挖掘與行為診斷評測",
+     "tags": [
+      "Agent 評測",
+      "Coding Agent",
+      "軟體審查"
+     ],
+     "summary": "現有軟體漏洞檢測基準常受限於已知 CVE 導致的資料污染或合成資料缺乏真實性的問題。CyberPlayground 提供了可控的專案級評測環境，涵蓋 90 個真實開源專案、178 項審計任務與 501 個合成漏洞。評測設計跨越單點瑕疵到需要串聯整個專案線索的複雜漏洞，並能深入分析探勘擴展、漏洞識別與審計全面性。在評測的 9 款前沿模型中，表現最佳者的驗證召回率僅有 61.7%，顯示目前 Agent 在程式庫層級的審核能力仍有大幅改進空間。",
+     "key_points": [
+      "基於 90 個真實開源專案合成 501 個漏洞，避免已知 CVE 預訓練污染問題",
+      "評測尚未飽和，受測 9 款前沿模型中最高驗證召回率僅達 61.7%",
+      "不僅評估最終結果，更提供探索擴展、識別準確度與審計完整度等多維度瓶頸分析"
+     ],
+     "how_to_use": "雖然資安漏洞挖掘並非你的日常業務，但這篇論文對「如何評測 Coding Agent 的跨檔案推理能力」很有參考價值。當你在評測自己打造的 SQL 資料查詢或自動重構腳本 Agent 時，可借鑑其多維度診斷指標（探索廣度、關聯多檔案線索能力），建立比「比對最終答案對錯」更細緻的內部評測集。",
+     "fallback": false
+    },
+    {
+     "ref": "c110",
+     "source": "hf_papers",
+     "id": "2612.35428",
+     "metrics": {
+      "upvotes": 25,
+      "github_stars": null
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.35428"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.35428"
+      }
+     ],
+     "title": "INTELLECT-4：原生支援遞迴執行與常駐核心的 284B 開源 MoE 模型",
+     "tags": [
+      "開源模型",
+      "Coding Agent",
+      "RL 架構"
+     ],
+     "summary": "INTELLECT-4 是基於 DeepSeek-V4-Flash-Base 以非同步強化學習訓練的 284B 混合專家（MoE）開源模型，官方同時開源了權重與訓練執行核心 prime-agent 等套件。官方宣稱該模型在 prime-agent 中原生作為「遞迴語言模型（RLM）」運作，能在常駐 Python 核心中直接撰寫程式、透過程式碼呼叫工具、壓縮超長上下文，並動態將子任務委派給子 Agent。在 14 項涵蓋 Coding 與知識任務的評測中，有 13 項超越原基底模型，並在多項評測中展現領先的推論成本效益。",
+     "key_points": [
+      "開源 284B MoE 權重及配套工具 prime-agent、prime-rl 與 verifiers",
+      "原生 RLM 運作模式：於常駐 Python 核心內寫 code 呼叫工具、壓縮 Context 並委派子任務",
+      "官方數據指出在 14 個 Agent 基準中有 13 個優於 DeepSeek-V4-Flash-0731"
+     ],
+     "how_to_use": "284B 規模無法在 Windows 本機 Ollama 跑，但其開源的 prime-agent 架構模式極具實用性。你可以參考其「常駐 Python 核心 + 用 Code 呼叫工具而非傳統 JSON tool calling」的做法，在 LangGraph 中串接 Gemini 免費 API 與本機 Python REPL 工具節點，讓 Agent 直接透過寫 pandas 程式碼來完成資料過濾與分析，能顯著省下多輪 tool call 的 token 消耗。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c103",
+     "source": "hf_papers",
+     "id": "2612.33656",
+     "metrics": {
+      "upvotes": 75,
+      "github_stars": 1
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.33656"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.33656"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/GigaCode-AI/MegaCode-Embeddings"
+      }
+     ],
+     "title": "Hidden Positives：程式碼檢索評測失真研究",
+     "one_liner": "研究指出高達 58.9%～92.6% 的有效實作在現有程式碼檢索評測中被誤標為負樣本，導致模型實力被低估。",
+     "url": "https://huggingface.co/papers/2612.33656",
+     "fallback": false
+    },
+    {
+     "ref": "c104",
+     "source": "hf_papers",
+     "id": "2612.34550",
+     "metrics": {
+      "upvotes": 45,
+      "github_stars": 25
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.34550"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.34550"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/AQ-MedAI/Ichnia"
+      }
+     ],
+     "title": "Ichnia：具備上下文保留機制的深度研究 Agent",
+     "one_liner": "開源 35B 規模的通用與醫療深度研究 Agent，具備在上下文壓縮時保留關鍵證據的機制。",
+     "url": "https://huggingface.co/papers/2612.34550",
+     "fallback": false
+    },
+    {
+     "ref": "c105",
+     "source": "hf_papers",
+     "id": "2612.34577",
+     "metrics": {
+      "upvotes": 41,
+      "github_stars": 11
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.34577"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.34577"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/lllab-org/llscenes"
+      }
+     ],
+     "title": "LLScenes：以 Coding Agent 重構的 3D 場景資料集",
+     "one_liner": "運用 Coding Agent 撰寫 Python 程式碼，從真實照片重構 2,000 個室內外 3D 場景。",
+     "url": "https://huggingface.co/papers/2612.34577",
+     "fallback": false
+    }
+   ]
+  },
+  "github": {
+   "items": [
+    {
+     "ref": "c35",
+     "source": "github_trending",
+     "id": "ZhuLinsen/daily_stock_analysis",
+     "metrics": {
+      "stars": 78545,
+      "stars_today": 568,
+      "stars_delta": 409
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/ZhuLinsen/daily_stock_analysis"
+      }
+     ],
+     "title": "daily_stock_analysis：多市場股票自動化分析與多管道推送系統",
+     "tags": [
+      "量化分析",
+      "自動化工作流",
+      "Gemini",
+      "Ollama"
+     ],
+     "summary": "這是一套支援 A 股、港股、美股、台股等多市場的股票智慧分析系統。系統內建 AkShare、Baostock 與 YFinance 等免費行情來源，可搭配技術指標、新聞搜尋與社群輿情，產出涵蓋買賣點位與風險警報的決策報告。模型端原生支援 Gemini 與本地 Ollama，免去昂貴 API 成本；此外支援 GitHub Actions 定時執行或本地 FastAPI 服務，並能將分析報告自動推送到 Telegram、Discord 或電子郵件。",
+     "key_points": [
+      "支援 Gemini 與本地 Ollama 串接，可零額外模型費用執行日常分析",
+      "預設整合免費行情資料源，涵蓋台股、美股與 ETF 等多個市場",
+      "提供 GitHub Actions、Docker 與本地定時任務，自動推送決策報告至即時通訊軟體"
+     ],
+     "how_to_use": "你可以直接將它當成自動化排程範本，利用免費的 Gemini API Key 搭配 GitHub Actions 或 Windows 工作排程器，每日定時抓取自選股資料並推送到你的 Discord 或 Telegram。對於內部流程自動化而言，這套架構也很適合參考其資料聚合與多管道通知的串接模式。",
+     "fallback": false
+    },
+    {
+     "ref": "c60",
+     "source": "github_search",
+     "id": "lymvista/DeskDive",
+     "metrics": {
+      "stars": 5461,
+      "forks": 615,
+      "stars_delta": 484
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/lymvista/DeskDive"
+      }
+     ],
+     "title": "DeskDive：低延遲原生桌面控制工具，具備實體接管與本地確認防護",
+     "tags": [
+      "電腦操作Agent",
+      "Windows",
+      "Rust",
+      "MCP"
+     ],
+     "summary": "DeskDive 是一款採用 Rust 開發的開源桌面控制工具，提供 Windows、Linux 與 macOS 跨平台執行檔（大小約 10 至 14 MB），不依賴 Electron 或 CUDA。它能為各類 AI 模型提供低延遲螢幕觀察、滑鼠鍵盤操作及透明圖層覆蓋功能。系統設計了實體中斷機制：只要使用者移動實體滑鼠或敲擊鍵盤就會立即暫停操作，且遇到高風險動作時強制要求本地手動點擊確認，外部 MCP 客戶端無法自行繞過。",
+     "key_points": [
+      "單一輕量二進位檔案，無 Electron 與 CUDA 依賴，支援 Windows 平台",
+      "實體滑鼠與鍵盤操作可即時中斷 Agent 執行，保障桌面操作安全",
+      "高風險動作需本地點擊確認，防止外部調用繞過安全檢查"
+     ],
+     "how_to_use": "如果你在研究電腦操作 Agent，DeskDive 能在 Windows PowerShell 環境下快速安裝並透過 MCP 模式接入你的工作流。它能解決自動化腳本失控的風險，其實體中斷與本地確認機制非常適合作為 LangGraph 中執行桌面任務時的底層工具節點。",
+     "fallback": false
+    },
+    {
+     "ref": "c62",
+     "source": "github_search",
+     "id": "biomklfasery/decepticon",
+     "metrics": {
+      "stars": 394,
+      "forks": 7,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/biomklfasery/decepticon"
+      }
+     ],
+     "title": "Decepticon：基於 LangGraph 構建的自主滲透測試紅隊 Agent",
+     "tags": [
+      "LangGraph",
+      "安全測試",
+      "多工具協作"
+     ],
+     "summary": "Decepticon 是一個開源的自主 AI 紅隊滲透測試 Agent，底層採用 LangGraph 進行多工具協同調度。專案規劃了從計畫、情資蒐集、驗證到產出證據鏈的完整流程，官方宣稱在 v3.2.0 自測版本中達到 97.9% 的自我檢查通過率。它同時支援本機模型與雲端模型，在執行滲透任務時每一步驟皆會保留可審查的證據紀錄，僅限用於具備合法授權的測試環境。",
+     "key_points": [
+      "以 LangGraph 負責整體狀態調度與多工具協同合作",
+      "涵蓋計畫、情資蒐集到產出證據鏈的完整工作流程",
+      "支援本機與雲端模型，各測試階段均產出可供審查的證據"
+     ],
+     "how_to_use": "這專案直接展示了 LangGraph 在複雜多階段任務（規劃、偵察、驗證、證據串接）中的實務編排方式。即便你的本職不是資安紅隊，也可以參考它如何使用 LangGraph 串接多個本地工具，並將每個步驟的輸出組裝成可追溯證據鏈的架構。",
+     "fallback": false
+    },
+    {
+     "ref": "c70",
+     "source": "github_search",
+     "id": "yyexee/ai-stock-screener",
+     "metrics": {
+      "stars": 416,
+      "forks": 0,
+      "stars_delta": 159
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/yyexee/ai-stock-screener"
+      }
+     ],
+     "title": "ai-stock-screener：純規則與多 Agent 相容的美股因子選股工具",
+     "tags": [
+      "資料分析",
+      "CLI工具",
+      "結構化輸出",
+      "MCP"
+     ],
+     "summary": "ai-stock-screener 是一個專門針對美股的開源選股工具，核心僅需 4 個依賴即可運作。專案採用 YAML 定義選股因子策略，不需註冊外部付費資料商即可獲取 2,500 檔以上標的進行快照篩選。它支援 CLI 執行、MCP 伺服器與 Agent Skill 整合，最特別的是支援純規則模式（--no-llm），能以完全確定且可重現的方式輸出標準 JSON 結構，資料源未提供的欄位則嚴格標記為 null。",
+     "key_points": [
+      "僅需 4 個依賴套件，免申請資料商帳號即可快速篩選美股",
+      "支援 --no-llm 參數，實現純規則、低成本且可重現的量化打分",
+      "輸出嚴格的結構化 JSON 資料，天生適合腳本與 Agent 直接串接"
+     ],
+     "how_to_use": "這款工具非常適合整合到你的資料分析管線中。你可以使用 pip 安裝後，在 Python 或 Jupyter 中調用 CLI，利用 --no-llm 零成本產出標準 JSON，再交由 pandas 進行後續分析；或者將它註冊為 LangGraph 流程中的 MCP 工具，作為獲取結構化市場資料的節點。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c26",
+     "source": "github_trending",
+     "id": "NVIDIA/NOCA",
+     "metrics": {
+      "stars": 8749,
+      "stars_today": 2518,
+      "stars_delta": 2423
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/NVIDIA/NOCA"
+      }
+     ],
+     "title": "NVIDIA/NOCA",
+     "one_liner": "NVIDIA 開源的電腦操作 Agent，針對隔離機器提供桌面、瀏覽器與終端機工作流控制。",
+     "url": "https://github.com/NVIDIA/NOCA",
+     "fallback": false
+    },
+    {
+     "ref": "c33",
+     "source": "github_trending",
+     "id": "fastrepl/anarlog",
+     "metrics": {
+      "stars": 13263,
+      "stars_today": 802,
+      "stars_delta": 726
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/fastrepl/anarlog"
+      }
+     ],
+     "title": "fastrepl/anarlog",
+     "one_liner": "採用 Rust 與 SQLite 打造的本機優先會議筆記工具，不需機器人進會議並支援自備 Key。",
+     "url": "https://github.com/fastrepl/anarlog",
+     "fallback": false
+    },
+    {
+     "ref": "c41",
+     "source": "github_trending",
+     "id": "earendil-works/pi",
+     "metrics": {
+      "stars": 128531,
+      "stars_today": 321,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/earendil-works/pi"
+      }
+     ],
+     "title": "earendil-works/pi",
+     "one_liner": "整合統一 LLM 介面、Agent 迴圈、TUI 與寫程式 CLI 的 AI Agent 核心工具箱。",
+     "url": "https://github.com/earendil-works/pi",
+     "fallback": false
+    },
+    {
+     "ref": "c53",
+     "source": "github_search",
+     "id": "MiG-NJU/MiniSkydive",
+     "metrics": {
+      "stars": 676,
+      "forks": 78,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/MiG-NJU/MiniSkydive"
+      }
+     ],
+     "title": "MiG-NJU/MiniSkydive",
+     "one_liner": "探索即時電腦操作與即時互動的全雙工架構開源 Agent 專案。",
+     "url": "https://github.com/MiG-NJU/MiniSkydive",
+     "fallback": false
+    },
+    {
+     "ref": "c64",
+     "source": "github_search",
+     "id": "ThinkFlowLab/openSkydive",
+     "metrics": {
+      "stars": 247,
+      "forks": 53,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/ThinkFlowLab/openSkydive"
+      }
+     ],
+     "title": "ThinkFlowLab/openSkydive",
+     "one_liner": "跨平台的開源桌面控制工具，支援語音、文字與 MCP 協定，相容各類模型。",
+     "url": "https://github.com/ThinkFlowLab/openSkydive",
+     "fallback": false
+    }
+   ]
+  }
+ },
+ "try_one": {
+  "ref": "c70",
+  "source": "github_search",
+  "id": "yyexee/ai-stock-screener",
+  "metrics": {
+   "stars": 416,
+   "forks": 0,
+   "stars_delta": 159
+  },
+  "sources": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/yyexee/ai-stock-screener"
+   }
+  ],
+  "title": "用 CLI 快速執行美股因子篩選並輸出結構化 JSON",
+  "why": "無需 API key 即可在命令列執行美股因子篩選，輸出結構化 JSON，適合整合至 LangGraph 或透過 MCP 供 Agent 調用。",
+  "steps": [
+   "在終端機執行 `pip install ai-stock-screener` 安裝套件。",
+   "執行 `yyexe screen us_momentum_quality --no-llm --max-output 10` 進行免 LLM key 的純規則篩選。",
+   "執行 `yyexe mcp` 以 STDIO 模式啟動 MCP 伺服器，供 Agent 串接使用。"
+  ],
+  "success_check": "終端機印出包含 `strategy`、`market`、`snapshot_count` 與 `picks` 列表的 JSON 結構資料。",
+  "fallback": false
+ },
+ "warnings": [
+  "try_one: 模型判斷 c60（lymvista/DeskDive）不符合規則，跳過：DeskDive 為 Rust 開發的獨立二進位執行檔而非 Python 套件，且資料內提供的安裝指令均包含網址，不符合「以 Python 為主」及「不能輸出網址」的要求。",
+  "try_one: 模型判斷 c62（biomklfasery/decepticon）不符合規則，跳過：此專案為網路安全紅隊滲透測試（Pentest）Agent，主要用於資安偵查與漏洞驗證，不符合資料分析、流程自動化或 Agent 評測的主題需求。"
+ ]
+}
