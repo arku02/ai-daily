@@ -1,0 +1,706 @@
+{
+ "date": "2026-12-26",
+ "generated_at": "2026-12-26T00:45:54Z",
+ "models_used": [
+  "gemini-3.5-flash-lite",
+  "gemini-3.8-flash"
+ ],
+ "llm_calls": 11,
+ "tldr": [
+  "LangChain 推出將 AI Agent 推向生產環境的完整檢查清單與架構設計，協助開發者解決落地痛點。",
+  "GitHub 湧現多款支援手機與 Windows 執行的 Agent 框架與開源工具，提供開發者高實用性選項。",
+  "多篇關於自我改進與混合式 LLM 架構的研究論文發表，為未來的 Agent 設計提供理論基礎。"
+ ],
+ "sections": {
+  "news": {
+   "items": [
+    {
+     "ref": "c108",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/everything-you-need-to-take-an-agent-to-production",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/everything-you-need-to-take-an-agent-to-production"
+      }
+     ],
+     "title": "LangChain 推出託管型 Agent 服務，剖析持久化 Agent 落地生產環境的挑戰",
+     "tags": [
+      "LangSmith",
+      "LangGraph",
+      "生產部署",
+      "架構設計"
+     ],
+     "summary": "LangSmith 發表託管型 Agent 服務（LangSmith Managed Agents）與底層 Agent Server runtime，協助開發者解決 Agent 部署至生產環境的維運痛點。官方指出，本地原型雖容易搭建，但正式上線時往往需要面對任務執行 20 分鐘伺服器重啟、多使用者並行、等待人工審核數天不佔用伺服器資源，以及第三方憑證防護等問題。官方宣稱在 2026 年 12 月 31 日前，包含免費開發者在內的使用者可免費升級至 Plus 方案試用該服務。",
+     "key_points": [
+      "生產環境持久化 Agent 具有長時間執行、狀態追蹤、多使用者並行與操作實際系統四大特性。",
+      "Agent Server 專門處理任務中斷復原、跨多介面存取及人工核准（Human-in-the-loop）時的資源調度。",
+      "官方宣稱 2026 年 12 月 31 日前提供 LangSmith Plus 帳號免費體驗 Agent Server。"
+     ],
+     "how_to_use": "這篇架構檢驗清單直接對應你在 LangGraph 的設計細節。特別是在規劃內部簽核與耗時資料爬蟲時，你可以檢視自己的 Graph 是否妥善利用 checkpointer 儲存狀態，避免因本機重開或等待審批卡死程序；若有雲端部署需求，也可把握年底前的免費試用額度評估其託管架構。",
+     "fallback": false
+    },
+    {
+     "ref": "c120",
+     "source": "rss",
+     "id": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "TechCrunch AI",
+       "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
+      }
+     ],
+     "title": "待辦工具 Things 支援 MCP 協定，採本機與雲端伺服器分權架構",
+     "tags": [
+      "MCP",
+      "生產力工具",
+      "權限設計",
+      "自動化"
+     ],
+     "summary": "知名待辦清單軟體 Things 宣布推出 Model Context Protocol（MCP）公開測試，允許 AI 助理連接並操作任務資料。開發團隊釋出兩種 MCP 伺服器：Mac 本機伺服器擁有完整資料讀寫權限；雲端伺服器則供 ChatGPT、Claude 等行動端 AI 使用，僅能新增或編輯任務，無法回讀使用者的既有待辦清單。使用者更新至 Things 3.26 即可配置本機或雲端伺服器連線。",
+     "key_points": [
+      "Things 3.26 起支援 MCP 公開測試，開放 AI 建立待辦、整理專案結構與排程。",
+      "架構區分為 Mac 本機伺服器（具備完整讀寫權限）與雲端伺服器（僅支援新增寫入，無法讀取既有資料）。",
+      "支援 Claude、ChatGPT 等 AI 工具，雲端伺服器可供背景 Agent 於對話時直接建立工作項目。"
+     ],
+     "how_to_use": "由於 Things 僅限 Apple 生態系，這項發布跟你在 Windows 環境的工作關係不大。但其採用的「本機完整存取 vs 雲端單向寫入」權限分離設計很值得參考；若你用 LangGraph 為內部流程或資料分析建立自動發派任務的 Agent，也能採用類似思維限制 Agent 讀取敏感資料，僅開放單向寫入通知或工單。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c118",
+     "source": "rss",
+     "id": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
+      }
+     ],
+     "title": "Rabbit R1 迎來 OS3 軟體重大改版",
+     "one_liner": "Rabbit 為硬體裝置 R1 推送 OS3 系統更新，導入已在桌面版上線的 Agent 作業系統架構。",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+     "fallback": false
+    }
+   ]
+  },
+  "models": {
+   "items": [
+    {
+     "ref": "c76",
+     "source": "hf_models",
+     "id": "Qwen/Qwen4-35B-A3B",
+     "metrics": {
+      "likes": 11724,
+      "downloads": 536454,
+      "trending_score": 698,
+      "likes_delta": 106
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      }
+     ],
+     "title": "Qwen4-35B-A3B 發布：百萬長上下文與 MTP 加速的開源多模態模型",
+     "tags": [
+      "多模態模型",
+      "長上下文",
+      "開源權重",
+      "Agent"
+     ],
+     "summary": "Qwen 發布 Qwen4-35B-A3B 開源模型權重，採用 Apache-2.0 授權。該模型架構結合線性注意力與稀疏注意力機制，官方宣稱原生支援高達 100 萬個 token 的上下文長度，並大幅降低快取佔用。此外，模型加入更新版 Multi-Token Prediction（MTP）模組以加快推論生成速度，並特別強化長任務流程（long-horizon agentic）與視覺程式碼生成能力，相容 vLLM、SGLang 與 Hugging Face Transformers 等部署框架。",
+     "key_points": [
+      "原生支援 1,000,000 token 上下文視窗，藉由混合注意力機制降低記憶體與快取負擔",
+      "整合 Multi-Token Prediction (MTP) 模組，在不影響輸出品質下提升生成速度",
+      "專為長時間執行的 Agent 任務最佳化，官方宣稱可縮減互動輪數並精簡思考流程",
+      "採用 Apache-2.0 授權，支援社群常見的本機與自架推論框架"
+     ],
+     "how_to_use": "若你打算在 LangGraph 中建構跨多檔案的大型資料分析或日誌爬蟲 Agent，可關注此架構的長視窗處理能力。在 Windows 本機環境下，35B 等級權重通常需要透過量化後導入 Ollama 才能順暢運行；若日後 Ollama 或相容伺服器提供量化版本，很適合作為不需要外網傳輸的大型文件彙整節點。",
+     "fallback": false
+    },
+    {
+     "ref": "c77",
+     "source": "hf_models",
+     "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+     "metrics": {
+      "likes": 5103,
+      "downloads": 210061,
+      "trending_score": 739,
+      "likes_delta": 95
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      }
+     ],
+     "title": "DeepSeek-V4.1-Flash-1214 推出：支援平行工具調用與高效編碼套件",
+     "tags": [
+      "工具調用",
+      "Coding Agent",
+      "推論編碼",
+      "開源模型"
+     ],
+     "summary": "DeepSeek 推出升級版 DeepSeek-V4.1-Flash-1214，採用 MIT 授權釋出。官方基準測試顯示其在 OSWorld V2.1 達到 83.3 分，並在 Terminal-Bench 4.1 取得 61.1 分。相較於前代版本，新版最大的改進是引入平行工具調用（parallel tool calling），能大幅減少多輪調用工具時的往返與等待時間。官方也同步開源了 Python 參考實作與基於 Rust 的 deepseek-recipe 工具包，專門處理 prompt 編碼、thinking 模式與工具輸出解析。",
+     "key_points": [
+      "支援平行工具調用（Parallel Tool Calling），有效壓縮 Agent 執行外部任務的時間與輪數",
+      "官方基準測試：OSWorld V2.1 離線集 83.3 分、Terminal-Bench 4.1 達 61.1 分",
+      "提供 Python 參考實作（encoding.py）與 Rust 繫結工具包，標準化對話、思考模式與工具回傳格式",
+      "採 MIT 授權釋出，包含影像與文字處理的多模態能力"
+     ],
+     "how_to_use": "對你的 LangGraph 流程非常有幫助。當 Agent 需要同時對 SQL 資料庫下多個查詢或同時爬取數個網頁時，平行工具調用能大幅減少節點等待時間。此外，其開源的 Python encoding 實作可直接參考，用來規範自己專案中對工具調用與 thinking 輸出的解析邏輯。",
+     "fallback": false
+    },
+    {
+     "ref": "c79",
+     "source": "hf_models",
+     "id": "zai-org/GLM-5.4",
+     "metrics": {
+      "likes": 858,
+      "downloads": 9103,
+      "trending_score": 749,
+      "likes_delta": 79
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/zai-org/GLM-5.4"
+      }
+     ],
+     "title": "GLM-5.4 登場：首度採用 Loop Transformer 架構主打通用程式能力",
+     "tags": [
+      "程式模型",
+      "新模型架構",
+      "推論部署"
+     ],
+     "summary": "智譜 Z.ai 發布旗艦模型 GLM-5.4，首度導入 Loop Transformer 架構。官方宣稱該架構能以更精簡的設計達到媲美 2T 至 3T 參數等級模型的智慧水準，並提出以程式碼為核心解決廣泛任務的「Generalized Coding」概念。該模型支援雙語（中/英），並已相容於 vLLM、SGLang、TokenSpeed 與 Transformers 等多種推論框架。",
+     "key_points": [
+      "首款採用 Loop Transformer 架構的旗艦模型，官方宣稱智慧表現相當於 2T 至 3T 參數規模",
+      "核心主打 Generalized Coding，強調以程式碼能力作為多任務解決的基礎",
+      "支援中英雙語文字生成，可用於程式輔助與 Agent 流程",
+      "已支援社群常見推論引擎如 vLLM、SGLang 與 Transformers"
+     ],
+     "how_to_use": "此模型主打以程式碼解決多種自動化任務，方向符合你的 Coding Agent 與流程自動化需求。不過其權重規模極大，無法在你的 Windows 本機配備上透過 Ollama 直接運行；現階段若想在 LangGraph 嘗試，需留意未來是否有量化小模型釋出，或確認官方 API 平台是否有提供免費測試方案。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c74",
+     "source": "hf_models",
+     "id": "FermionResearch/Neutrino-2",
+     "metrics": {
+      "likes": 432,
+      "downloads": 5666,
+      "trending_score": 379,
+      "likes_delta": 160
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/FermionResearch/Neutrino-2"
+      }
+     ],
+     "title": "FermionResearch 釋出 Neutrino-2 模型",
+     "one_liner": "社群關注度快速上升的新模型 Neutrino-2，目前已在 Hugging Face 開放下載。",
+     "url": "https://huggingface.co/FermionResearch/Neutrino-2",
+     "fallback": false
+    },
+    {
+     "ref": "c75",
+     "source": "hf_models",
+     "id": "meta-models/Muse-Glimmer-1.5-30B",
+     "metrics": {
+      "likes": 1927,
+      "downloads": 64525,
+      "trending_score": 1394,
+      "likes_delta": 136
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+      }
+     ],
+     "title": "Meta 相關發布 Muse-Glimmer-1.5-30B",
+     "one_liner": "30B 級別的中型模型新權重釋出，單日下載與趨勢指標增長顯著。",
+     "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+     "fallback": false
+    },
+    {
+     "ref": "c81",
+     "source": "hf_models",
+     "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+     "metrics": {
+      "likes": 1092,
+      "downloads": 18818,
+      "trending_score": 780,
+      "likes_delta": 68
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+      }
+     ],
+     "title": "NVIDIA 釋出 Nemotron-Labs-Cascade-3-30B-A3B",
+     "one_liner": "NVIDIA 實驗室釋出 30B 規模的 Cascade 系列新模型權重供社群評測。",
+     "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+     "fallback": false
+    },
+    {
+     "ref": "c83",
+     "source": "hf_models",
+     "id": "tencent/Hy4.1-flash",
+     "metrics": {
+      "likes": 356,
+      "downloads": 2967,
+      "trending_score": 317,
+      "likes_delta": 67
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/tencent/Hy4.1-flash"
+      }
+     ],
+     "title": "騰訊釋出輕量級 Hy4.1-flash 模型",
+     "one_liner": "騰訊推出主打輕量與推論效率的 Hy4.1-flash 模型，進一步擴展其開源系列。",
+     "url": "https://huggingface.co/tencent/Hy4.1-flash",
+     "fallback": false
+    }
+   ]
+  },
+  "arch": {
+   "items": [
+    {
+     "ref": "c92",
+     "source": "hf_papers",
+     "id": "2612.41450",
+     "metrics": {
+      "upvotes": 101,
+      "github_stars": 19
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.41450"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.41450"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/AgentExams/RSIBench"
+      }
+     ],
+     "title": "RSIBench：評測 AI Agent 能否自我修改 Harness 並維持泛化能力",
+     "tags": [
+      "Agent 評測",
+      "自我改進",
+      "架構設計"
+     ],
+     "summary": "這篇論文探討遞迴自我改進（RSI）是否能在不調整模型權重的前提下實現。作者提出 RSIBench 基準測試，評估 Agent 能否根據執行軌跡修改自己的開源 Harness（Pi harness），並在未見過的新任務上驗證泛化表現。測試涵蓋終端操作、環境學習、軟體工程與科學等 100 個任務。結果顯示 Claude Opus 5 在保留任務上取得 +8.33 百分點的提升，而 GPT-5.5 整體僅提升 +0.55 百分點，甚至在科學保留任務中退步 8.33 百分點，突顯了自我改進非常容易過擬合於訓練任務。",
+     "key_points": [
+      "模型權重固定，僅透過修改周邊 Harness（Prompt、工具呼叫、上下文管理）實現自我優化循環",
+      "以保留任務（held-out tasks）評估 RSI lift，避免優化僅在特定訓練集有效",
+      "不同模型泛化能力差異極大，跨領域遷移難度高"
+     ],
+     "how_to_use": "在你的 LangGraph 流程中，這啟發了一種自動提示詞或工具鏈微調模式。你可以撰寫一個評估節點，讓 Gemini 或本機 Ollama 根據過去爬蟲失敗或 SQL 執行錯誤的歷程，自動調整 LangGraph StateGraph 中的 Prompt 樣板或工具呼叫邏輯。但必須建立獨立的驗證資料集（如未見過的 SQL 查詢或測試網頁），確認修改後的 Harness 在新任務上沒有退化。",
+     "fallback": false
+    },
+    {
+     "ref": "c94",
+     "source": "hf_papers",
+     "id": "2612.31967",
+     "metrics": {
+      "upvotes": 78,
+      "github_stars": 36
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.31967"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.31967"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/NoetixAI/awesome-org-agi"
+      }
+     ],
+     "title": "組織型 AGI：從孤立 Agent 邁向具備共用記憶與協同規則的自我演化組織",
+     "tags": [
+      "多 Agent 協作",
+      "架構設計",
+      "企業自動化"
+     ],
+     "summary": "論文指出目前的 Multi-Agent 系統多為靜態管線，在長任務中容易因上下文遺失、共用檔案衝突或成員替換而崩潰。作者提出「組織型 AGI」框架，將智慧載體從單一模型轉移至長效運作、自我演化的 Agent 組織。框架包含五個工作層級、四模組參考架構（集體認知、環境執行、組織協調、安全治理）以及成本效益自我演化目標。分析 210 個架構發現，動態調整溝通結構、更新協調程式碼與儲存協作規則，能顯著提升系統容錯與持久性，但在複雜企業級長任務中仍面臨嚴峻挑戰。",
+     "key_points": [
+      "將協作重心由靜態 Prompt 轉向可持久化、可動態更新的組織規則與共用記憶",
+      "四模組參考架構：集體認知、環境執行、組織協調與安全治理",
+      "量化分析顯示動態協調程式碼能降低單一 Agent 被替換時的性能衝擊"
+     ],
+     "how_to_use": "設計內部的審批、通知與文件處理 LangGraph 流程時，不要把協作邏輯寫死在固定節點中。你可以建立一組儲存在 SQL 資料庫或 SQLite 的「協作規格與規則表」，當處理不同格式文件或異常情境時，讓負責協調的節點動態讀取並更新這套規則，確保換用不同的開源模型（如從 Ollama 的一個模型切到另一個）時，流程規範仍能持續累積。",
+     "fallback": false
+    },
+    {
+     "ref": "c96",
+     "source": "hf_papers",
+     "id": "2612.39353",
+     "metrics": {
+      "upvotes": 47,
+      "github_stars": 37
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.39353"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.39353"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/biuboomc/Multivac-RSI"
+      }
+     ],
+     "title": "Multivac-RSI：結合統一迴圈與閘門的通用遞迴自我改進平台",
+     "tags": [
+      "自我改進",
+      "架構設計",
+      "環境整合"
+     ],
+     "summary": "Multivac-RSI 是一個實現通用遞迴自我改進的平台，旨在使各類物件朝多元目標演化。系統核心由兩大機制組成：Unified Loop 支援演化演算法的動態重寫與自我遞迴嵌套，讓 Agent 能夠改進自己的優化方法；Unified Gate 則提供受控邊界，安全存取異質裝置與環境（如 CPU、GPU、KVM 桌面、容器與 3D 模擬器）。實驗驗證了該平台跨文字、圖像、影音等模態，在科學發現、電腦操作與網路優化等場景中具備即時演算法自我調整能力。",
+     "key_points": [
+      "Unified Loop 提供動態重寫演化演算法與自我嵌套改進的能力",
+      "Unified Gate 提供隔離受控介面，保障對作業系統、容器與多模態環境的呼叫安全",
+      "支援文字、影像、音訊等多模態及多種運算環境"
+     ],
+     "how_to_use": "如果你在 Windows 環境下嘗試打造自動化操作電腦或爬蟲的 Agent，Multivac-RSI 的「安全閘門（Gate）」概念非常值得借鑑。在 LangGraph 中呼叫本機終端、瀏覽器自動化或檔案系統前，應建立一層標準化的檢驗節點，限制執行路徑與資源存取，防止自我迭代或自動生成程式碼時對本機環境造成非預期的破壞。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c95",
+     "source": "hf_papers",
+     "id": "2612.32186",
+     "metrics": {
+      "upvotes": 72,
+      "github_stars": null
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.32186"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.32186"
+      }
+     ],
+     "title": "ReSink：揭示混合架構 LLM 保留循環狀態導致重複輸出的機制",
+     "one_liner": "研究指出混合架構模型在清除歷史 KV 快取時若保留循環狀態，會引發嚴重的輸出重複問題。",
+     "url": "https://huggingface.co/papers/2612.32186",
+     "fallback": false
+    },
+    {
+     "ref": "c98",
+     "source": "hf_papers",
+     "id": "2612.35524",
+     "metrics": {
+      "upvotes": 31,
+      "github_stars": 9
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.35524"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.35524"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Omni-Verses/Omni-Agent"
+      }
+     ],
+     "title": "Omni-Agent：無需重新訓練即可解析任意模態的開源 Agent 架構",
+     "one_liner": "提出開源 Harness 架構，讓既有 LLM 能直接讀取並推理超過百種非常規模態的檔案資料。",
+     "url": "https://huggingface.co/papers/2612.35524",
+     "fallback": false
+    },
+    {
+     "ref": "c99",
+     "source": "hf_papers",
+     "id": "2612.41368",
+     "metrics": {
+      "upvotes": 30,
+      "github_stars": null
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.41368"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.41368"
+      }
+     ],
+     "title": "RSI-Galaxy：以演化、規模化與內化三階段優化 Agent 外圍 Harness",
+     "one_liner": "將 Agent 的 Prompt、工具與記憶管理外框模組化，透過演化與內化機制提升長任務執行穩定度。",
+     "url": "https://huggingface.co/papers/2612.41368",
+     "fallback": false
+    }
+   ]
+  },
+  "github": {
+   "items": [
+    {
+     "ref": "c21",
+     "source": "github_trending",
+     "id": "future-agi/future-agi",
+     "metrics": {
+      "stars": 5788,
+      "stars_today": 1180,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/future-agi/future-agi"
+      }
+     ],
+     "title": "Future AGI：開源可自架的 Agent 追蹤、評測與自動改進平台",
+     "tags": [
+      "Agent評測",
+      "監控追蹤",
+      "自架開源"
+     ],
+     "summary": "Future AGI 是一套針對 AI Agent 設計的開源基礎設施，主打將執行軌跡（Traces）、評測（Evals）與模擬（Simulations）串聯成自動改進 Agent 的迴圈。官方宣稱其架構涵蓋步步追蹤、執行成敗評測、模擬真實使用者行為、提示詞最佳化（Prompt optimization）以及具備護欄與路由功能的 Gateway。專案支援 Python 等多種語言 SDK，提供免費雲端版，並支援在具備 Docker 環境的本機以安裝指令檔一鍵自架，亦提供 Windows PowerShell 安裝腳本。",
+     "key_points": [
+      "串接追蹤、評測、模擬測試與提示詞最佳化的自我改進閉環",
+      "支援 Python SDK，提供 Live evals、Dashboards 與 CI 評測整合",
+      "內建 Gateway 與護欄功能，支援快取、模型路由與 MCP/A2A",
+      "開源且可自架，提供 Windows PowerShell 一鍵安裝腳本"
+     ],
+     "how_to_use": "在開發 LangGraph 專案時，可用於追蹤每個節點的狀態轉移與執行結果。你可以透過 Docker 本機自架或申請免費雲端帳號，在 Windows 環境下安裝 Python SDK（fi-instrumentation-otel 等套件），將 LangGraph 的執行軌跡送進 Future AGI。利用其即時評測與錯誤追蹤儀表板，快速抓出自動化流程或資料分析 Agent 在哪個步驟發生邏輯錯誤。",
+     "fallback": false
+    },
+    {
+     "ref": "c31",
+     "source": "github_trending",
+     "id": "BerriAI/litellm",
+     "metrics": {
+      "stars": 66050,
+      "stars_today": 271,
+      "stars_delta": 277
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/BerriAI/litellm"
+      }
+     ],
+     "title": "LiteLLM：統一呼叫 100+ 模型格式的開源 AI Gateway",
+     "tags": [
+      "AI Gateway",
+      "模型整合",
+      "Python SDK"
+     ],
+     "summary": "LiteLLM 是一套開源的 AI Gateway 與 Python 工具庫，將超過 100 種 LLM 供應商（如 OpenAI、Anthropic、Gemini、Bedrock 等）的 API 封裝為統一的 OpenAI 格式介面。使用者可直接透過 Python SDK 引入 completion 函式，或架設獨立的 Proxy Server 集中管理虛擬金鑰、預算、防護欄與負載平衡。官方宣稱在 1k RPS 負載下具備 8ms P95 延遲，近期亦將核心 SDK 拆分為獨立的 litellm-core 發行版，降低非必要依賴。",
+     "key_points": [
+      "統一 OpenAI 請求格式，呼叫 Gemini、Anthropic 等 100+ 家模型",
+      "支援 Python SDK 直接呼叫或自架 AI Gateway Proxy 伺服器",
+      "提供虛擬 Key、支出監控、負載平衡與防護欄等生產級功能",
+      "官方宣稱基準測試下具備 1k RPS 僅 8ms P95 的低延遲"
+     ],
+     "how_to_use": "非常適合你目前僅有 Gemini 免費金鑰與本機 Ollama 的開發環境。在 LangGraph 中呼叫模型時，不需要為不同供應商分別維護客製化代碼，只要利用 litellm 的 completion 函式或架設本機 Proxy，就能無縫切換本機 Ollama 模型與 Gemini API，完全省去改寫節點 API 格式的麻煩。",
+     "fallback": false
+    },
+    {
+     "ref": "c67",
+     "source": "github_search",
+     "id": "Bndrwe/bob",
+     "metrics": {
+      "stars": 4079,
+      "forks": 372,
+      "stars_delta": 240
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Bndrwe/bob"
+      }
+     ],
+     "title": "Bob：專為 AI Agent 設計的輕量 3D 建模與彩現引擎",
+     "tags": [
+      "Coding Agent",
+      "MCP",
+      "3D生成"
+     ],
+     "summary": "Bob 是一款專為 AI Agent 開發的 3D 建模、打光與彩現引擎，核心為僅 1.25 MB 且無外部依賴的單一執行檔，支援 Windows、Linux 與 macOS。Agent 只需撰寫約 1,000 tokens 規格的精簡 Bob 語法，引擎會即時回傳模型體積、封閉實體等結構檢查資訊，讓 Agent 自行除錯並產出 GLB 或 STL 檔案。官方宣稱其在 31 項基準測試中平均比 Blender 快 265 倍，且支援 MCP 伺服器模式，可大幅降低多變體生成的 Token 消耗。",
+     "key_points": [
+      "單一 1.25 MB 靜態二進位檔，無外部依賴，支援 Windows PowerShell 安裝",
+      "專為 Agent 設計的精簡語法，回傳自我修正所需的結構檢查資訊",
+      "內建 CPU 路徑追蹤，支援真實光照、材質、毛髮與相機軌道動畫",
+      "支援 MCP 伺服器模式，官方宣稱批次產出可節省約 70% Token"
+     ],
+     "how_to_use": "雖然與你平常的資料分析和內部簽核工作關係不大，但作為 Coding Agent 與 MCP 工具極具參考價值。如果你有使用支援 MCP 的 Coding Agent，可在 Windows 執行 install.ps1 註冊 Bob MCP 伺服器；當需要為內部報表產生簡單的 3D 圖形示意或進行 3D 列印模型修整時，可直接用自然語言讓 Agent 產出 GLB/STL 檔案。",
+     "fallback": false
+    },
+    {
+     "ref": "c68",
+     "source": "github_search",
+     "id": "lymvista/DeskDive",
+     "metrics": {
+      "stars": 6358,
+      "forks": 724,
+      "stars_delta": 223
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/lymvista/DeskDive"
+      }
+     ],
+     "title": "DeskDive：免依賴瀏覽器的跨平台桌面操作原生守護程式",
+     "tags": [
+      "電腦操作Agent",
+      "MCP",
+      "桌面自動化"
+     ],
+     "summary": "DeskDive 是一套使用 Rust 編寫的跨平台桌面操作守護程式，專為讓各類 AI 模型與 Coding Agent 具備本機作業系統操作能力。專案原生對接 Win32、MIT-SHM 與 ScreenCaptureKit 等系統底層 API，不依賴瀏覽器或 CUDA。官方特別強調人機互動安全，當實體滑鼠或鍵盤介入時會立即暫停 Agent 執行，並提供實體確認卡機制以防工具誤操作。支援作為 stdio MCP 伺服器掛載至既有 Agent，且可離線搭配本機 Ollama 運作。",
+     "key_points": [
+      "單一 Rust 二進位檔案，直接對接 Win32 等底層 API，免除瀏覽器執行期",
+      "具備實體鍵鼠優先權中斷與本機點擊確認機制，防止 Agent 失控",
+      "支援標準 stdio MCP 協定，可無痛接上多款 Coding Agent",
+      "支援純離線模式，可直接搭配本機 Ollama 運作，無需特定外部 API Key"
+     ],
+     "how_to_use": "這款工具非常適合用於解決內部流程自動化中遇到「沒有 API、只能靠 GUI 點擊」的簽核系統或舊版軟體操作。你在 Windows PowerShell 下可直接執行安裝指令取得執行檔，並透過 MCP 協定將它掛進 LangGraph 流程；搭配本機 Ollama，即可在不外流內部資料的前提下，讓 Agent 截圖並模擬點擊桌面應用程式。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c17",
+     "source": "github_trending",
+     "id": "ccch1mneyyy/dsh-Go",
+     "metrics": {
+      "stars": 77636,
+      "stars_today": 2375,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/ccch1mneyyy/dsh-Go"
+      }
+     ],
+     "title": "dsh-Go：行動端與桌面雙向遙控的 Agent 執行框架",
+     "one_liner": "將 Claude Code 等 Agent 裝進手機執行的框架，亦支援遠端遙控電腦操作。",
+     "url": "https://github.com/ccch1mneyyy/dsh-Go",
+     "fallback": false
+    },
+    {
+     "ref": "c19",
+     "source": "github_trending",
+     "id": "kalil0321/reverse-api-engineer",
+     "metrics": {
+      "stars": 11536,
+      "stars_today": 1504,
+      "stars_delta": 1543
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/kalil0321/reverse-api-engineer"
+      }
+     ],
+     "title": "reverse-api-engineer：網站自動逆向為型別化 API 客戶端",
+     "one_liner": "能將目標網站逆向工程轉化為具備型別定義的 API 客戶端，支援多款 Coding Agent。",
+     "url": "https://github.com/kalil0321/reverse-api-engineer",
+     "fallback": false
+    },
+    {
+     "ref": "c36",
+     "source": "github_trending",
+     "id": "mlflow/mlflow",
+     "metrics": {
+      "stars": 30307,
+      "stars_today": 69,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/mlflow/mlflow"
+      }
+     ],
+     "title": "MLflow：涵蓋 Agent 與評測的開源 AI 工程平台",
+     "one_liner": "提供模型、Agent 追蹤、評測與最佳化的開源生產級 AI 工程管理平台。",
+     "url": "https://github.com/mlflow/mlflow",
+     "fallback": false
+    },
+    {
+     "ref": "c38",
+     "source": "github_trending",
+     "id": "TencentCloud/Octop",
+     "metrics": {
+      "stars": 14021,
+      "stars_today": 48,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/TencentCloud/Octop"
+      }
+     ],
+     "title": "Octop：騰訊雲開源的多使用者與多 Agent 助理系統",
+     "one_liner": "支援自架部署的智慧 AI 助理平台，主打多使用者與多 Agent 協同架構。",
+     "url": "https://github.com/TencentCloud/Octop",
+     "fallback": false
+    },
+    {
+     "ref": "c39",
+     "source": "github_trending",
+     "id": "mitmproxy/mitmproxy",
+     "metrics": {
+      "stars": 48072,
+      "stars_today": 46,
+      "stars_delta": 44
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/mitmproxy/mitmproxy"
+      }
+     ],
+     "title": "mitmproxy：支援 TLS 的互動式 HTTP 攔截代理工具",
+     "one_liner": "具備 TLS 攔截能力的互動式 HTTP/HTTPS 代理工具，常用於爬蟲分析與 API 除錯。",
+     "url": "https://github.com/mitmproxy/mitmproxy",
+     "fallback": false
+    }
+   ]
+  }
+ },
+ "try_one": null,
+ "warnings": [
+  "try_one: 模型判斷 c21（future-agi/future-agi）不符合規則，跳過：官方範例與 SDK 指令高度依賴 OpenAI API Key，且資料中未提供改接 Ollama 或 Gemini 的具體設定方式，不符合讀者現有環境。",
+  "try_one: 模型判斷 c31（BerriAI/litellm）不符合規則，跳過：提供的資料範例均需使用 OpenAI 或 Anthropic 付費 API Key，且未提供 Gemini 或 Ollama 的具體設定參數，讀者無法直接依現有資料順利執行。",
+  "try_one: 模型判斷 c68（lymvista/DeskDive）不符合規則，跳過：DeskDive 為 Rust 撰寫的獨立二進位工具而非 Python 專案，資料中未提供 Python SDK 或接入 LangGraph 的具體方式，不符合「Python 為主且能接進 LangGraph」的規則。"
+ ]
+}
