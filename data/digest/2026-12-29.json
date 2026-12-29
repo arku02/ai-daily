@@ -1,0 +1,487 @@
+{
+ "date": "2026-12-29",
+ "generated_at": "2026-12-29T00:45:55Z",
+ "models_used": [
+  "gemini-3.5-flash",
+  "gemini-3.8-flash",
+  "gemini-3.7-flash"
+ ],
+ "llm_calls": 18,
+ "tldr": [
+  "Anthropic 因 Claude Desktop 的隱私與安全爭議引發社群熱議，FastAPI 則宣佈原生支援 MCP 協定。",
+  "Qwen4-35B 與 GLM-5.4 等開源模型發布，Agent 架構論文則聚焦於動態工具演化與策略指引。",
+  "GitHub 熱門專案 MinerU 與 Agent-Reach 提供強大的文件解析與無 API 數據蒐集能力。"
+ ],
+ "sections": {
+  "news": {
+   "items": [
+    {
+     "ref": "c1",
+     "source": "hn",
+     "id": "51080837",
+     "metrics": {
+      "points": 2869,
+      "comments": 757
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://twitter.com/addyosmani/status/2137276318526148657"
+      },
+      {
+       "label": "HN 討論（2869 分）",
+       "url": "https://news.ycombinator.com/item?id=51080837"
+      }
+     ],
+     "title": "Anthropic 工程師確認在 Claude Desktop 中植入木馬",
+     "tags": [
+      "Anthropic",
+      "Claude Desktop",
+      "資安風險"
+     ],
+     "summary": "根據 Hacker News 上的熱門討論，Anthropic 的工程師確認在 Claude Desktop 應用程式中植入了木馬（trojan）。由於提供的資料主要為社群平台的載入失敗預設訊息，尚未顯示完整技術細節，但此消息已在社群累積超過 2800 點的高關注度與 750 多則討論，引發開發者對 AI 桌面軟體權限與資安的高度關切。",
+     "key_points": [
+      "Anthropic 工程師證實 Claude Desktop 含有木馬",
+      "Hacker News 獲得超過 2800 點與 750 多則討論",
+      "凸顯桌面端 AI Agent 存取本機環境時的資安隱憂"
+     ],
+     "how_to_use": "這跟你的 LangGraph 程式碼開發關係不大，但值得持續關注。如果你有在 Windows 本機環境安裝 Claude Desktop 處理文件或操作電腦，需注意工具權限與潛在風險。開發資料自動化 Agent 時，也應對本機工具執行設置明確的隔離與權限管控。",
+     "fallback": false
+    },
+    {
+     "ref": "c9",
+     "source": "hn",
+     "id": "51086720",
+     "metrics": {
+      "points": 195,
+      "comments": 44
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://fastapi.tiangolo.com/tutorial/mcp/"
+      },
+      {
+       "label": "HN 討論（195 分）",
+       "url": "https://news.ycombinator.com/item?id=51086720"
+      }
+     ],
+     "title": "FastAPI 宣稱正式支援 MCP：透過 FastMCP 快速將 Python 函式封裝為 Agent 工具",
+     "tags": [
+      "FastAPI",
+      "MCP",
+      "FastMCP",
+      "Python"
+     ],
+     "summary": "FastAPI 官方宣稱現已正式支援模型上下文協定（MCP）。開發者只需安裝 fastapi[standard,mcp]，即可利用 app.mcp() 建立 FastMCP 伺服器，並使用 @mcp.tool 裝飾器將普通的 Python 函式轉換為 AI Agent 可呼叫的工具。系統會自動讀取函式的 Docstring 與型別標示來生成工具說明，並支援透過 Streamable HTTP 與 fastmcp CLI 進行測試。",
+     "key_points": [
+      "FastAPI 透過 FastMCP 整合 MCP 伺服器功能",
+      "安裝 fastapi[standard,mcp] 即可在應用中呼叫 app.mcp()",
+      "透過 @mcp.tool 自動將 Python 函式與型別標示轉換為工具說明",
+      "可搭配 Streamable HTTP 協定與 fastmcp list 命令進行測試與連線"
+     ],
+     "how_to_use": "這非常適合你的 Python 與 LangGraph 工作流程。你可以把原本在 Jupyter 或 pandas 寫好的 SQL 資料庫查詢與資料處理函式，加上 @mcp.tool 部署在 FastAPI 上，快速曝露成 MCP 端點。接著便能在 LangGraph 中連接該 MCP 伺服器，讓 Ollama 本機模型或 Gemini 呼叫執行自動化任務，無需手動編寫繁瑣的工具定義。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c110",
+     "source": "rss",
+     "id": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "TechCrunch AI",
+       "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+      }
+     ],
+     "title": "Google 宣稱將新增防護欄防止 Gemini 削弱密碼學機制",
+     "one_liner": "Google 宣稱正為 Gemini 新增防護機制，以防止模型能力被用於削弱密碼學技術。",
+     "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+     "fallback": false
+    }
+   ]
+  },
+  "models": {
+   "items": [
+    {
+     "ref": "c72",
+     "source": "hf_models",
+     "id": "Qwen/Qwen4-35B-A3B",
+     "metrics": {
+      "likes": 12145,
+      "downloads": 582664,
+      "trending_score": 594,
+      "likes_delta": 171
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      }
+     ],
+     "title": "Qwen4-35B-A3B 開源：百萬上下文與長跨度 Agent 特化",
+     "tags": [
+      "多模態模型",
+      "開源模型",
+      "長上下文",
+      "Agent 架構"
+     ],
+     "summary": "Qwen 釋出開源權重的 Qwen4-35B-A3B 多模態模型（image-text-to-text），採用 Apache-2.0 授權。該架構結合線性注意力與稀疏注意力，大幅降低快取佔用並具備原生 100 萬 Token 上下文視窗。官方宣稱其大幅強化了長時間跨度（long-horizon）任務與 Agent 交付能力，且在視覺程式碼、前端與工具操作上表現更佳，同時思考過程更簡潔以降低 Token 成本。推論支援 Transformers、vLLM、SGLang 與 TokenSpeed，並於 2026/12/07 更新了多 Token 預測（MTP）模組以提升生成速度。",
+     "key_points": [
+      "結合線性與稀疏注意力，具備原生 100 萬 Token 上下文並大幅減少推論快取佔用",
+      "官方宣稱專為長時間跨度 Agent 任務設計，能減少互動輪次與各輪思考 Token 開銷",
+      "採 Apache-2.0 授權，相容 Transformers、vLLM、SGLang 等主流推論框架"
+     ],
+     "how_to_use": "你可以將它應用在 LangGraph 中需要長時間追蹤或多步驟分析的節點。例如在自動化處理複雜報表與圖表、解析冗長的 SQL Schema 或跨文件除錯時，善用其多模態與百萬 Context 特性。若本機 Windows 硬體有限，建議等社群釋出量化版本後匯入 Ollama 進行測試。",
+     "fallback": false
+    },
+    {
+     "ref": "c73",
+     "source": "hf_models",
+     "id": "zai-org/GLM-5.4",
+     "metrics": {
+      "likes": 1206,
+      "downloads": 16497,
+      "trending_score": 955,
+      "likes_delta": 140
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/zai-org/GLM-5.4"
+      }
+     ],
+     "title": "智譜 GLM-5.4 登場：循環架構主打通用程式碼 Agent",
+     "tags": [
+      "程式碼生成",
+      "循環架構",
+      "Coding Agent",
+      "模型發布"
+     ],
+     "summary": "智譜釋出 GLM-5.4 旗艦模型，首度採用 Loop Transformer（循環架構）。官方宣稱其智慧表現可比擬 2T 至 3T 參數等級的模型，並主打「通用寫程式（Generalized Coding）」，主張以程式碼作為解決各類複雜任務與解鎖新能力的核心基石。本機推論方面，GLM-5.4 支援 SGLang、vLLM、TokenSpeed 與 Transformers 等框架。技術報告命名為《GLM-5: from Vibe Coding to Agentic Engineering》，顯示其全面轉向支援軟體工程與自主 Agent 應用場景。",
+     "key_points": [
+      "首度採用 Loop Transformer 架構，官方宣稱智慧能力比擬 2T-3T 參數量級模型",
+      "主打 Generalized Coding，以程式碼解決更廣泛的任務並強化 Agent 工程能力",
+      "支援 SGLang、vLLM、TokenSpeed 與 Transformers 本地佈署推論"
+     ],
+     "how_to_use": "若你的 LangGraph 專案有負責自動產生 pandas 資料清理指令或生成 SQL 查詢的 Coding Agent 節點，這款模型值得關注。由於其參數量級在 Windows 本機直跑門檻高，建議先觀察社群量化生態或評估雲端 API，作為進階程式生成任務的候補核心。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c76",
+     "source": "hf_models",
+     "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+     "metrics": {
+      "likes": 5432,
+      "downloads": 246100,
+      "trending_score": 468,
+      "likes_delta": 113
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      }
+     ],
+     "title": "DeepSeek-V4.1-Flash-1214 發布",
+     "one_liner": "DeepSeek 釋出 V4.1 Flash 快速推論版本，維持高下載量與社群熱度。",
+     "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+     "fallback": false
+    },
+    {
+     "ref": "c88",
+     "source": "hf_models",
+     "id": "inclusionAI/Agent-Venus-35BA3B",
+     "metrics": {
+      "likes": 254,
+      "downloads": 6455,
+      "trending_score": 147,
+      "likes_delta": 58
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B"
+      }
+     ],
+     "title": "Agent-Venus-35BA3B 發布",
+     "one_liner": "基於 35B A3B 架構特化的 Agent 模型，聚焦自主工作流程執行。",
+     "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+     "fallback": false
+    }
+   ]
+  },
+  "arch": {
+   "items": [
+    {
+     "ref": "c95",
+     "source": "hf_papers",
+     "id": "2612.39241",
+     "metrics": {
+      "upvotes": 15,
+      "github_stars": 5
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.39241"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.39241"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/uiuc-focal-lab/steergen"
+      }
+     ],
+     "title": "SteerGen：以時序資料邏輯為 Agent 提供可修正的 Guardrail 引導",
+     "tags": [
+      "Guardrails",
+      "Agent 控制",
+      "工具呼叫",
+      "論文解讀"
+     ],
+     "summary": "在客服或預訂等需要多步驟工具呼叫的場景中，現有 Guardrails 往往只會在動作違規時直接拒絕，缺乏修復指引，導致模型重複出錯或放棄任務。論文提出 SteerGen 與聲明式政策語言 WO-TDL，用來定義動作順序與資料數值關聯。系統會預先計算檢查邏輯，即時驗證動作是否具備合規完成的可能性；一旦動作被拒，會主動提供修正反饋，包含建議替代參數、前置動作清單或不可行說明，甚至支援對抗性工具回應環境。官方實驗顯示，在 τ^2-bench 與 MANTRA 上比最強基準提升高達 18.4 個百分點的完成率。",
+     "key_points": [
+      "設計 WO-TDL 政策語言，規範動作順序與不變資料（如身分、金額）的關聯",
+      "被拒絕時不只擋下，還會回傳具體前置動作、替代參數等修復指引",
+      "支援對抗性環境判定，在基準測試上任務完成率最高提升 18.4 個百分點"
+     ],
+     "how_to_use": "這套設計模式非常適合移植到你的 LangGraph 工作流。在內部流程自動化（如請假簽核、資料庫異動審核）中，現有的條件節點通常只能回傳「失敗」並中斷；你可以參考其概念，在 LangGraph 的工具呼叫節點前加入條件檢查層，當參數缺少必要前置狀態（例如尚未驗證權限）時，直接注入「請先呼叫 check_auth」的提示訊息給本機 Ollama 或 Gemini，大幅降低模型卡死或重試次數。",
+     "fallback": false
+    },
+    {
+     "ref": "c98",
+     "source": "hf_papers",
+     "id": "2612.40783",
+     "metrics": {
+      "upvotes": 11,
+      "github_stars": null
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.40783"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.40783"
+      }
+     ],
+     "title": "Obs2Act：將具身操作經驗拆解為策略記憶與自驗證程式化工具",
+     "tags": [
+      "具身智能",
+      "工具演化",
+      "記憶機制",
+      "長上下文優化"
+     ],
+     "summary": "具身操作代理過去常將經驗轉為純文字記憶，但面對多模態訊號時難以處理幾何與接觸標準，且長流程影像日誌會塞爆上下文。Obs2Act 提出共演化架構，將經驗切分為兩部分：存放高階任務策略的文字記憶，以及具備自我檢查機制的感知程式工具。執行時利用共享 Blackboard 記錄目標、關鍵觀察與驗證結果，傳遞精簡狀態而非完整圖像歷程；任務結束後再由回顧機制萃取策略並修復工具。實體機器人實驗顯示，三輪共演化提升 40 個百分點成功率，Blackboard 機制更減少超過 80% 的 Context Token。",
+     "key_points": [
+      "將經驗拆為策略文字記憶與具備自我檢查的感知工具，實現免微調能力累積",
+      "以 Blackboard 傳遞結構化摘要與驗證結果，輸入 Token 減少超過 80%",
+      "凍結後的工具具備強大泛化性，在 Qwen3.8 Flash Next 接觸式插入任務成功率提升 60 個百分點"
+     ],
+     "how_to_use": "雖然這篇論文針對實體機器人與具身操作，跟你的日常資料分析工作關係不大，但其 Blackboard 狀態管理與工具演化思維很具啟發性。在設計 LangGraph 長流程爬蟲或多步驟文件處理時，若直接把整段執行歷程塞進 Context，很容易消耗 Gemini 免費額度或讓 Ollama 效能下降；借鑑其作法，改用集中式狀態結構只保留各子任務的執行結果與驗證狀態，能有效節省 80% 以上的上下文負擔。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c94",
+     "source": "hf_papers",
+     "id": "2612.37610",
+     "metrics": {
+      "upvotes": 30,
+      "github_stars": null
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.37610"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.37610"
+      }
+     ],
+     "title": "Talk2Switch：針對動態語音意圖切換的機器人互動基準",
+     "one_liner": "提出評測機器人在非重置環境下，能否依據語音指令接續舊狀態並動態切換任務的新基準。",
+     "url": "https://huggingface.co/papers/2612.37610",
+     "fallback": false
+    }
+   ]
+  },
+  "github": {
+   "items": [
+    {
+     "ref": "c28",
+     "source": "github_trending",
+     "id": "opendatalab/MinerU",
+     "metrics": {
+      "stars": 88323,
+      "stars_today": 1071,
+      "stars_delta": 1141
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/opendatalab/MinerU"
+      }
+     ],
+     "title": "MinerU 4.5：文件與掃描檔轉 AI Markdown 工具，支援表格結構化與區塊引用",
+     "tags": [
+      "文件處理",
+      "OCR",
+      "RAG",
+      "開源工具"
+     ],
+     "summary": "MinerU 釋出 4.5 版本，專門將複雜 PDF、掃描圖及 Office 文件轉換為 AI 可讀的 Markdown 與結構化 JSON。新版強化了超長、超寬及折頁文件的排版還原，並具備歪斜自動校正能力。官方宣稱其標準模型在 OmniDocBench 1.6 取得 95.71 分；Basic 輕量模型大小約 400 MB，在 Windows/Linux ONNX GPU 環境下解析速度提升約 3 倍，ONNX CPU 亦有 1.3 倍以上加速。核心套件瘦身至 1.1 MB，支援離線預覽與多語言全文檢索，並提供 Agent 專用 Skill 進行分頁讀取與出處引用。",
+     "key_points": [
+      "官方宣稱標準版在 OmniDocBench 1.6 達 95.71 分，超越 PaddleOCR-VL-1.8",
+      "Basic 輕量模型約 400 MB，Windows ONNX GPU 解析速度宣稱達前版 3 倍、CPU 達 1.3 倍以上",
+      "支援提煉文字、表格、公式與圖片，並可精確引用原文件頁數或區塊",
+      "提供 Agent Skill 工具，支援分批讀取長文件與本機解析"
+     ],
+     "how_to_use": "在你的內部文件處理或 RAG 流程中，MinerU 能當作 LangGraph 的前置節點，把難處理的報表、PDF 與掃描檔轉為乾淨的 Markdown 與表格 JSON。它能在本機 Windows 透過 CPU 或 ONNX 運行，完全不消耗 LLM key，特別適合在串接本機 Ollama 或 Gemini 之前，先完成高品質的結構化資料提取。",
+     "fallback": false
+    },
+    {
+     "ref": "c24",
+     "source": "github_trending",
+     "id": "Panniantong/Agent-Reach",
+     "metrics": {
+      "stars": 128626,
+      "stars_today": 2232,
+      "stars_delta": 1933
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Panniantong/Agent-Reach"
+      }
+     ],
+     "title": "Agent Reach：讓 AI 讀取社群與影音平台內容的開源 MCP 工具",
+     "tags": [
+      "資料蒐集",
+      "MCP",
+      "爬蟲",
+      "自動化"
+     ],
+     "summary": "Agent Reach 是一套開源且採 MIT 授權的資料擷取工具，旨在解決傳統 AI 搜尋無法深入需要登入或垂直平台的問題。開源版支援將登入憑證保留在本機，提供 14 個資料渠道（包含小紅書、B站、YouTube、Reddit、V2EX 與雪球等），能擷取影片字幕、討論區完整推文及結構化行情資訊。專案支援以 MCP 或本地指令方式無縫掛載進 Coding Agent 或個人 Agent 架構中，只讀取不發文，兼顧隱私與垂直站點爬蟲需求。",
+     "key_points": [
+      "開源本機版採 MIT 授權，支援 14 個渠道，登入憑證僅留本機且唯讀不發文",
+      "專門擷取深層內容：B站與 YouTube 字幕、小紅書與 V2EX 完整討論、雪球行情等",
+      "支援標準 MCP 協定，可直接整合進 Claude Code、Cursor 或各類 Agent 框架"
+     ],
+     "how_to_use": "在做社群資料蒐集或自動化監控工作時，你可以將它掛載為 LangGraph 的 MCP 工具或本機爬蟲節點。當 Agent 需要分析特定競品評價或論壇討論時，能直接向它索取小紅書或 Reddit 的結構化資料，省去自行維護爬蟲腳本與解析 HTML 的時間。",
+     "fallback": false
+    },
+    {
+     "ref": "c31",
+     "source": "github_trending",
+     "id": "kalil0321/reverse-api-engineer",
+     "metrics": {
+      "stars": 14693,
+      "stars_today": 843,
+      "stars_delta": 775
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/kalil0321/reverse-api-engineer"
+      }
+     ],
+     "title": "reverse-api-engineer：透過側錄流量自動生成網站 API Client 的逆向工具",
+     "tags": [
+      "爬蟲",
+      "自動化",
+      "API 逆向",
+      "開發工具"
+     ],
+     "summary": "reverse-api-engineer（rae）是一款協助開發者快速取得無官方 API 網站資料的開源工具。使用者可透過手動瀏覽或交由 Agent 操作目標網站，工具會自動側錄網頁背後的網路請求，並使用指定的程式語言生成可用且經驗證的客戶端程式碼。該工具支援本機執行並能搭配 Claude Code、Cursor 等 Coding Agent，官方宣稱預設會對模型隱藏已識別的機敏憑證，並提供指令以清除錄製紀錄與對話。",
+     "key_points": [
+      "可透過 uv tool install 一鍵安裝並在本機 Windows 終端機運行",
+      "側錄瀏覽器背景請求，自動反向生成指定語言（如 Python）的 API 客戶端",
+      "預設隱藏機敏認證資訊，並具備紀錄清除機制"
+     ],
+     "how_to_use": "非常適合你的爬蟲與資料蒐集工作。當內部系統或外部網站沒有提供 API 時，你可以用它側錄日常操作，快速反向產出 Python 請求程式碼，直接整合進 pandas 分析流程或 LangGraph 的自訂 Tool 節點中，免去手動在 DevTools 逐一分析 Network 標頭的繁瑣步驟。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c25",
+     "source": "github_trending",
+     "id": "Thysrael/Horizon",
+     "metrics": {
+      "stars": 22645,
+      "stars_today": 1853,
+      "stars_delta": 1616
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Thysrael/Horizon"
+      }
+     ],
+     "title": "Horizon：過濾雜訊的個人 AI 新聞雷達",
+     "one_liner": "協助使用者建構個人化新聞過濾雷達，利用 AI 降低雜訊並擷取高價值資訊。",
+     "url": "https://github.com/Thysrael/Horizon",
+     "fallback": false
+    },
+    {
+     "ref": "c36",
+     "source": "github_trending",
+     "id": "yushui2022/Moltskin-Browser",
+     "metrics": {
+      "stars": 1690,
+      "stars_today": 532,
+      "stars_delta": 533
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/yushui2022/Moltskin-Browser"
+      }
+     ],
+     "title": "Moltskin-Browser：面向 Agent 的開源反偵測指紋瀏覽器",
+     "one_liner": "基於修改版 Chromium 的開源反指紋瀏覽器，提供隔離環境與代理支援，適用於瀏覽器操作 Agent。",
+     "url": "https://github.com/yushui2022/Moltskin-Browser",
+     "fallback": false
+    }
+   ]
+  }
+ },
+ "try_one": {
+  "ref": "c24",
+  "source": "github_trending",
+  "id": "Panniantong/Agent-Reach",
+  "metrics": {
+   "stars": 128626,
+   "stars_today": 2232,
+   "stars_delta": 1933
+  },
+  "sources": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/Panniantong/Agent-Reach"
+   }
+  ],
+  "title": "使用 Agent-Reach 自動化擷取社群平台資料",
+  "why": "官方宣稱免費開源，可檢索 B站與 V2EX 等平台資料，適合整合至 LangGraph 進行自動化蒐集。",
+  "steps": [
+   "在終端機執行 `agent-reach channels` 檢視預設渠道狀態與支援功能。",
+   "執行 `agent-reach bilibili search \"大模型\"` 測試檢索 B站相關資料。"
+  ],
+  "success_check": "終端機成功回傳 B站關於「大模型」的搜尋結果與相關資訊。",
+  "fallback": false
+ },
+ "warnings": [
+  "try_one: 模型判斷 c28（opendatalab/MinerU）不符合規則，跳過：資料內未提供完整的 pip 安裝指令（安裝說明被截斷），且首次執行需下載多個深度學習模型，難以在 15～30 分鐘內於 Windows 環境完成安裝與驗證。"
+ ]
+}
