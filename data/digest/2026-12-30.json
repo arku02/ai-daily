@@ -1,0 +1,689 @@
+{
+ "date": "2026-12-30",
+ "generated_at": "2026-12-30T00:45:58Z",
+ "models_used": [
+  "gemini-3.5-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.8-flash"
+ ],
+ "llm_calls": 14,
+ "tldr": [
+  "Anthropic 因 Claude Desktop 隱私掃描事件引發社群強烈反彈與信任危機。",
+  "Qwen4-35B 與 DeepSeek-V4.1-Flash 等新世代模型相繼發表並登上熱門榜。",
+  "GitHub 出現 Agent-Reach 與 MinerU 等多款專注於自動化與資料處理的熱門工具。"
+ ],
+ "sections": {
+  "news": {
+   "items": [
+    {
+     "ref": "c1",
+     "source": "hn",
+     "id": "51093837",
+     "metrics": {
+      "points": 2022,
+      "comments": 517
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://de-claude.net/"
+      },
+      {
+       "label": "HN 討論（2022 分）",
+       "url": "https://news.ycombinator.com/item?id=51093837"
+      }
+     ],
+     "title": "Anthropic 推出 Claude 跨專案訊息與 API 更新",
+     "tags": [
+      "Claude",
+      "API",
+      "開發動態"
+     ],
+     "summary": "Anthropic 近期針對 Claude 推出多項更新，包含 Pro、Max 與 Ultra 方案支援專案間的訊息傳遞，並具備權限控制與停用選項。同時，Claude 5.6 API 更改了思考摘要的串流方式，改為在思考區塊完成後才一併回傳；針對零資料保留（ZDR）也透過 Verification Portal 提供更明確的申請路徑。此外，社群與開發者也對模型表現與政策方向展開討論。",
+     "key_points": [
+      "付費方案支援跨專案訊息傳遞，可設定單次或持續權限。",
+      "Claude 5.6 API 的思考摘要改為區塊完成後才輸出，不影響文字即時串流。",
+      "無指定帳戶團隊的公司可透過 Verification Portal 申請零資料保留。"
+     ],
+     "how_to_use": "跟你的工作關係不大。因為你目前主要使用 Gemini 免費方案與本機 Ollama，沒有使用 Claude 付費 API 或訂閱，這些功能更新對你的 LangGraph 開發與資料分析工作沒有直接幫助，但可以作為了解主流模型介面與隱私政策演進的產業參考。",
+     "fallback": false
+    },
+    {
+     "ref": "c125",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/customer-experience-cx-agents-in-production-lessons-from-lyft-vodafone-and-latam-airlines",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/customer-experience-cx-agents-in-production-lessons-from-lyft-vodafone-and-latam-airlines"
+      }
+     ],
+     "title": "企業級 CX Agent 生產環境實踐：Lyft 與 LATAM 航空的系統架構經驗",
+     "tags": [
+      "LangGraph",
+      "生產環境",
+      "Agent架構"
+     ],
+     "summary": "LangChain 分享 Lyft、Fastweb+Vodafone 與 LATAM 航空在生產環境部署客戶體驗（CX）Agent 的經驗。Lyft 打造無程式碼平台供營運團隊設定 Agent；LATAM 航空則透過 Compass 系統將非結構化對話轉換為結構化訊號。文章強調先進團隊將 Agent 視為需要持續測試、監控與迭代的生產系統，並透過 LangSmith 與 LangGraph 建立從對話到結構化工作流的改進循環。",
+     "key_points": [
+      "Lyft 建立自服務平台，讓非技術營運團隊設定與發布支援 Agent",
+      "LATAM 航空開發 Compass 系統，將非結構化對話轉化為結構化分析訊號",
+      "企業實踐顯示 Agent 需要持續的測試、部署與監控，而非單次開發即完成",
+      "生產環境挑戰在於判斷對話何時應轉為結構化工作流程以提升效率"
+     ],
+     "how_to_use": "這篇案例對你在 LangGraph 中設計資料處理工作流很有參考價值。特別是 LATAM 航空「將非結構化對話轉為結構化訊號」的做法，可直接應用在你處理客戶反饋、內部通知或爬蟲蒐集到的非結構化文字時，利用 LangGraph 節點配合 Gemini 或 Ollama 提取結構化 SQL/JSON 資料，建立自動化分析流程。",
+     "fallback": false
+    },
+    {
+     "ref": "c126",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/towards-automating-eval-engineering",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/towards-automating-eval-engineering"
+      }
+     ],
+     "title": "Eval Engineering Skill：自動讀取 Repo 與 Trace 生成 Agent 評測",
+     "tags": [
+      "Agent評測",
+      "LangSmith",
+      "自動化測試"
+     ],
+     "summary": "LangChain 推出 Eval Engineering Skill，讓 Coding Agent 能分析程式碼庫（Repo）結構與 LangSmith Trace。該工具會掃描 Prompt、模型與 Tool 呼叫，並透過互動詢問使用者反饋，自動生成 Harbor 格式的可執行評測集。針對高成本或具副作用的 Tool 呼叫（如資料庫寫入），可建議模擬（Mock）執行，以建立穩定的測試環境。",
+     "key_points": [
+      "技能會掃描 Repo 中的 Prompt、Tool 與模型設定，並結合 Trace 分析實際行為",
+      "透過互動問答引導開發者確認評測方向，避免單次生成品質不佳的問題",
+      "支援模擬（Mock）有成本或具寫入風險的 Tool 呼叫，確保評測可在受控環境執行",
+      "驗證器（Verifier）測試支援比對黃金解答（Golden Answer）與引用文件"
+     ],
+     "how_to_use": "這非常適合應用在你的 LangGraph 專案評測上。你可以利用 langsmith-cli 匯出 LangGraph Agent 的執行 Trace，搭配本機 Ollama 或 Gemini API 讓 Coding Agent 讀取你的 Python 專案目錄，自動繪製 Tool 介面與產生測試案例。針對會變動 SQL 資料庫的工具進行 Mock 模擬，低成本建立個人專案的自動化評測集。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c123",
+     "source": "rss",
+     "id": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop"
+      }
+     ],
+     "title": "Claude 推出辦公室套件引發工作流數位雜訊討論",
+     "one_liner": "評論指出 Claude 內建類 Google Docs 的文件編輯功能雖然順手，但也可能帶來更多數位雜訊。",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+     "fallback": false
+    },
+    {
+     "ref": "c131",
+     "source": "rss",
+     "id": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act"
+      }
+     ],
+     "title": "美國總統川普將讓 AI 晶片出口管制法案自動生效",
+     "one_liner": "川普表示不會簽署限制中國取得先進 AI 晶發的出口管制法案，但將讓其自動成為法律。",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+     "fallback": false
+    }
+   ]
+  },
+  "models": {
+   "items": [
+    {
+     "ref": "c7",
+     "source": "hn",
+     "id": "51105330",
+     "metrics": {
+      "points": 435,
+      "comments": 113
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://github.com/simeronAI/marlin"
+      },
+      {
+       "label": "HN 討論（435 分）",
+       "url": "https://news.ycombinator.com/item?id=51105330"
+      }
+     ],
+     "title": "Marlin-4B：2.6 GB 超輕量開源模型，解碼速度與基準測試超越多款大模型",
+     "tags": [
+      "邊緣運算",
+      "開源模型",
+      "本機部署"
+     ],
+     "summary": "Simeron Technologies 開源了 Marlin 循環 KV 記憶體架構（marlin-kv）與 Marlin-4B 權重（採 Apache-2.0 授權）。Marlin-4B 基於 Qwen3.5-4B 訓練，具備 256K 上下文視窗，4-bit 權重體積僅 2.6 GB。官方評測顯示，其六項基準測試平均分為 66.0%，在 Apple M4 Max 上解碼速度達 114.9 tok/s；其綜合表現不僅勝過 Devstral 2 24B 等多款參數量更大的 Mistral 系列模型，也大幅縮短了解碼時間。此外，專案亦釋出 Marlin-4B-Dory 與 5.3 GB 的 Marlin-9B。",
+     "key_points": [
+      "Marlin-4B 4-bit 模型僅 2.6 GB，具備 256K 上下文視窗，解碼預估時間僅 11.2 秒（100 GB/s 頻寬下）。",
+      "在 HumanEval（86.6%）與 MATH-500（71.8%）等 6 項基準測試平均達 66.0%，官方數據勝過 14.3 GB 的 Devstral 2 24B（65.1%）。",
+      "採用 PyTorch 實作與開源 marlin-kv 函式庫，並提供 Marlin-4B-Dory 與 Marlin-9B 權重。"
+     ],
+     "how_to_use": "對於在 Windows 本機仰賴 Ollama 或有限硬體資源跑 Agent 的開發者來說，這類 2.6 GB 的小模型非常適合做為 LangGraph 的本地輕量節點，例如專門負責爬蟲文字摘要或簡易 SQL 語法驗證，既不佔用 GPU 記憶體，又能大幅降低推理延遲。",
+     "fallback": false
+    },
+    {
+     "ref": "c80",
+     "source": "hf_models",
+     "id": "Qwen/Qwen4-35B-A3B",
+     "metrics": {
+      "likes": 12309,
+      "downloads": 600651,
+      "trending_score": 567,
+      "likes_delta": 164
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      }
+     ],
+     "title": "Qwen4-35B-A3B 開源：原生百萬上下文視窗與強化 Agent 長程任務能力",
+     "tags": [
+      "Qwen",
+      "開源模型",
+      "長上下文"
+     ],
+     "summary": "Qwen 團隊釋出了 Qwen4-35B-A3B 的 Hugging Face Transformers 格式權重，相容於 vLLM 與 SGLang 等推理引擎。官方宣稱該架構結合線性注意力與稀疏注意力，大幅降低長序列推理的快取開銷，支援原生 1,000,000 token 上下文視窗。模型針對長程（long-horizon）Agent 任務進行深度最佳化，強化在各類專業工作流程與前端程式碼撰寫上的表現，並透過多 Token 預測（MTP）模組與更高的 Token 效率，減少任務完成所需的交互輪數與思考開銷。",
+     "key_points": [
+      "混合線性與稀疏注意力架構，支援原生 1,000,000 token 上下文視窗並降低快取記憶體佔用。",
+      "針對長程 Agent 工作流程最佳化，官方宣稱能以更少互動輪數與更簡潔的思考完成複雜任務。",
+      "更新 MTP 模組以提升生成速度，權重格式全面相容 vLLM、SGLang 與 Hugging Face Transformers。"
+     ],
+     "how_to_use": "原生百萬上下文與長程 Agent 優化非常適合 LangGraph 中的複雜內部流程處理。若團隊未來將模型掛載於私有伺服器，你可以將整份冗長的營運文件或包含多張資料表綱要的 SQL 知識庫直接丟進上下文，用它處理自動化審核或多步驟報表彙整。",
+     "fallback": false
+    },
+    {
+     "ref": "c83",
+     "source": "hf_models",
+     "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+     "metrics": {
+      "likes": 5559,
+      "downloads": 256332,
+      "trending_score": 434,
+      "likes_delta": 127
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      }
+     ],
+     "title": "DeepSeek-V4.1-Flash-1214 發布：強化平行工具呼叫與終端操作表現",
+     "tags": [
+      "DeepSeek",
+      "Coding Agent",
+      "工具呼叫"
+     ],
+     "summary": "DeepSeek 發布升級版 DeepSeek-V4.1-Flash-1214，在維持相近輸出長度的同時，新增平行工具呼叫功能，大幅減少等待時間與對話往返輪數。官方評測中，該模型在作業系統操作基準 OSWorld V2.1 取得 83.3 分，在 Terminal-Bench 4.1 取得 61.1 分，並在 SWE-sweep 達到 13.1 分。官方同時釋出包含 Python 綁定的 Rust 工具庫 deepseek-recipe 與參考腳本 encoding.py，提供多輪對話、思考模式、影像輸入及工具呼叫的提示詞編碼標準實作。",
+     "key_points": [
+      "支援平行工具呼叫（parallel tool calling），縮短工具執行輪數並提升端到端任務執行速度。",
+      "在 OSWorld V2.1（83.3 分）與 Terminal-Bench 4.1（61.1 分）等 Agent 基準測試上表現亮眼。",
+      "釋出 deepseek-recipe（Rust 與 Python 綁定）與 encoding.py，支援結構化對話、工具呼叫與思考模式解碼。"
+     ],
+     "how_to_use": "平行工具呼叫對於 LangGraph 的 ToolNode 非常實用。當你的資料蒐集 Agent 需要同時爬取多個網頁，或同時向 SQL 發出多道不相關的查詢時，平行呼叫能顯著減少圖結構（Graph）的循環等待時間；官方的 deepseek-recipe 也可作為設計工具呼叫協定的良好參考。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c10",
+     "source": "hn",
+     "id": "51104266",
+     "metrics": {
+      "points": 212,
+      "comments": 77
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://kantiai.com/"
+      },
+      {
+       "label": "HN 討論（212 分）",
+       "url": "https://news.ycombinator.com/item?id=51104266"
+      }
+     ],
+     "title": "Kanti TTS：僅 254KB 的純 CPU 神經語音合成模型",
+     "one_liner": "極小體積且僅依賴 CPU 運行的開源語音合成模型，適合邊緣設備或本機通知整合。",
+     "url": "https://kantiai.com/",
+     "fallback": false
+    },
+    {
+     "ref": "c84",
+     "source": "hf_models",
+     "id": "zai-org/GLM-5.4",
+     "metrics": {
+      "likes": 1330,
+      "downloads": 19682,
+      "trending_score": 1015,
+      "likes_delta": 124
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/zai-org/GLM-5.4"
+      }
+     ],
+     "title": "智譜開源 GLM-5.4 基礎模型",
+     "one_liner": "智譜開源新一代 GLM-5.4 權重，在開源社群迅速累積上萬次下載與高熱度。",
+     "url": "https://huggingface.co/zai-org/GLM-5.4",
+     "fallback": false
+    },
+    {
+     "ref": "c90",
+     "source": "hf_models",
+     "id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+     "metrics": {
+      "likes": 622,
+      "downloads": 173946,
+      "trending_score": 360,
+      "likes_delta": 90
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
+      }
+     ],
+     "title": "NVIDIA 釋出 Nemotron Dory2.0-4B 的 GGUF 量化版本",
+     "one_liner": "針對邊緣推理優化的 4B 模型 GGUF 權重，方便開發者直接用本機推理工具載入測試。",
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+     "fallback": false
+    }
+   ]
+  },
+  "arch": {
+   "items": [
+    {
+     "ref": "c100",
+     "source": "hf_papers",
+     "id": "2612.41976",
+     "metrics": {
+      "upvotes": 19,
+      "github_stars": null
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.41976"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.41976"
+      }
+     ],
+     "title": "SpeedCUA：非對稱雙模型架構解決電腦操作 Agent 延遲問題",
+     "tags": [
+      "電腦操作 Agent",
+      "非對稱架構",
+      "強化學習"
+     ],
+     "summary": "電腦操作 Agent（CUA）在即時環境中常受限於推論延遲。SpeedCUA 提出非對稱架構：由 4B 輕量模型擔任執行者（Executor），負責高頻的 GUI 點擊與寫程式操作；27B 模型擔任監督者（Supervisor），負責擬定計畫、糾正錯誤、審查任務與接手困難步驟。訓練採用協作自我對弈強化學習（Collaborative Self-Play RL），交替凍結並更新兩者，同時透過步數懲罰引導模型用更少步驟完成任務。論文宣稱在 OSWorld 與 Realtime-Bench 上，速度與成功率皆顯著優於同量級基準模型。",
+     "key_points": [
+      "4B 執行模型處理 GUI 與程式動作，27B 監督模型負責規劃與糾錯，避免單一大模型造成的阻塞延遲",
+      "提出 Collaborative Self-Play RL，交替更新監督者與執行者，並以步數與成功率共享獎勵",
+      "在 OSWorld-Verified、OSWorld 2.0 及 Realtime-Bench 上展現超越同級基準的速度與成功率"
+     ],
+     "how_to_use": "在設計 LangGraph 瀏覽器爬蟲或桌面自動化流程時，可借鑑此非對稱設計模式：將高頻互動（如點擊、翻頁、抓 DOM）交給本機 Ollama 跑的小模型（如 3B/7B），LangGraph 主流程只在解析失敗或需要重整策略時，才以條件分支調用 Gemini API 做高階監督，能有效壓低 API 延遲與成本。",
+     "fallback": false
+    },
+    {
+     "ref": "c101",
+     "source": "hf_papers",
+     "id": "2612.42665",
+     "metrics": {
+      "upvotes": 18,
+      "github_stars": 16
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.42665"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.42665"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/synvo-ai/FileMem"
+      }
+     ],
+     "title": "FileMem：多粒度個人檔案記憶系統，降低重複檢索成本",
+     "tags": [
+      "個人助理",
+      "多粒度記憶",
+      "RAG"
+     ],
+     "summary": "個人檔案助理處理文件、圖片、音訊等多模態資料時，常用單一檢索表示法，容易遺漏細節或重複處理。FileMem 提出多粒度（multiple fidelities）記憶架構，針對需要查證的陳述先評估現有觀察是否合格與充分；若不足，才在成本預算內深入檢查原始區域，並把產生的觀察保存供後續重複使用。評測顯示以 Qwen3.8-27B 為底座時，在 HippoCamp 基準上的檔案 F1 達 65.6，並大幅降低無依據陳述比例，重複利用觀察更讓多媒體問答序列的感知耗時減少 26.7%。",
+     "key_points": [
+      "提出多粒度記憶架構，依陳述需求評估現有資料是否充分，不足才依預算深入讀取原始檔案",
+      "留存可重複使用的觀察結果，於多媒體檢索序列中節省 26.7% 的感知運算耗時",
+      "在 HippoCamp 基準上 File F1 達 65.6，未經證實陳述率從 11.7% 降至 4.9%"
+     ],
+     "how_to_use": "若你的內部流程涉及大量 PDF、掃描圖檔或文件解析，可把 FileMem 的分級快取概念放進 LangGraph 狀態（State）中：先存輕量摘要，只有當回答需要特定細節且置信度不足時，才動態觸發深入解析工具，避免每次問答都呼叫完整多模態解析，加快回應並節省資源。",
+     "fallback": false
+    },
+    {
+     "ref": "c116",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/machine-learning-eval-scores",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/machine-learning-eval-scores"
+      }
+     ],
+     "title": "用傳統機器學習分析評測軌跡：找出 Agent 評估器盲點",
+     "tags": [
+      "Agent 評測",
+      "LangSmith",
+      "機器學習"
+     ],
+     "summary": "評測分數通常只顯示各軌跡是否通過，很難直接看出哪些行為導致失敗。LangChain 團隊分享以傳統機器學習訓練代理模型（Surrogate Model）的做法：將 trace 轉為數值特徵（工具呼叫次數、檢索篇數、輪次、錯誤數、Token 與時間），再以此特徵預測評估器判定。此模型完全不需額外 LLM 呼叫，卻能快速揭露特徵與通過率的關聯，甚至抓出評估器本身的缺陷（例如 Chat LangChain 曾發現某評估器幾乎讓所有無回答的錯誤軌跡都通過）。",
+     "key_points": [
+      "將 trace 轉成數值統計特徵（工具調用、輪次、耗時）與文字嵌入，訓練輕量 ML 模型預測評分",
+      "不花費 LLM 成本即可找出哪些特徵值區間顯著影響評測結果，協助鎖定除錯方向",
+      "能有效檢驗評估器自身的漏洞與不合理判定，輔助校準評測標準"
+     ],
+     "how_to_use": "你在做 LangGraph 專案評測時，可直接用 pandas 整理 trace log 中的統計數據（如步驟數、工具呼叫次數、執行耗時），配合 scikit-learn 訓練決策樹或邏輯迴歸，分析失敗軌跡的特徵分布，快速找出哪些工具經常引發錯誤，完全不需消耗付費 API。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c107",
+     "source": "hf_papers",
+     "id": "2612.37771",
+     "metrics": {
+      "upvotes": 10,
+      "github_stars": 17
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.37771"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.37771"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/shash42/decision-assistants"
+      }
+     ],
+     "title": "Decision Assistants：預測行動後果的決策輔助模型",
+     "one_liner": "透過預測真實世界行動的自然語言後果，協助使用者依偏好做出更佳決策。",
+     "url": "https://huggingface.co/papers/2612.37771",
+     "fallback": false
+    },
+    {
+     "ref": "c117",
+     "source": "rss",
+     "id": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "LangChain Blog",
+       "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories"
+      }
+     ],
+     "title": "raven-1：以輕量 MoE 評估百萬 Token 軌跡",
+     "one_liner": "結合 70M 投影模型與修剪版 MoE 模型，低成本評估高達 500 萬 Token 的軌跡。",
+     "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
+     "fallback": false
+    }
+   ]
+  },
+  "github": {
+   "items": [
+    {
+     "ref": "c29",
+     "source": "github_trending",
+     "id": "Panniantong/Agent-Reach",
+     "metrics": {
+      "stars": 130253,
+      "stars_today": 1676,
+      "stars_delta": 1627
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Panniantong/Agent-Reach"
+      }
+     ],
+     "title": "Agent Reach：讓 AI 讀懂社群與影音內容的開源工具",
+     "tags": [
+      "網頁爬蟲",
+      "社群資料",
+      "MCP",
+      "開源工具"
+     ],
+     "summary": "Agent Reach 是一套專為個人與 Coding Agent 設計的開源工具，主打補足傳統搜尋無法觸及的登入內容、中文垂直社群與影音字幕。它能擷取小紅書筆記與評論、B站與 YouTube 字幕、Reddit 與 V2EX 討論串，以及雪球行情等結構化資訊。專案提供本機開源版與雲端託管版，本機版以 MIT 授權釋出，標榜只讀不發帖且登入狀態只留存本機，能透過 MCP 協定或指令直接整合進常見的 Agent 環境。",
+     "key_points": [
+      "支援小紅書、B站、YouTube、Reddit、V2EX 等多個社群平台與影音字幕解析",
+      "本機開源版採 MIT 授權，憑證與登入態只保存在本機，不讀取密碼庫",
+      "支援透過遠端或本地 MCP 協定介接 Claude Code、Cursor、OpenClaw 等 Agent"
+     ],
+     "how_to_use": "在你的自動化爬蟲流程中，社群平台與影音字幕常需要額外維護 Session。你可以將 Agent Reach 當作 LangGraph 工作流中的外部工具節點（Tool Node），負責擷取 YouTube 字幕或社群論壇的討論文字，再交由下游的 pandas 進行輿情或競品分析，省去自己手寫反爬與解析邏輯的時間。",
+     "fallback": false
+    },
+    {
+     "ref": "c32",
+     "source": "github_trending",
+     "id": "opendatalab/MinerU",
+     "metrics": {
+      "stars": 89041,
+      "stars_today": 1025,
+      "stars_delta": 718
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/opendatalab/MinerU"
+      }
+     ],
+     "title": "MinerU 4.5：多格式複雜文件轉結構化 Markdown 解析器",
+     "tags": [
+      "文件處理",
+      "OCR",
+      "Markdown",
+      "RAG"
+     ],
+     "summary": "MinerU 是由 OpenDataLab 開發的高效能文件解析工具，專注於將複雜的 PDF、OFD、微軟 Office、WPS、Apple iWork 及掃描圖檔轉換為結構化 Markdown 與 JSON。在 4.5 版本中，官方宣稱 Basic 方案將小模型體積控制在約 400 MB，並使 Windows 與 Linux 的 ONNX GPU 解析速度提升約 3 倍。核心套件與 WebUI 分離後體積大幅縮小，能自動校正文件歪斜，並具備強化的表格提取與多語系全文搜尋能力。",
+     "key_points": [
+      "支援 PDF、Office、WPS、LaTeX、EPUB 等多種格式直接轉換，免預先轉 PDF",
+      "官方宣稱 Basic 方案模型體積約 400 MB，Windows ONNX GPU 解析速度提升約 3 倍",
+      "能精確擷取文本、表格、公式與圖片，並輸出結構化 Markdown 或 JSON"
+     ],
+     "how_to_use": "在建構 RAG 知識庫或內部公文流程時，PDF 與掃描檔的表格常常難以解析。你可以在 Windows 環境下搭配 ONNX 執行 MinerU，將雜亂的 Office 與 PDF 報告轉為乾淨的 Markdown，再銜接 LangGraph 的文件切分與向量化節點，大幅提升後續檢索與資料分析的準確度。",
+     "fallback": false
+    },
+    {
+     "ref": "c44",
+     "source": "github_trending",
+     "id": "google/langextract",
+     "metrics": {
+      "stars": 40113,
+      "stars_today": 103,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/google/langextract"
+      }
+     ],
+     "title": "LangExtract：具精確原文對齊的結構化資訊抽取函式庫",
+     "tags": [
+      "資訊抽取",
+      "Gemini",
+      "Ollama",
+      "Python 函式庫"
+     ],
+     "summary": "LangExtract 是 Google 開源的 Python 函式庫，專注於利用 LLM 從非結構化文字中抽取高精度的結構化資訊。其核心特色在於「精確來源對齊（Source Grounding）」，能將每個抽取欄位對應回原文的具體位置，並生成互動式 HTML 視覺化標記。套件針對長文件進行了切塊與多輪抽取最佳化，且原生支援 Google Gemini API 與本機 Ollama 介面，不需要微調模型，僅需少量範例即可依指定 Schema 穩定輸出。",
+     "key_points": [
+      "抽取欄位具備精確原文對齊，並可自動產出互動式 HTML 視覺化標註報告",
+      "原生支援 Google Gemini 與本機 Ollama，適合純免費或本地環境運作",
+      "針對長文字具備切塊與多次比對策略，強化抽取召回率與 Schema 一致性"
+     ],
+     "how_to_use": "非常適合加入你的 LangGraph 內部文件審查與簽核流程。你可以設定好目標 Schema，串接免費的 Gemini API 或本機 Ollama 抽取合約與非結構化報告中的關鍵欄位，隨後轉入 pandas 或 SQL 資料庫存檔；系統產出的視覺化 HTML 還能直接提供人工覆核，15 分鐘內即可寫成腳本測試。",
+     "fallback": false
+    },
+    {
+     "ref": "c37",
+     "source": "github_trending",
+     "id": "bytedance/deer-flow",
+     "metrics": {
+      "stars": 87469,
+      "stars_today": 401,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/bytedance/deer-flow"
+      }
+     ],
+     "title": "DeerFlow 2.0：整合子 Agent 與沙盒架構的執行框架",
+     "tags": [
+      "多 Agent 協同",
+      "沙盒環境",
+      "工作流",
+      "開源框架"
+     ],
+     "summary": "DeerFlow 2.0 是字節跳動（ByteDance）開源的超級 Agent 調度框架，由先前的 Deep Research 架構完全重寫而成。它透過子 Agent（Sub-agents）、記憶機制（Memory）與隔離沙盒（Sandboxes）的協同運作，並具備可擴充的技能擴展機制。專案提供互動式引導設定檔、Docker 隔離沙盒與網頁介面，支援 Claude Code、Cursor 等 Coding Agent 指令一鍵初始化，並整合了其自研的搜尋與爬蟲工具套件。",
+     "key_points": [
+      "2.0 版本架構全面重寫，核心調度子 Agent、記憶體系統與安全沙盒",
+      "提供 Docker 沙盒鏡像與本地開發環境，內建 make 指令精靈協助初始化",
+      "整合可擴充技能機制與 InfoQuest 搜尋爬蟲工具集"
+     ],
+     "how_to_use": "雖然與你目前以 LangGraph 和純 Python 腳本為主的架構重疊度較高，直接搬到既有專案的必要性不大；但如果你想研究多 Agent 調度、記憶管理與 Docker 沙盒程式碼執行的實作架構，可以直接在 Windows 上以 Docker 跑起來，參考其子任務拆解與沙盒安全隔離的設計思路。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c36",
+     "source": "github_trending",
+     "id": "yushui2022/Moltskin-Browser",
+     "metrics": {
+      "stars": 2140,
+      "stars_today": 480,
+      "stars_delta": 450
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/yushui2022/Moltskin-Browser"
+      }
+     ],
+     "title": "Moltskin-Browser",
+     "one_liner": "基於 Chromium 深度修改的防關聯指紋瀏覽器，提供隔離環境與代理支援，專供各類 Agent 爬蟲操作。",
+     "url": "https://github.com/yushui2022/Moltskin-Browser",
+     "fallback": false
+    },
+    {
+     "ref": "c40",
+     "source": "github_trending",
+     "id": "infiniflow/ragflow",
+     "metrics": {
+      "stars": 96670,
+      "stars_today": 280,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/infiniflow/ragflow"
+      }
+     ],
+     "title": "RAGFlow",
+     "one_liner": "主打 Agent 原生架構的 RAG 知識庫與上下文基礎設施，提供深度文件解析與檢索增強服務。",
+     "url": "https://github.com/infiniflow/ragflow",
+     "fallback": false
+    },
+    {
+     "ref": "c70",
+     "source": "github_search",
+     "id": "malhotrawesley/smolagents",
+     "metrics": {
+      "stars": 503,
+      "forks": 0,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/malhotrawesley/smolagents"
+      }
+     ],
+     "title": "smolagents",
+     "one_liner": "支援 Windows 與多種 LLM 的輕量級 Python 函式庫，專注於沙盒程式碼執行與多步工具調用 Agent。",
+     "url": "https://github.com/malhotrawesley/smolagents",
+     "fallback": false
+    },
+    {
+     "ref": "c72",
+     "source": "github_search",
+     "id": "Johngoel2000/ragas",
+     "metrics": {
+      "stars": 499,
+      "forks": 0,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Johngoel2000/ragas"
+      }
+     ],
+     "title": "ragas",
+     "one_liner": "評測 LLM 應用檢索與生成品質的測試框架，可針對測試資料集量化評分 RAG 表現。",
+     "url": "https://github.com/Johngoel2000/ragas",
+     "fallback": false
+    }
+   ]
+  }
+ },
+ "try_one": {
+  "ref": "c44",
+  "source": "github_trending",
+  "id": "google/langextract",
+  "metrics": {
+   "stars": 40113,
+   "stars_today": 103,
+   "stars_delta": null
+  },
+  "sources": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/google/langextract"
+   }
+  ],
+  "title": "試用 LangExtract 抽取結構化資訊並產生可視化對照",
+  "why": "原生支援 Gemini 與 Ollama，能把非結構化文本對齊原文精準抽取，適合當作內部文件處理或 LangGraph 抽取節點。",
+  "steps": [
+   "在 Python 中匯入 langextract，透過 lx.data.ExampleData 與 lx.data.Extraction 定義少樣本範例與抽取規則。",
+   "呼叫 lx.extract 傳入待處理文字、提示詞與範例，並指定 model_id=\"gemini-3.5-flash\"（或切換至 Ollama 模型）執行抽取。",
+   "呼叫 lx.io.save_annotated_documents 將結果存為 JSONL，再以 lx.visualize 產出 visualization.html 檔案。"
+  ],
+  "success_check": "在本機產生 visualization.html，開啟後可在瀏覽器中檢視原文與抽取實體的對照標註畫面。",
+  "fallback": false
+ },
+ "warnings": []
+}
