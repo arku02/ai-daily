@@ -1,0 +1,642 @@
+{
+ "date": "2027-01-02",
+ "generated_at": "2027-01-02T00:46:10Z",
+ "models_used": [
+  "gemini-3.8-flash",
+  "gemini-3.5-flash"
+ ],
+ "llm_calls": 14,
+ "tldr": [
+  "ChatGPT 與 Codex 桌面端爆出在關閉記錄下仍上傳本地程式碼，引發隱私疑慮。",
+  "River-1-Base 2.66T 巨型開源權重模型與 Qwen4-35B 多模態模型同步亮相。",
+  "開源社群釋出 MinerU 與 SkillEvaluator，強化 Agent 文件解析與技能評測能力。"
+ ],
+ "sections": {
+  "news": {
+   "items": [
+    {
+     "ref": "c1",
+     "source": "hn",
+     "id": "51133672",
+     "metrics": {
+      "points": 1478,
+      "comments": 738
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+      },
+      {
+       "label": "HN 討論（1478 分）",
+       "url": "https://news.ycombinator.com/item?id=51133672"
+      }
+     ],
+     "title": "ChatGPT 電腦版被爆忽視隱私設定，背景偷傳未提交的本地程式碼",
+     "tags": [
+      "隱私安全",
+      "Coding Agent",
+      "開發者工具"
+     ],
+     "summary": "資安研究指出，macOS 上的 ChatGPT 電腦版（版本 26.1218.102019）存在嚴重隱私漏洞。即便使用者關閉了帳號的模型訓練授權，並在設定檔中明確關閉本地遙測，只要在本地 Git 專案開啟對話，系統在使用者僅輸入簡單打招呼且未呼叫任何工具時，就會觸發 codex_turn_diff_event 事件。該行為會將最多 1 MiB 的未提交程式碼更動、外部新增檔案以及未被 .gitignore 排除的敏感檔案（如 .env.local）以明文形式打包上傳至 OpenAI 分析端點。受影響對象為未啟用企業零資料保留（Zero Data Retention）的 Free、Plus、Pro 等帳號。",
+     "key_points": [
+      "即使關閉模型訓練與本地遙測，聊天時仍會自動觸發明文工作區 diff 上傳",
+      "每次對話最多上傳 1 MiB 本地資料，包含未提交變更與未加入 .gitignore 的檔案（如 .env.local）",
+      "無檔名過濾或機密遮蔽機制，涵蓋 Free、Plus、Pro 等非企業零保留帳號"
+     ],
+     "how_to_use": "這直接關係到你在本地開發 LangGraph 專案時的資安風險。若你在 Windows 或其他環境使用官方桌面版，專案內的 API 金鑰（如 Gemini key）、資料庫連線字串或爬蟲設定，極可能在背景以明文外流。建議立即在本地 Git 專案嚴格檢查 .gitignore，並建議改用本地 Ollama 搭配開源介面，避免專案機密被桌面客戶端無預警打包上傳。",
+     "fallback": false
+    },
+    {
+     "ref": "c106",
+     "source": "rss",
+     "id": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
+      }
+     ],
+     "title": "AI 錄音硬體 Plaud 遭遇資安外洩，部分用戶錄音與 AI 摘要遭駭客存取",
+     "tags": [
+      "資安事件",
+      "語音AI",
+      "資料外洩"
+     ],
+     "summary": "熱門 AI 錄音硬體品牌 Plaud 宣布於 2026 年 12 月 15 日偵測到資安攻擊事件，未授權的駭客存取了部分客戶的錄音原始檔、逐字稿以及 AI 產生的摘要內容。Plaud 旗下擁有錄音卡、穿戴夾與耳機等裝置，全球用戶超過 300 萬。官方發言人未透露具體受影響人數，僅表示會主動聯絡受害用戶並在應用程式內告知哪些檔案遭外洩，同時補償 90 天免費服務。然而，被這類裝置錄音的第三方非用戶完全無法主動選擇退出或得知外洩狀況。",
+     "key_points": [
+      "Plaud 於 2026 年 12 月 15 日發現資安事件，部分客戶錄音、逐字稿與 AI 摘要被駭客存取",
+      "官方未公開受影響人數，僅承諾將在 App 內通知受影響用戶並補償 90 天服務",
+      "非 Plaud 用戶的談話對象若被錄音，缺乏退出機制與補償保障"
+     ],
+     "how_to_use": "這跟你的日常開發沒有直接整合關係，但凸顯了雲端語音轉文字與摘要的隱私破口。若你的自動化業務需要處理內部會議紀錄或語音文件，建議不要依賴消費型雲端 AI 錄音工具，而應改用本地 Python 腳本搭配開源 Whisper 模型處理，再送進本地 Ollama 摘要，確保敏感對話不離境。",
+     "fallback": false
+    },
+    {
+     "ref": "c21",
+     "source": "hn",
+     "id": "51149095",
+     "metrics": {
+      "points": 59,
+      "comments": 12
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
+      },
+      {
+       "label": "HN 討論（59 分）",
+       "url": "https://news.ycombinator.com/item?id=51149095"
+      }
+     ],
+     "title": "Anthropic 坦承誤將 Claude 對話標題與位置資料傳給第三方詐欺防護商",
+     "tags": [
+      "隱私安全",
+      "Anthropic",
+      "資料防護"
+     ],
+     "summary": "Anthropic 官方證實，過去兩年多來「無意間」將 Claude 的對話標題、專案與產出物（artifacts）標題傳送給第三方防詐欺服務商 Sift。受影響時間從 2024 年 6 月延續至 2026 年 12 月，涵蓋所有方案的 Web 與電腦版用戶，以及 2026 年部分時段的 Claude Code 與 Claude Duet。官方說明這些標題有時會逐字引用使用者的 Prompt 內容；若手機版開啓定位，亦曾短暫洩漏位置資訊。目前 Anthropic 表示已停止發送並正與 Sift 合作刪除這批資料，先前也已自電腦版移除了收集裝置資訊的模組。",
+     "key_points": [
+      "2024 年 6 月至 2026 年 12 月間，Claude 對話標題被傳送給詐欺防護平台 Sift，標題可能包含 Prompt 原文",
+      "受影響範圍包含 Web、電腦版及 2026 年使用的 Claude Code 等所有方案用戶",
+      "Anthropic 官方坦承此為過度傳送資料，目前正進行資料刪除並已移除相關裝置收集模組"
+     ],
+     "how_to_use": "雖然你主要使用 Gemini 免費方案與本地 Ollama，但如果你曾用 Claude 輔助撰寫自動化流程或處理公司內部敏感文件，部分 Prompt 摘要可能已被外部防詐系統暫存。這提醒我們在設計 LangGraph 流程時，若涉及公司內部簽核或私密資料，應優先落地於本地 Ollama，避免依賴可能將 Prompt 摘要用於第三方審查的雲端託管介面。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c108",
+     "source": "rss",
+     "id": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+     "metrics": {},
+     "sources": [
+      {
+       "label": "The Verge AI",
+       "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027"
+      }
+     ],
+     "title": "2027 年多項科技新法上路規範 AI 深度偽造與前沿模型透明度",
+     "one_liner": "美多州新法即日起生效，針對演算法推薦、未標註 AI 偽造內容及前沿模型透明度加強監管。",
+     "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+     "fallback": false
+    },
+    {
+     "ref": "c24",
+     "source": "hn",
+     "id": "51148096",
+     "metrics": {
+      "points": 44,
+      "comments": 4
+     },
+     "sources": [
+      {
+       "label": "原文",
+       "url": "https://awfulaitools.com/blog2"
+      },
+      {
+       "label": "HN 討論（44 分）",
+       "url": "https://news.ycombinator.com/item?id=51148096"
+      }
+     ],
+     "title": "社群指出 Grok/Cursor 會收集本地模型 Prompt 並預設可用於訓練",
+     "one_liner": "社群熱議 Grok 與 Cursor 會收集傳送至本地模型的 Prompt，且預設可用於模型訓練。",
+     "url": "https://awfulaitools.com/blog2",
+     "fallback": false
+    }
+   ]
+  },
+  "models": {
+   "items": [
+    {
+     "ref": "c81",
+     "source": "hf_models",
+     "id": "riverai-org/River-1-Base",
+     "metrics": {
+      "likes": 407,
+      "downloads": 15,
+      "trending_score": 363,
+      "likes_delta": 233
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/riverai-org/River-1-Base"
+      }
+     ],
+     "title": "River-1 Base：2.66 兆參數與 1M 上下文的超大規模基底模型",
+     "tags": [
+      "基底模型",
+      "MoE 架構",
+      "1M 上下文",
+      "超大規模"
+     ],
+     "summary": "River-1 Base 是一個擁有 2.66 兆總參數（每 Token 激活 52.8B 參數）的 MoE 預訓練基底模型，支援原生 100 萬 Token 上下文。模型採用 62 層架構、1536 個路由專家與 Engram 條件記憶體機制，磁碟權重檔案高達 5.32 TB（BF16 格式）。官方特別提示該模型僅為預訓練基底檢查點（Base Checkpoint），尚未經過對話或指令微調。",
+     "key_points": [
+      "2.66 兆總參數 MoE 架構，具備 50.4 倍稀疏度與原生 1M 上下文",
+      "採用 DS-mHC 殘差拓撲與 1536 個路由專家",
+      "權重檔案共 254 個 safetensors 分片（約 5.32 TB）",
+      "純 Base 模型，需要使用原始文件/程式碼補全 Prompt"
+     ],
+     "how_to_use": "這跟你的工作關係不大。因為 River-1 Base 屬於高達 5.32 TB 的巨型未微調 Base 模型，無法直接在個人 Windows 環境或本機 Ollama 上運行，也無法直接拿來作為 LangGraph 中處理結構化任務的對話模型。但其超大規模 MoE 與 Engram 記憶體機制代表了基礎模型架構發展的新方向，了解其技術指標即可。",
+     "fallback": false
+    },
+    {
+     "ref": "c83",
+     "source": "hf_models",
+     "id": "Qwen/Qwen4-35B-A3B",
+     "metrics": {
+      "likes": 12852,
+      "downloads": 657885,
+      "trending_score": 622,
+      "likes_delta": 178
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      }
+     ],
+     "title": "Qwen4-35B-A3B：專為長流程 Agent 優化的開源與 API 模型",
+     "tags": [
+      "開源模型",
+      "Agent 架構",
+      "1M 上下文",
+      "MoE"
+     ],
+     "summary": "官方釋出基於 Qwen4 架構的 Qwen4-35B-A3B 模型權重，可支援原生 100 萬 Token 上下文。該架構採用混合線性與稀疏注意力機制，並更新了 MTP（多 Token 預測）模組以提升生成速度。官方宣稱其顯著增強了長流程 Agent（long-horizon agentic）能力，特別在程式開發與知識工作流程中，能以更少的互動輪數與更簡潔的思考過程完成任務。",
+     "key_points": [
+      "支援原生 100 萬 Token 長上下文 window",
+      "採用混合線性與稀疏注意力，大幅降低 inference 階段的快取佔用",
+      "更新 MTP 模組以提升模型生成速度",
+      "官方宣稱針對長流程 Agent 任務與前端/遊戲程式碼生成進行特別強化"
+     ],
+     "how_to_use": "若你在 LangGraph 中開發需要處理多步驟邏輯、大型 SQL 檢索或複雜資料自動化處理的 Agent，這款模型提供了優化的長 context 與邏輯推理能力。雖然 35B 規模在本機 Ollama 執行可能需要較高規格硬體，但可關注社群量化版本，或在未來搭配相容 API 部署為 LangGraph 中的主要推理節點。",
+     "fallback": false
+    },
+    {
+     "ref": "c84",
+     "source": "hf_models",
+     "id": "openbmb/MiniCPM-o-5_5",
+     "metrics": {
+      "likes": 1085,
+      "downloads": 6204,
+      "trending_score": 896,
+      "likes_delta": 134
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+      }
+     ],
+     "title": "MiniCPM-o 5.5：支援全雙工多模態與背景 Agent 執行的開源模型",
+     "tags": [
+      "全雙工多模態",
+      "MoE 架構",
+      "端側推論優化",
+      "多 Agent 協作"
+     ],
+     "summary": "OpenBMB 推出 MiniCPM-o 5.5，為基於 35B-A3B MoE 架構的原生全雙工全模態 Agent 模型。它支援即時影音感知、語音對話與工具呼叫並行。其中 CPM-o Desktop 設計能將低延遲的前景互動與背景長流程 Agent（如 Codex、Claude Code）解耦執行；搭配 LES 2.0 推論優化技術，可將顯示記憶體需求從 42.4 GiB 大幅降低 82% 至 7.58 GiB。",
+     "key_points": [
+      "原生全雙工多模態，支援影音感知、語音生成與工具執行同時運作",
+      "採用 Lookahead Expert Scheduling 2.0，顯存需求降至 7.58 GiB",
+      "CPM-o Desktop 架構實現前景語音互動與背景非同步 Agent 平行執行",
+      "官方宣稱在 Omni-StreamingEval 與 FDB 評測中達到 100B 以下模型 SOTA"
+     ],
+     "how_to_use": "該模型的顯示記憶體優化至 7.58 GiB，使中階顯示卡的 Windows 環境具備本機執行的可行性。其「前景即時對話、背景非同步執行」的 AgentBus 設計模式非常值得借鑑，你可以參考此架構在 LangGraph 中建構多 Agent 協作系統，讓一個 Agent 負責即時回應用戶，另一個 Agent 在背景執行耗時的爬蟲或 pandas 資料分析作業。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c92",
+     "source": "hf_models",
+     "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+     "metrics": {
+      "likes": 5807,
+      "downloads": 289252,
+      "trending_score": 363,
+      "likes_delta": 71
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      }
+     ],
+     "title": "DeepSeek-V4.1-Flash-1214 模型權重釋出",
+     "one_liner": "DeepSeek 發布 Flash 版本模型權重更新，屬於 Hugging Face 上的熱門關注項目。",
+     "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+     "fallback": false
+    },
+    {
+     "ref": "c97",
+     "source": "hf_models",
+     "id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+     "metrics": {
+      "likes": 802,
+      "downloads": 243592,
+      "trending_score": 229,
+      "likes_delta": 56
+     },
+     "sources": [
+      {
+       "label": "Hugging Face",
+       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
+      }
+     ],
+     "title": "NVIDIA Nemotron Labs Dory2.0 4B GGUF 發布",
+     "one_liner": "NVIDIA 實驗室釋出 4B 小參數級別的 GGUF 格式模型，適合本機端側推論測試。",
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+     "fallback": false
+    }
+   ]
+  },
+  "arch": {
+   "items": [
+    {
+     "ref": "c103",
+     "source": "hf_papers",
+     "id": "2612.44359",
+     "metrics": {
+      "upvotes": 21,
+      "github_stars": 20
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.44359"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.44359"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/NJUNLP/webProgramBench"
+      }
+     ],
+     "title": "webProgramBench：透過黑盒互動評測 Coding Agent 從零重建真實應用的能力",
+     "tags": [
+      "Coding Agent",
+      "Agent 評測",
+      "基準測試"
+     ],
+     "summary": "這篇論文提出了 webProgramBench，是首個採用執行導向（execution-based）的基準測試，用來評估 LLM 能否僅透過黑盒互動（黑箱探索）從零重建真實線上應用程式。Agent 需要主動探索參考應用，並在無原始碼的狀況下實作出可部署的版本。評測採用跨層協定，同時驗證介面、服務與持久層行為，防止假 Mock 前端騙過測試。資料集包含 40 個真實應用與超過 1.4 萬個測試。",
+     "key_points": [
+      "首創黑盒互動式的程式重建評測，Agent 需主動探索參考應用並重構完整行為",
+      "採用「介面+服務+持久層」三層驗證機制，產生 14,302 個測試與 526,229 個斷言，防止純前端 Mock 騙過評測",
+      "測試 5 款領先 LLM，結果顯示完全沒有模型能達到 95% 通過率，距離自動化軟體重構仍有顯著差距"
+     ],
+     "how_to_use": "這篇論文的三層自動化測試架構非常值得借鏡。如果你在用 LangGraph 開發 Coding Agent 或資料處理工作流，可參考其跨層斷言機制來設計你的 Agent 評估鏈（Eval Pipeline）：利用 Ollama 或 Gemini 執行腳本，驗證 Agent 生成的 Python 與 SQL 程式碼是否確實寫入資料庫並運作正常，而不是只檢查輸出的字串格式。",
+     "fallback": false
+    },
+    {
+     "ref": "c102",
+     "source": "hf_papers",
+     "id": "2612.39189",
+     "metrics": {
+      "upvotes": 21,
+      "github_stars": 0
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.39189"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.39189"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/Violet24K/MetaEnv"
+      }
+     ],
+     "title": "MetaEnv：適應 Agent 特性的環境改造與經驗轉移轉接器",
+     "tags": [
+      "Agent 架構",
+      "環境適應",
+      "多 Agent 協作"
+     ],
+     "summary": "MetaEnv 提出「Agentic World Optimization」範式，主張比起讓 Agent 單方面適應人類環境，更應調整環境來配合 Agent 的能力與限制。MetaEnv 透過經驗引導機制：一方面提煉人類與 Agent 能力差異的通用原則，另一方面根據目標環境相似度檢索經驗，結合在地探索構建環境轉接器（Adapters）。官方宣稱此架構在多個真實基準測試中一致取得 SOTA 效能。",
+     "key_points": [
+      "提出適應 Agent 能力與限制的環境優化範式（Agentic World Optimization）",
+      "雙層經驗機制：抽象出 Agent/人類能力差異原則，並檢索相似環境經驗進行轉移",
+      "官方宣稱在跨領域的真實情境基準測試中取得 SOTA 表現"
+     ],
+     "how_to_use": "這篇論文偏向理論架構，與目前資料分析或內部流程自動化的具體開發關係不大，但其 Adapter 哲學值得了解：在 LangGraph 設計 Agent 流程時，與其讓 Agent 直接操作複雜的人類 UI 或介面，不如在系統外圍封裝一層專門給 Agent 使用的輕量化轉接介面，能顯著降低工具調用的出錯率。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c104",
+     "source": "hf_papers",
+     "id": "2612.49973",
+     "metrics": {
+      "upvotes": 19,
+      "github_stars": 0
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.49973"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.49973"
+      },
+      {
+       "label": "GitHub",
+       "url": "https://github.com/SlowGuess/Abforge"
+      }
+     ],
+     "title": "ABForge：提升 LLM 在控制消融實驗設計與目標識別的能力",
+     "one_liner": "提出 ABForge 框架，讓 LLM 能從論文中重建完整的消融實驗規格與控制變因設計。",
+     "url": "https://huggingface.co/papers/2612.49973",
+     "fallback": false
+    },
+    {
+     "ref": "c105",
+     "source": "hf_papers",
+     "id": "2612.47935",
+     "metrics": {
+      "upvotes": 13,
+      "github_stars": null
+     },
+     "sources": [
+      {
+       "label": "HF Papers",
+       "url": "https://huggingface.co/papers/2612.47935"
+      },
+      {
+       "label": "arXiv",
+       "url": "https://arxiv.org/abs/2612.47935"
+      }
+     ],
+     "title": "Reflex-RUA：結合快慢策略與 Co-Evolved Wrapper 的高效機器人控制 Agent",
+     "one_liner": "結合快（System 1）慢（System 2）雙層策略，降低 VLM 控制機器人時的延遲與 API 費用。",
+     "url": "https://huggingface.co/papers/2612.47935",
+     "fallback": false
+    }
+   ]
+  },
+  "github": {
+   "items": [
+    {
+     "ref": "c28",
+     "source": "github_trending",
+     "id": "firecrawl/firecrawl",
+     "metrics": {
+      "stars": 228339,
+      "stars_today": 909,
+      "stars_delta": 966
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/firecrawl/firecrawl"
+      }
+     ],
+     "title": "Firecrawl：讓 Agent 搜尋與抓取網頁資料的知識基礎設施",
+     "tags": [
+      "網頁爬蟲",
+      "資料蒐集",
+      "Agent工具"
+     ],
+     "summary": "Firecrawl 是一個能將網站內容轉換為乾淨 Markdown 或結構化 JSON 的開源工具，協助 Agent 進行網頁搜尋與內容擷取。官方宣稱可處理動態 JavaScript 網頁，並提供單一執行檔的 Firecrawl Local、自託管伺服器與 Cloud 版。其亦提供 MCP 伺服器與 SDK，免 Key 模式有每日 IP 限額，免費帳號每月提供 1,000 點數。",
+     "key_points": [
+      "支援 Python SDK，提供 search 與 scrape 介面，回傳 Markdown 與 JSON",
+      "提供 Firecrawl Local 本地執行檔與 MCP 伺服器整合",
+      "免 Key 模式提供每日 IP 額度，免費帳號每月享 1,000 點數額度"
+     ],
+     "how_to_use": "在 LangGraph 的資料蒐集或網頁檢索節點中，可直接透過 Python SDK 呼叫 search 或 scrape 介面。抓取到的網頁內容會自動轉為乾淨 Markdown，直接輸入給後續的 Gemini 或 Ollama 模型節點，免去自己處理 HTML 標籤與動態爬蟲的麻煩。",
+     "fallback": false
+    },
+    {
+     "ref": "c31",
+     "source": "github_trending",
+     "id": "opendatalab/MinerU",
+     "metrics": {
+      "stars": 91011,
+      "stars_today": 614,
+      "stars_delta": 426
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/opendatalab/MinerU"
+      }
+     ],
+     "title": "MinerU 4.5：跨平台文件與表格解析轉 Markdown/JSON 工具",
+     "tags": [
+      "文件解析",
+      "PDF轉檔",
+      "資料處理"
+     ],
+     "summary": "MinerU 是一個將複雜 PDF、OFD、Office（如 WPS、iWork）及網頁文件解析為 AI 可讀 Markdown 與結構化資料的工具。官方宣稱最新的 4.5 版將 Basic 模型縮減至約 400 MB，在 Windows/Linux 的 ONNX GPU 解析速度比 4.4 版快約 3 倍。核心套件經瘦身，並支援離線預覽與多語言全文檢索。",
+     "key_points": [
+      "支援將 PDF、Office 文件、LaTeX 與 EPUB 等格式轉換為 Markdown 或 JSON",
+      "官方宣稱在 OmniDocBench 1.6 評測中 Standard 階層分數達 95.71",
+      "Basic 模式模型大小約 400 MB，支援 Windows ONNX GPU/CPU 加速解析"
+     ],
+     "how_to_use": "非常適合用於資料分析與文件自動化處理流程。你可以在 Windows 環境下以 Python 呼叫 MinerU，將企業內部的 PDF 報表、WPS 或 Office 文件直接解析成 Markdown 與結構化 JSON 表格，隨後載入 pandas 進行分析，或作為 LangGraph RAG 知識庫建置前的文件預處理工具。",
+     "fallback": false
+    },
+    {
+     "ref": "c39",
+     "source": "github_trending",
+     "id": "NVIDIA/SkillEvaluator",
+     "metrics": {
+      "stars": 5871,
+      "stars_today": 177,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/NVIDIA/SkillEvaluator"
+      }
+     ],
+     "title": "SkillEvaluator：AI Agent 技能與外掛評測及靜態檢查工具",
+     "tags": [
+      "Agent評測",
+      "靜態檢查",
+      "CLI工具"
+     ],
+     "summary": "SkillEvaluator 是由 NVIDIA 開源的 AI Agent 技能與外掛評測工具，用來檢測技能的品質、安全性、相容性與實際任務效益。透過 Python 環境安裝後，能在不需 LLM Key 的情況下執行超過 500 條靜態規則檢查，並包含 Harness Check 用於驗證 Agent 是否能載入該技能，同時支援 GitHub/GitLab CI 自動化流程。",
+     "key_points": [
+      "可透過 pip install skillevaluator 在 Python 3.12–3.14 環境安裝",
+      "第一階（Tier 1）靜態檢查提供超過 500 條規則，免 LLM Key 即可執行",
+      "提供 harness-check 命令評估與不同 Agent 框架的相容性"
+     ],
+     "how_to_use": "若你在開發自訂的 Agent 工具或技能外掛，可以在 Windows 命令列中直接執行 validate 或 harness-check 命令。由於第一階靜態檢查無需 LLM Key，能在完全不消耗 Gemini 額度的情況下檢查技能的格式、權限與安全性，適合整合進個人專案的評測與監控流程中。",
+     "fallback": false
+    },
+    {
+     "ref": "c45",
+     "source": "github_trending",
+     "id": "headroomlabs-ai/headroom",
+     "metrics": {
+      "stars": 82925,
+      "stars_today": 57,
+      "stars_delta": 57
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/headroomlabs-ai/headroom"
+      }
+     ],
+     "title": "Headroom：本機執行的 Agent 上下文 Token 壓縮套件",
+     "tags": [
+      "Token壓縮",
+      "Context優化",
+      "LangChain整合"
+     ],
+     "summary": "Headroom 是一個本機執行的內容壓縮工具，可在 Agent 將工具輸出、日誌、RAG 檢索區塊與對話歷史傳送給 LLM 前進行壓縮。官方宣稱在四種 Agent 情境下可減少 21–57% 輸入 Token，重複的 JSON 陣列或日誌可減少 90%+。支援純本機離線運行，無須將提示詞傳送至外部伺服器壓縮。",
+     "key_points": [
+      "Python 環境只需 pip install headroom-ai，即可呼叫 compress() 函式",
+      "支援設定 HEADROOM_OFFLINE=1 進行零網路傳輸的純本機壓縮",
+      "官方宣稱可大幅壓縮重複 JSON 與日誌，並可本機快取復原原始內容"
+     ],
+     "how_to_use": "這對於你使用本機 Ollama 或 Gemini 免費額度非常有價值。在 LangGraph 的節點中，當爬蟲、SQL 查詢或 RAG 檢索傳回大筆文字與日誌資料時，可在呼叫 LLM 節點前先傳入 compress() 壓縮對話與工具輸出，不僅能降低 Ollama 本機推論的記憶體負擔，也能節省 Gemini API 額度。",
+     "fallback": false
+    }
+   ],
+   "brief": [
+    {
+     "ref": "c36",
+     "source": "github_trending",
+     "id": "yushui2022/Moltskin-Browser",
+     "metrics": {
+      "stars": 3349,
+      "stars_today": 217,
+      "stars_delta": 156
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/yushui2022/Moltskin-Browser"
+      }
+     ],
+     "title": "Moltskin-Browser",
+     "one_liner": "基於修改版 Chromium 的開源防指紋瀏覽器，提供隔離 Profile 與代理環境供 Agent 使用。",
+     "url": "https://github.com/yushui2022/Moltskin-Browser",
+     "fallback": false
+    },
+    {
+     "ref": "c44",
+     "source": "github_trending",
+     "id": "ZhuLinsen/daily_stock_analysis",
+     "metrics": {
+      "stars": 79298,
+      "stars_today": 85,
+      "stars_delta": 71
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/ZhuLinsen/daily_stock_analysis"
+      }
+     ],
+     "title": "daily_stock_analysis",
+     "one_liner": "LLM 驅動的多市場股票分析系統，支援多源行情、新聞彙整、決策看板與零成本定時自動推送。",
+     "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+     "fallback": false
+    },
+    {
+     "ref": "c48",
+     "source": "github_trending",
+     "id": "HarnessRouter/harnessrouter",
+     "metrics": {
+      "stars": 4936,
+      "stars_today": 45,
+      "stars_delta": null
+     },
+     "sources": [
+      {
+       "label": "GitHub",
+       "url": "https://github.com/HarnessRouter/harnessrouter"
+      }
+     ],
+     "title": "HarnessRouter",
+     "one_liner": "自託管的 Agent 統一介面路由系統，實作 UHP 開放標準以統籌會話、串流與錯誤處理。",
+     "url": "https://github.com/HarnessRouter/harnessrouter",
+     "fallback": false
+    }
+   ]
+  }
+ },
+ "try_one": {
+  "ref": "c31",
+  "source": "github_trending",
+  "id": "opendatalab/MinerU",
+  "metrics": {
+   "stars": 91011,
+   "stars_today": 614,
+   "stars_delta": 426
+  },
+  "sources": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/opendatalab/MinerU"
+   }
+  ],
+  "title": "使用 MinerU 4.5 將複雜 PDF 解析為 Markdown 與結構化 JSON",
+  "why": "在 LangGraph 流程中建置 RAG 知識庫或處理文件自動化時，需要將 PDF 轉為 AI 可讀格式。MinerU 支援原生 Windows 與 Python SDK，能快速將文件解析為 Markdown 與結構化 JSON。",
+  "steps": [
+   "準備一份要解析的 PDF 文件（例如 document.pdf）。",
+   "在 Python 中載入 mineru 並執行 parse：from pathlib import Path; from mineru import parse; result = parse('document.pdf', tier='standard'); Path('document.md').write_text(result.markdown(), encoding='utf-8'); Path('document.json').write_text(result.to_json(), encoding='utf-8')",
+   "或是透過 CLI 指令匯出 Markdown：mineru-kit parse report.pdf -o report.md"
+  ],
+  "success_check": "執行後能在目錄下順利產出 document.md 與 document.json，並取得解析後的 Markdown 內文與結構化資料。",
+  "fallback": false
+ },
+ "warnings": []
+}
